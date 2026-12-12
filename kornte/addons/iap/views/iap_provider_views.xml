@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+
+    <!-- Providers -->
+    <record id="view_iap_provider_list" model="ir.ui.view">
+        <field name="name">iap.provider.list</field>
+        <field name="model">iap.provider</field>
+        <field name="arch" type="xml">
+            <list string="Service Providers">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code" optional="show"/>
+                <field name="adapter_code" string="Type"/>
+                <field name="company_id"/>
+                <field name="health_state" string="Health"/>
+                <field name="last_success_at" optional="hide"/>
+                <field name="last_error_at" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iap_provider_form" model="ir.ui.view">
+        <field name="name">iap.provider.form</field>
+        <field name="model">iap.provider</field>
+        <field name="arch" type="xml">
+            <form string="Service Provider">
+                <header>
+                    <button name="action_test_connection" type="object"
+                            string="Test / Validate" class="btn-primary"
+                            help="Chat and GLEIF tests contact the provider; generic REST only validates local configuration."/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Provider">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="adapter_code"/>
+                            <field name="company_id"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Connection">
+                            <field name="base_url" invisible="adapter_code in ('mock', 'kornte_credits', 'gleif')"/>
+                            <field name="model_name" invisible="adapter_code not in ('openai_compatible', 'anthropic')"/>
+                            <field name="credential_parameter" invisible="adapter_code in ('mock', 'gleif')"/>
+                            <field name="credit_service_name" invisible="adapter_code != 'kornte_credits'"/>
+                            <field name="timeout_seconds"/>
+                        </group>
+                    </group>
+                    <group string="Health">
+                        <field name="health_state"/>
+                        <field name="last_success_at"/>
+                        <field name="last_error_at"/>
+                        <field name="last_error_type"/>
+                    </group>
+                    <group string="Services">
+                        <field name="service_ids" widget="many2many_tags"
+                               options="{'no_create_edit': True}"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iap_providers" model="ir.actions.act_window">
+        <field name="name">Providers</field>
+        <field name="res_model">iap.provider</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Configure a provider, then attach it to the services it can fulfil.</p></field>
+    </record>
+
+    <!-- Provider preferences -->
+    <record id="view_iap_provider_preference_list" model="ir.ui.view">
+        <field name="name">iap.provider.preference.list</field>
+        <field name="model">iap.provider.preference</field>
+        <field name="arch" type="xml">
+            <list string="Provider Preferences">
+                <field name="scope"/>
+                <field name="user_id"/>
+                <field name="company_id"/>
+                <field name="service_id"/>
+                <field name="provider_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iap_provider_preference_form" model="ir.ui.view">
+        <field name="name">iap.provider.preference.form</field>
+        <field name="model">iap.provider.preference</field>
+        <field name="arch" type="xml">
+            <form string="Provider Preference">
+                <sheet>
+                    <group>
+                        <field name="user_id"/>
+                        <field name="company_id"/>
+                        <field name="service_id"/>
+                        <field name="provider_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iap_provider_preferences" model="ir.actions.act_window">
+        <field name="name">Provider Preferences</field>
+        <field name="res_model">iap.provider.preference</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Call history -->
+    <record id="view_iap_provider_call_list" model="ir.ui.view">
+        <field name="name">iap.call.list</field>
+        <field name="model">iap.call</field>
+        <field name="arch" type="xml">
+            <list string="Provider Calls" create="false" edit="false" delete="false">
+                <field name="create_date" string="Date"/>
+                <field name="request_key" optional="hide"/>
+                <field name="service_id"/>
+                <field name="provider_id"/>
+                <field name="user_id"/>
+                <field name="state"/>
+                <field name="duration_ms" string="Duration (ms)"/>
+                <field name="request_size" optional="hide"/>
+                <field name="error_type" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_iap_provider_calls" model="ir.actions.act_window">
+        <field name="name">Call History</field>
+        <field name="res_model">iap.call</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Menus: one IAP app, under the existing IAP root menu -->
+    <menuitem id="menu_iap_providers" name="Providers" parent="iap_root_menu"
+              action="action_iap_providers" sequence="30"/>
+    <menuitem id="menu_iap_provider_preferences" name="Provider Preferences"
+              parent="iap_root_menu" action="action_iap_provider_preferences" sequence="40"/>
+    <menuitem id="menu_iap_provider_calls" name="Call History" parent="iap_root_menu"
+              action="action_iap_provider_calls" sequence="50"/>
+
+</kornte>

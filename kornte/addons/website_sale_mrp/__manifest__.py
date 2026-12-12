@@ -1,0 +1,16 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{'name': 'Kit Availability',
+ 'version': '2.0.1.0',
+ 'category': 'Website/Website',
+ 'summary': 'Manage Kit product inventory & availability',
+ 'description': '\n'
+                'Manage the inventory of your Kit products and display their availability status in your eCommerce '
+                'store.\n'
+                '    ',
+ 'depends': ['website_sale_stock', 'sale_mrp'],
+ 'auto_install': True,
+ 'assets': {'web.assets_frontend': ['website_sale_mrp/static/src/js/**/*'],
+            'web.assets_tests': ['website_sale_mrp/static/tests/tours/*']},
+ 'author': 'Kornte Team',
+ 'license': 'LGPL-3',
+ 'website': ''}

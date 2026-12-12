@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="hr_attendance.public_kiosk_manual_selection">
+        <div class="kr_dir_layout d-flex flex-column flex-md-row flex-grow-1 min-h-0 w-100 h-100 position-relative overflow-hidden">
+            <!-- Left Dynamic Department Sidebar (Desktop / Tablet Landscape) -->
+            <aside class="kr_sidebar o_hr_kiosk_sidebar d-none d-md-flex flex-column position-relative flex-shrink-0" aria-label="Departments">
+                <div class="kr_sidebar_list d-flex flex-column gap-2 overflow-auto">
+                    <button
+                        type="button"
+                        t-on-click="() => this.onDepartmentClick(false)"
+                        t-attf-class="kr_dept_btn {{!state.activeDepartmentId ? 'is-active' : ''}}"
+                        t-att-aria-pressed="!state.activeDepartmentId ? 'true' : 'false'">
+                        <span class="kr_dept_btn_left d-flex align-items-center gap-2 min-w-0">
+                            <i class="fa fa-th-large kr_dept_icon flex-shrink-0" aria-hidden="true"/>
+                            <span class="kr_dept_name text-truncate">All</span>
+                        </span>
+                        <span class="kr_dept_count flex-shrink-0" t-out="allCount"/>
+                    </button>
+
+                    <t t-foreach="state.departments" t-as="dep" t-key="dep.id">
+                        <button
+                            type="button"
+                            t-on-click="() => this.onDepartmentClick(dep.id)"
+                            t-attf-class="kr_dept_btn {{state.activeDepartmentId === dep.id ? 'is-active' : ''}}"
+                            t-att-aria-pressed="state.activeDepartmentId === dep.id ? 'true' : 'false'">
+                            <span class="kr_dept_btn_left d-flex align-items-center gap-2 min-w-0">
+                                <i t-attf-class="fa {{departmentIcon(dep.name)}} kr_dept_icon flex-shrink-0" aria-hidden="true"/>
+                                <span class="kr_dept_name text-truncate" t-out="dep.name"/>
+                            </span>
+                            <span class="kr_dept_count flex-shrink-0" t-out="dep.count"/>
+                        </button>
+                    </t>
+                </div>
+
+                <!-- Faint Translucent Mint K Circuit Watermark in Lower Sidebar -->
+                <div class="kr_sidebar_watermark" aria-hidden="true">
+                    <t t-call="hr_attendance.KornteWatermark"/>
+                </div>
+            </aside>
+
+            <!-- Compact Filter Row for Portrait Tablet / Mobile -->
+            <div class="kr_mobile_filter_bar d-flex d-md-none align-items-center gap-2 px-3 py-2">
+                <Dropdown>
+                    <button type="button" class="kr_mobile_dept_trigger">
+                        <i class="fa fa-building-o me-2" aria-hidden="true"/>
+                        <span id="departmentButton" t-out="state.activeDepartmentName"/>
+                        <i class="fa fa-angle-down ms-2" aria-hidden="true"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <DropdownItem class="'d-flex justify-content-between align-items-center py-2 px-3'" onSelected="() => this.onDepartmentClick(false)">
+                            <span>All</span>
+                            <span class="badge bg-dark rounded-pill ms-3" t-out="allCount"/>
+                        </DropdownItem>
+                        <DropdownItem
+                            t-foreach="state.departments"
+                            t-as="dep"
+                            t-key="dep.id"
+                            class="'d-flex justify-content-between align-items-center py-2 px-3'"
+                            onSelected="() => this.onDepartmentClick(dep.id)">
+                            <span class="text-truncate" t-out="dep.name"/>
+                            <span class="badge bg-secondary rounded-pill ms-3" t-out="dep.count"/>
+                        </DropdownItem>
+                    </t>
+                </Dropdown>
+                <div class="kr_mobile_search flex-grow-1 d-flex align-items-center">
+                    <i class="fa fa-search me-2 text-muted" aria-hidden="true"/>
+                    <input
+                        type="search"
+                        class="border-0 bg-transparent w-100"
+                        placeholder="Search..."
+                        t-att-value="state.searchInput"
+                        t-on-input="onLocalSearchInput"/>
+                </div>
+            </div>
+
+            <!-- Right Employee Grid Workspace -->
+            <section class="kr_dir_content o_hr_kiosk_manual_selection d-flex flex-column flex-grow-1 min-w-0 overflow-auto" aria-label="Employee Directory">
+                <!-- Optional Compact Toolbar (status filters + pagination — hidden when only 1 total filterless item keeps clean mockup look) -->
+                <div t-if="allCount &gt; 1 or hasActiveFilters or state.employeesData.count &gt; state.limit" class="kr_dir_toolbar d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <div class="kr_status_filter_group d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filter by attendance status">
+                        <button
+                            type="button"
+                            t-attf-class="kr_filter_chip {{state.statusFilter === 'all' ? 'is-active' : ''}}"
+                            t-on-click="() => this.onStatusFilterClick('all')">
+                            All <span class="kr_filter_chip_num" t-out="allCount"/>
+                        </button>
+                        <button
+                            type="button"
+                            t-attf-class="kr_filter_chip kr_filter_chip--onsite {{state.statusFilter === 'on_site' ? 'is-active' : ''}}"
+                            t-on-click="() => this.onStatusFilterClick('on_site')">
+                            <span class="kr_dot kr_dot--green"/> On Site <span class="kr_filter_chip_num" t-out="state.onSiteCount"/>
+                        </button>
+                        <button
+                            t-if="state.onBreakCount &gt; 0 or state.statusFilter === 'on_break'"
+                            type="button"
+                            t-attf-class="kr_filter_chip kr_filter_chip--break {{state.statusFilter === 'on_break' ? 'is-active' : ''}}"
+                            t-on-click="() => this.onStatusFilterClick('on_break')">
+                            <span class="kr_dot kr_dot--gold"/> On Break <span class="kr_filter_chip_num" t-out="state.onBreakCount"/>
+                        </button>
+                        <button
+                            type="button"
+                            t-attf-class="kr_filter_chip kr_filter_chip--out {{state.statusFilter === 'checked_out' ? 'is-active' : ''}}"
+                            t-on-click="() => this.onStatusFilterClick('checked_out')">
+                            <span class="kr_dot kr_dot--slate"/> Checked Out <span class="kr_filter_chip_num" t-out="state.checkedOutCount"/>
+                        </button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 ms-auto">
+                        <button t-if="hasActiveFilters" type="button" class="kr_reset_link" t-on-click="resetFilters">
+                            <i class="fa fa-times-circle me-1" aria-hidden="true"/>Clear filters
+                        </button>
+                        <Pager
+                            t-if="state.employeesData.count &gt; state.limit"
+                            total="state.employeesData.count"
+                            offset="state.offset"
+                            limit="state.limit"
+                            onUpdate.bind="_onPagerChanged"/>
+                    </div>
+                </div>
+
+                <!-- Error State -->
+                <div t-if="state.error" class="kr_empty_state d-flex flex-column align-items-center justify-content-center text-center my-auto">
+                    <span class="kr_empty_icon kr_empty_icon--error">
+                        <i class="fa fa-exclamation-triangle" aria-hidden="true"/>
+                    </span>
+                    <h3 class="kr_empty_title" t-out="state.error"/>
+                    <button type="button" class="kr_btn_navy_sm mt-2" t-on-click="_fetchEmployeeData">
+                        <i class="fa fa-refresh me-2" aria-hidden="true"/>Retry
+                    </button>
+                </div>
+
+                <!-- Loading State (when no cached rows yet) -->
+                <div t-elif="state.loading and !state.employeesData.records.length" class="kr_empty_state d-flex flex-column align-items-center justify-content-center text-center my-auto">
+                    <i class="fa fa-spinner fa-spin fa-2x text-teal mb-2" aria-hidden="true"/>
+                    <span class="text-muted fw-medium">Loading employees...</span>
+                </div>
+
+                <!-- Empty Search / Filter State -->
+                <div t-elif="!state.employeesData.records.length" class="kr_empty_state d-flex flex-column align-items-center justify-content-center text-center my-auto">
+                    <span class="kr_empty_icon">
+                        <i class="fa fa-user-times" aria-hidden="true"/>
+                    </span>
+                    <h3 class="kr_empty_title">No matching employees found</h3>
+                    <p class="kr_empty_sub">Try searching by full name, employee ID, barcode, email, or select another department.</p>
+                    <button t-if="hasActiveFilters" type="button" class="kr_btn_navy_sm mt-2" t-on-click="resetFilters">
+                        Show All Employees
+                    </button>
+                </div>
+
+                <!-- Responsive Employee Card Grid -->
+                <div t-else="" class="kr_emp_grid" role="list">
+                    <t t-foreach="state.employeesData.records" t-as="employee" t-key="employee.id">
+                        <t t-set="meta" t-value="statusMeta(employee)"/>
+                        <article
+                            role="listitem"
+                            tabindex="0"
+                            t-attf-class="kr_emp_card o_hr_kiosk_employee_card {{meta.cardCls}}"
+                            t-att-data-employee-id="employee.id"
+                            t-on-click="() => this.props.onSelectEmployee(employee.id)"
+                            t-on-keydown="(ev) => this.onCardKeydown(ev, employee.id)"
+                            t-att-aria-label="employee.display_name + ', ' + meta.label">
+                            <div class="kr_emp_card_top d-flex justify-content-end w-100">
+                                <span t-attf-class="kr_status_pill {{meta.cls}}">
+                                    <span class="kr_status_dot" aria-hidden="true"/>
+                                    <span t-out="meta.label"/>
+                                </span>
+                            </div>
+
+                            <div class="kr_emp_avatar_wrap">
+                                <img
+                                    t-if="employee.has_custom_photo"
+                                    class="kr_emp_avatar_img"
+                                    t-att-src="employee.avatar"
+                                    t-att-alt="employee.display_name"
+                                    loading="lazy"/>
+                                <div t-else="" class="kr_emp_avatar_initials" aria-hidden="true">
+                                    <t t-out="employee.initials || 'E'"/>
+                                </div>
+                            </div>
+
+                            <div class="kr_emp_meta d-flex flex-column align-items-center text-center w-100">
+                                <h3 class="kr_emp_name text-truncate w-100 m-0" t-out="employee.display_name"/>
+                                <p t-if="employee.job_title" class="kr_emp_role text-truncate w-100 m-0" t-out="employee.job_title"/>
+                                <p t-elif="employee.department_name and allCount &gt; 1" class="kr_emp_role text-truncate w-100 m-0" t-out="employee.department_name"/>
+                            </div>
+                        </article>
+                    </t>
+                </div>
+            </section>
+        </div>
+    </t>
+
+</templates>

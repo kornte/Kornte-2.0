@@ -1,0 +1,25 @@
+// Kornte Portal — the app's own dark tokens (web.assets_web_dark, i.e. the dark colour scheme).
+// The shared palette is in primary_variables.dark.scss and backend.dark.scss.
+:root {
+    --o-view-background-color: #22252f;
+    --o-main-text-color: #e8eaef;
+    --border-color: #3a3e4c;
+}
+
+// The workspace pages are portal (front-end) pages: their dark styling lives in
+// static/src/scss/workspace.scss behind @media (prefers-color-scheme: dark), because
+// web.assets_web_dark is never shipped to the front end. The rules below only cover the
+// back-office list and form of "Workspace Messages".
+
+/* ==== dashboard header dark tokens (BEGIN) ==== */
+/* The Appointment header in dark mode: same navy band, the dark accents of --appt-p03/05/28/04. */
+:root {
+    --dh-accent: #956432;
+    --dh-title: #86e9aa;
+    --dh-eyebrow: #efbc80;
+    --dh-text: #d4d8de;
+    /* The secondary button of the Appointment header in dark mode: --appt-p07 on --appt-p08. */
+    --dh-secondary-bg: #2f3440;
+    --dh-secondary-text: #dbe7f5;
+}
+/* ==== dashboard header dark tokens (END) ==== */

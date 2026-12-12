@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+
+<template id="s_cover" inherit_id="website.s_cover">
+    <!-- Compatibility: the 19.0 cover has no inner row; move its existing
+         heading and paragraphs into the column expected by this theme. -->
+    <xpath expr="//section" position="attributes">
+        <attribute name="class" add="pt72 pb72" remove="pt232 pb232" separator=" "/>
+    </xpath>
+    <xpath expr="//div[hasclass('s_allow_columns')]" position="inside">
+        <div class="row"><div class="col-lg-12 pt160 pb160"/></div>
+    </xpath>
+    <xpath expr="//div[hasclass('s_allow_columns')]//div[hasclass('col-lg-12')]" position="inside">
+        <xpath expr="//div[hasclass('s_allow_columns')]/h1" position="move"/>
+        <xpath expr="//div[hasclass('s_allow_columns')]/p[1]" position="move"/>
+        <xpath expr="//div[hasclass('s_allow_columns')]/p[1]" position="move"/>
+    </xpath>
+    <!-- Section -->
+        <xpath expr="//div[hasclass('o_we_bg_filter')]" position="attributes">
+        <attribute name="class" add="bg-black-15" remove="bg-black-50" separator=" "/>
+    </xpath>
+    <!-- Column -->
+    <xpath expr="//div[hasclass('col-lg-12')]" position="attributes">
+        <attribute name="class" add="pt104 pb104" remove="pt160 pb160" separator=" "/>
+    </xpath>
+    <!-- Title -->
+    <xpath expr="//h1" position="replace">
+        <h1 class="display-1-fs" style="text-align: center;"><span class="text-o-color-2" data-text-effect="{&quot;preset&quot;:&quot;blurred_black&quot;,&quot;shadows&quot;:[{&quot;shadowBlur&quot;:&quot;10px&quot;}]}" style="text-shadow: rgba(0, 0, 0, 0.5) 2px 2px 10px;">ESTATE</span><br/><span data-text-effect="{&quot;preset&quot;:&quot;blurred_black&quot;,&quot;shadows&quot;:[{&quot;shadowBlur&quot;:&quot;10px&quot;}]}" style="text-shadow: rgba(0, 0, 0, 0.5) 2px 2px 10px;">Your easy home search, all in one</span></h1>
+    </xpath>
+    <!-- Lead -->
+    <xpath expr="//p" position="replace">
+        <p><br/></p>
+    </xpath>
+    <!-- Button 1 -->
+    <xpath expr="(//a)[1]" position="attributes">
+        <attribute name="class" add="btn-lg" separator=" "/>
+    </xpath>
+    <xpath expr="(//a)[1]" position="replace" mode="inner">
+        Search Now
+    </xpath>
+    <!-- Button 2 -->
+    <xpath expr="(//a)[2]" position="replace"/>
+</template>
+
+</kornte>

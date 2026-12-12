@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <record id="view_iap_provider_form_sms" model="ir.ui.view">
+        <field name="name">iap.provider.form.external.sms</field>
+        <field name="model">iap.provider</field>
+        <field name="inherit_id" ref="iap.view_iap_provider_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_test_connection']" position="attributes">
+                <attribute name="invisible">adapter_code in ('sms_json', 'twilio_sms')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='base_url']" position="attributes">
+                <attribute name="invisible">adapter_code not in ('openai_compatible', 'anthropic', 'generic_rest', 'sms_json')</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_test_connection']" position="after">
+                <button name="action_validate_sms_configuration" type="object"
+                        string="Validate Configuration" class="btn-primary"
+                        invisible="adapter_code not in ('sms_json', 'twilio_sms')"/>
+            </xpath>
+            <xpath expr="//field[@name='credential_parameter']" position="after">
+                <field name="sms_sender_id" invisible="adapter_code not in ('sms_json', 'twilio_sms')"/>
+                <field name="twilio_account_sid" invisible="adapter_code != 'twilio_sms'"/>
+                <field name="twilio_messaging_service_sid" invisible="adapter_code != 'twilio_sms'"/>
+            </xpath>
+        </field>
+    </record>
+</kornte>

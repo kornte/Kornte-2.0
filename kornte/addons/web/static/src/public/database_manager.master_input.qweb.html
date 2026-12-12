@@ -1,0 +1,39 @@
+<t>
+    <t t-set="set_master_pwd" t-value="set_master_pwd or False" />
+    <t t-set="input_class" t-value="'form-control'" />
+
+    <t t-if="insecure">
+        <t t-if="set_master_pwd">
+            <input type="hidden" name="master_pwd" value="admin" />
+        </t>
+        <t t-else="">
+            <t t-set="input_class" t-value="'form-control generated_master_pwd_input'" />
+        </t>
+    </t>
+
+    <t t-if="not insecure or not set_master_pwd">
+        <div class="orb-field">
+            <t t-if="set_master_pwd">
+                <label>Current database management password</label>
+            </t>
+            <t t-else="">
+                <label>Database management password</label>
+            </t>
+            <div class="orb-password-wrap">
+                <input name="master_pwd"
+                    t-att-class="input_class"
+                    required="required"
+                    type="password"
+                    t-att-autocomplete="'current-password' if set_master_pwd else 'off'"
+                    data-1p-ignore="true"
+                    data-lpignore="true"
+                    data-form-type="other"
+                    t-att-placeholder="'Enter the current management password' if set_master_pwd else 'Enter the database management password'" />
+                <button type="button" class="orb-password-toggle o_little_eye" aria-label="Show password"><i class="fa fa-eye"></i></button>
+            </div>
+            <t t-if="not insecure and not set_master_pwd">
+                <span class="orb-field-hint">Use the password configured in Database setup. It is not the PostgreSQL password passed with <code>-w</code> or the new database administrator password.</span>
+            </t>
+        </div>
+    </t>
+</t>

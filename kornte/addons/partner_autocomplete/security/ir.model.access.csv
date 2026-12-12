@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_directory_user,company directory user,model_partner_autocomplete_directory,base.group_user,1,0,0,0
+access_directory_system,company directory administrator,model_partner_autocomplete_directory,base.group_system,1,1,1,1

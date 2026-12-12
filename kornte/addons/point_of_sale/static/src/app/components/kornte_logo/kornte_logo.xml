@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="point_of_sale.KornteLogo">
+        <div t-attf-class="{{ props.class }}" t-attf-style="{{ props.style }}">
+            <img t-att-src="props.monochrome ? '/web/static/img/kornte/logo-on-dark.png' : '/web/static/img/kornte/logo-on-light.png'" alt="Kornte" style="display: block; width: 100%; height: auto;"/>
+        </div>
+    </t>
+</templates>

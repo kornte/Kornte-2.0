@@ -1,0 +1,17 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{'name': 'Maintenance - HR',
+ 'version': '2.0.1.0',
+ 'sequence': 125,
+ 'category': 'Human Resources',
+ 'description': '\nBridge between HR and Maintenance.',
+ 'depends': ['hr', 'maintenance'],
+ 'summary': 'Equipment, Assets, Internal Hardware, Allocation Tracking',
+ 'data': ['security/equipment.xml',
+          'views/maintenance_views.xml',
+          'views/hr_views.xml',
+          'wizard/hr_departure_wizard_views.xml'],
+ 'installable': True,
+ 'auto_install': True,
+ 'author': 'Kornte Team',
+ 'license': 'LGPL-3',
+ 'website': ''}

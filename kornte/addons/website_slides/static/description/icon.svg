@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#061917"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- eLearning Display Frame -->
+  <rect x="28" y="32" width="72" height="50" rx="8" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <path d="M46 96 h36 M64 82 v14" fill="none" stroke="#fafafa" stroke-width="6" stroke-linecap="round"/>
+  <!-- Play Button Triangle -->
+  <polygon points="58,46 76,57 58,68" fill="#2dd4bf"/>
+</svg>

@@ -1,0 +1,57 @@
+.pos-logo {
+    height: $pos-navbar-height / 1.5;
+    min-width: $pos-navbar-height * 2; 
+    background-image: var(--navbar-logo, url("/web/static/img/kornte/logo-on-light.png"));
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.pos[data-color-scheme="dark"] .pos-logo {
+    background-image: var(--navbar-logo, url("/web/static/img/kornte/logo-on-dark.png"));
+    // The base fork can serve a light header even when the dark cookie is set.
+    // Give the default light wordmark a dark backing, but leave an overridden
+    // --navbar-logo transparent: its image value is invalid as a color.
+    background-color: var(--navbar-logo, #13263d);
+}
+
+.pos .status-buttons {
+    .avatar {
+        height: 24px;
+    }
+}
+
+.pos .menu {
+    z-index: $zindex-dropdown;
+}
+
+.pos .sub-menu {
+    top: $pos-navbar-height * 2/3;
+    right: $pos-navbar-height * -1/3 ;
+}
+
+.pos .dropdown-menu {
+    padding: 0;
+}
+
+.pos .o-dropdown-item {
+    padding: map-get($spacers, 2);
+    border-radius: $border-radius;
+
+    &:hover {
+        background-color: $o-gray-200;
+    }
+}
+
+.pos .o-dropdown--menu .dropdown-item.focus {
+    background-color: $o-gray-200;
+}
+
+@include media-breakpoint-up(lg) {
+    .pos-leftheader, .pos-rightheader {
+        max-width: 40%;
+    }
+    .pos .navbar-menu > button {
+        min-width: 96px;
+    }
+}

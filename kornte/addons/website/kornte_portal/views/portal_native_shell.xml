@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kornte>
+  <!-- Preserve the native frontend document, scripts and route content, while
+       placing portal pages in the same shell as user_portal's own pages. -->
+  <template id="portal_frontend_unified" name="Unified user portal shell" inherit_id="portal.frontend_layout" priority="99">
+    <xpath expr="//html" position="before">
+      <t t-set="pw_native_shell" t-value="request.env['portal.workspace.registry']._uses_unified_portal_shell()"/>
+      <t t-set="pw_native_values" t-value="request.env['portal.workspace.registry']._native_portal_shell_values(sale_order) if pw_native_shell else {}"/>
+    </xpath>
+    <xpath expr="//body" position="attributes">
+      <attribute name="t-att-class">(body_classname or '') + ((' pw-document pw-theme-' + pw_native_values['workspace_profile'].get('theme', 'system') + ' pw-accent-' + pw_native_values['workspace_profile'].get('accent', 'indigo')) if pw_native_shell else '')</attribute>
+    </xpath>
+    <xpath expr="//div[@id='wrapwrap']/main/t[@t-out='0']" position="replace">
+      <t t-if="pw_native_shell">
+        <t t-set="workspace_profile" t-value="pw_native_values['workspace_profile']"/>
+        <t t-set="workspace_navigation" t-value="pw_native_values['workspace_navigation']"/>
+        <t t-set="workspace_page_key" t-value="pw_native_values['workspace_page_key']"/>
+        <t t-set="workspace_brand" t-value="pw_native_values['workspace_brand']"/>
+        <t t-set="workspace_company" t-value="pw_native_values['workspace_company']"/>
+        <t t-set="workspace_title" t-value="pw_native_values['workspace_title']"/>
+        <t t-set="workspace_is_public" t-value="pw_native_values['workspace_is_public']"/>
+        <t t-call="website.workspace_shell_content">
+          <div class="pw-native-content"><t t-out="0"/></div>
+        </t>
+      </t>
+      <t t-else=""><t t-out="0"/></t>
+    </xpath>
+  </template>
+</kornte>

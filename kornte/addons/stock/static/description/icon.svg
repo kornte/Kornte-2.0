@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#071524"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Isometric Storage Box -->
+  <path d="M64 26 L98 44 L64 62 L30 44 Z" fill="none" stroke="#fafafa" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M30 44 v38 L64 100 v-38 M98 44 v38 L64 100" fill="none" stroke="#fafafa" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Center Tape / Label -->
+  <path d="M64 36 L78 44 L64 52 L50 44 Z" fill="#38bdf8"/>
+</svg>

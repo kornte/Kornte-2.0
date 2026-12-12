@@ -1,0 +1,16 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{'name': 'Point of Sale Discounts',
+ 'version': '2.0.1.0',
+ 'category': 'Sales/Point of Sale',
+ 'sequence': 6,
+ 'summary': 'Simple Discounts in the Point of Sale ',
+ 'description': '\n\nThis module allows the cashier to quickly give percentage-based\ndiscount to a customer.\n\n',
+ 'depends': ['point_of_sale'],
+ 'data': ['data/pos_discount_data.xml', 'views/res_config_settings_views.xml', 'views/pos_config_views.xml'],
+ 'installable': True,
+ 'assets': {'point_of_sale._assets_pos': ['pos_discount/static/src/**/*'],
+            'web.assets_tests': ['pos_discount/static/tests/tours/**/*'],
+            'web.assets_unit_tests': ['pos_discount/static/tests/unit/**/*']},
+ 'author': 'Kornte Team',
+ 'license': 'LGPL-3',
+ 'website': ''}

@@ -1,0 +1,32 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{'name': 'Egypt E-Invoicing',
+ 'summary': '\n            Egypt Tax Authority Invoice Integration\n        ',
+ 'description': '\n'
+                'Egypt Tax Authority Invoice Integration\n'
+                '==============================================================================\n'
+                'Integrates with the ETA portal to automatically send and sign the Invoices to the Tax Authority.\n'
+                '    ',
+ 'author': 'Kornte Team',
+ 'category': 'account',
+ 'version': '2.0.0.2',
+ 'license': 'LGPL-3',
+ 'depends': ['account_edi', 'l10n_eg'],
+ 'icon': '/l10n_eg_edi_eta/static/description/icon.png',
+ 'countries': ['eg'],
+ 'data': ['data/account_edi_data.xml',
+          'data/l10n_eg_edi.activity.type.csv',
+          'data/l10n_eg_edi.uom.code.csv',
+          'data/uom.uom.csv',
+          'security/ir.model.access.csv',
+          'security/eta_thumb_drive_security.xml',
+          'views/uom_uom_view.xml',
+          'views/account_move_view.xml',
+          'views/account_journal_view.xml',
+          'views/eta_thumb_drive.xml',
+          'views/product_template_views.xml',
+          'views/res_config_settings_view.xml',
+          'views/report_invoice.xml',
+          'data/res_country_data.xml'],
+ 'assets': {'web.assets_backend': ['l10n_eg_edi_eta/static/src/**/*.js']},
+ 'external_dependencies': {'python': ['asn1crypto'], 'apt': {'asn1crypto': 'python3-asn1crypto'}},
+ 'website': ''}

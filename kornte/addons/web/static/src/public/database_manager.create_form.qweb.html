@@ -1,0 +1,49 @@
+<t>
+    <div class="orb-field-grid">
+        <t t-call="master_input" />
+        <div class="orb-field">
+            <label>Database name</label>
+            <input type="text" name="name" class="form-control" required="required" autocomplete="off"
+                t-att-pattern="pattern" title="Use letters, numbers, underscores, hyphens or dots"
+                placeholder="company_production" />
+            <span class="orb-field-hint">Use a short technical name. It will identify this database on the server.</span>
+        </div>
+        <div class="orb-field">
+            <label>New database administrator email</label>
+            <input type="email" name="login" class="form-control" required="required" autocomplete="email" placeholder="admin@company.com" />
+        </div>
+        <div class="orb-field">
+            <label>New database administrator password</label>
+            <div class="orb-password-wrap">
+                <input type="password" name="password" class="form-control" required="required" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" />
+                <button type="button" class="orb-password-toggle o_little_eye" aria-label="Show password"><i class="fa fa-eye"></i></button>
+            </div>
+        </div>
+        <div class="orb-field">
+            <label>Phone number <span class="fw-normal text-muted">· optional</span></label>
+            <input type="tel" name="phone" class="form-control" autocomplete="tel" placeholder="+254 700 000 000" />
+        </div>
+        <div class="orb-field">
+            <label>Interface language</label>
+            <select name="lang" class="form-select" required="required" autocomplete="off">
+                <t t-foreach="langs" t-as="lang">
+                    <t t-if="lang[0] == 'en_US'">
+                        <option t-att-value="lang[0]" t-out="lang[1]" selected="selected" />
+                    </t>
+                    <t t-else="">
+                        <option t-att-value="lang[0]" t-out="lang[1]" />
+                    </t>
+                </t>
+            </select>
+        </div>
+        <div class="orb-field orb-field-full">
+            <label>Country <span class="fw-normal text-muted">· optional</span></label>
+            <select name="country_code" class="form-select" autocomplete="off">
+                <option value="">Choose a country</option>
+                <t t-foreach="countries" t-as="country">
+                    <option t-att-value="country[0]" t-out="country[1]" />
+                </t>
+            </select>
+        </div>
+    </div>
+</t>

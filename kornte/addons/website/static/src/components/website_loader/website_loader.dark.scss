@@ -1,0 +1,15 @@
+// = Website Loader
+// ============================================================================
+// The fork's dark bundle can inherit light gray Sass variables. Give the
+// light wordmark and white text a reliably dark surface in that bundle.
+.o_website_loader_container {
+    --website-loader-logo-filter: none;
+    --website-loader-color: #FFFFFF;
+
+    .o_website_loader_container_content {
+        background-color: #13263D;
+    }
+    .o_website_loader_kornte_logo {
+        background-image: url('/web/static/img/kornte/logo-on-dark.png');
+    }
+}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Shared by login, signup, reset, OAuth, passkeys and verification views.
+         Form content/routes/tokens are provided unchanged by their own modules. -->
+    <template id="kornte_website_auth_layout" inherit_id="website.login_layout" name="Kornte Website Account Layout" priority="30">
+        <xpath expr="//t[@t-call='website.layout']" position="replace">
+            <t t-call="website.layout">
+                <t t-set="no_header" t-value="True"/>
+                <t t-set="no_footer" t-value="True"/>
+                <t t-set="body_classname" t-value="'o_kornte_website_auth_body'"/>
+                <div class="o_wa_page">
+                    <div class="o_wa_shell">
+                        <aside class="o_wa_brand" aria-label="Kornte workspace">
+                            <a class="o_wa_wordmark" href="/" aria-label="Kornte home">
+                                <img src="/web/static/img/kornte/logo-on-dark.png" alt="Kornte" width="150" height="30"/>
+                            </a>
+                            <div class="o_wa_brand_copy">
+                                <span class="o_wa_eyebrow">YOUR BUSINESS. CONNECTED.</span>
+                                <h1>Everything you do.<br/><span>One place to begin.</span></h1>
+                                <p>Your people, your work, your website.<br/>A connected workspace, made yours.</p>
+                            </div>
+                            <div class="o_wa_visual" aria-hidden="true">
+                                <svg viewBox="0 0 500 285" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="wa-orbit" x1="40" y1="55" x2="450" y2="255" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#2EC5B6" stop-opacity=".6"/><stop offset="1" stop-color="#2EC5B6" stop-opacity=".04"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <ellipse cx="250" cy="145" rx="206" ry="89" transform="rotate(-17 250 145)" stroke="url(#wa-orbit)"/>
+                                    <ellipse cx="250" cy="145" rx="178" ry="71" transform="rotate(20 250 145)" stroke="#A5DAD7" stroke-opacity=".12"/>
+                                    <circle cx="249" cy="147" r="57" fill="#183D48" stroke="#50DAC8" stroke-opacity=".28"/>
+                                    <circle cx="249" cy="147" r="42" fill="#0E2739"/>
+                                    <path d="M231 149a18 18 0 1 1 36 0a18 18 0 0 1-36 0Z" stroke="#5ADCCB" stroke-width="4"/>
+                                    <path d="m237 148 8 7 15-17" stroke="#E5FCF7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="69" cy="132" r="5" fill="#50DAC8"/>
+                                    <circle cx="423" cy="154" r="4" fill="#9ABABF"/>
+                                    <circle cx="313" cy="56" r="3" fill="#50DAC8"/>
+                                </svg>
+                                <span class="o_wa_visual_chip o_wa_visual_chip_one"><i class="fa fa-globe"/>Your website</span>
+                                <span class="o_wa_visual_chip o_wa_visual_chip_two"><i class="fa fa-users"/>Your people</span>
+                                <span class="o_wa_visual_chip o_wa_visual_chip_three"><i class="fa fa-th-large"/>Your workspace</span>
+                            </div>
+                            <div class="o_wa_brand_footer"><span class="o_wa_brand_footer_line"/>Built around your organisation.</div>
+                        </aside>
+                        <section class="o_wa_access" aria-label="Account access">
+                            <a class="o_wa_back" href="/"><i class="fa fa-arrow-left" aria-hidden="true"/>Back to website</a>
+                            <div class="o_wa_form_wrap">
+                                <div class="o_wa_site_identity" style="text-align: center;">
+                                    <!-- Match the company selected by /web/binary/company_logo.
+                                         Only the untouched default is presented as Kornte;
+                                         custom company artwork is never modified. -->
+                                    <t t-set="login_company" t-value="request.env['res.users'].sudo().browse(request.session.uid or 1).company_id"/>
+                                    <img t-if="login_company.uses_default_logo" src="/web/static/img/kornte/logo-on-light.png" alt="Kornte" style="display: block; margin: 0 auto; width: auto; height: auto; object-fit: contain;"/>
+                                    <img t-else="" t-attf-src="/web/binary/company_logo" alt="Company logo" style="display: block; margin: 0 auto; width: auto; height: auto; object-fit: contain;"/>
+                                </div>
+                                <div class="oe_website_login_container o_wa_form_content"><t t-out="0"/></div>
+                                <div class="o_wa_support"><span>Need a hand?</span><a href="/contactus">Contact your organisation<i class="fa fa-arrow-up" aria-hidden="true"/></a></div>
+                            </div>
+                            <div class="o_wa_access_footer">
+                                <span>Powered by Kornte</span>
+                                <a t-if="not disable_footer and not disable_database_manager" href="/web/database/manager"><i class="fa fa-database" aria-hidden="true"/>Database administration</a>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="kornte_website_login_intro" inherit_id="web.login" name="Website Sign-in Copy" priority="30">
+        <xpath expr="//div[hasclass('o_kornte_login_intro')]/p" position="replace">
+            <p>Sign in to your account. Your workspace is ready.</p>
+        </xpath>
+    </template>
+</kornte>

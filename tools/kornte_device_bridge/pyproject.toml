@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kornte-device-bridge"
+version = "2.0.0"
+description = "Kornte Local Device Bridge for workstation USB biometric readers, OS biometric interfaces, and LAN terminals"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "LicenseRef-KPL-1"}
+dependencies = []
+
+[project.scripts]
+kornte-bridge = "tools.kornte_device_bridge.bridge:main"

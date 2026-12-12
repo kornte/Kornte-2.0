@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<kornte><data>
+
+    <!-- LOCATIONS -->
+    <record id="res_partner_location_0" model="res.partner">
+        <field name="name">Wilson Airport Hangar, Nairobi</field>
+        <field name="is_company">1</field>
+        <field name="street">Karen Road, The Hub Annex</field>
+        <field name="city">Reno</field>
+<field name="zip">00100</field>
+        <field name="country_id" ref="base.ke"/>
+    </record>
+
+    <record id="res_partner_location_1" model="res.partner">
+        <field name="name">Moi International Sports Centre, Kasarani</field>
+        <field name="is_company">1</field>
+        <field name="street">Wembley HA9 0WS</field>
+        <field name="city">Kisumu</field>
+        <field name="state_id" ref='base.state_uk117'/>
+        <field name="country_id" ref="base.ke"/>
+    </record>
+
+    <record id="res_partner_location_2" model="res.partner">
+        <field name="name">Kenyatta International Convention Centre (KICC)</field>
+        <field name="is_company">1</field>
+        <field name="street">1201 S Figueroa St</field>
+        <field name="city">Mombasa</field>
+<field name="zip">80100</field>
+        <field name="country_id" ref="base.ke"/>
+    </record>
+
+    <!-- SPONSORS / OTHER COUNTRIES -->
+    <record id="res_partner_event_1" model="res.partner">
+        <field name="name">Naivasha Flora Exports Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="image_1920" type="base64" file="event/static/src/img/partner_bloem.png"/>
+        <field name="street">Behrenstraße 55</field>
+        <field name="zip">40100</field>
+        <field name="city">Berlin</field>
+        <field name="country_id" ref="base.ke"/>
+        <field name="phone">+254 710 101 571</field>
+        <field name="email">flower@savannacorp.co.ke</field>
+        <field name="website">www.flower.example.com</field>
+    </record>
+
+    <record id="res_partner_event_3" model="res.partner">
+        <field name="name">Nyeri Forest Suppliers Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="image_1920" type="base64" file="event/static/src/img/partner_tree_dealers.png"/>
+        <field name="street">Place d'Youville, 995</field>
+        <field name="zip">QC G1R 3P1</field>
+        <field name="city">Ville de Quebec</field>
+        <field name="country_id" ref="base.ke"/>
+        <field name="phone">+254 710 101 708</field>
+        <field name="email">tree@savannacorp.co.ke</field>
+        <field name="website">www.tree.example.com</field>
+    </record>
+    <record id="res_partner_event_4" model="res.partner">
+        <field name="name">Malindi Hardwood Crafts Ltd</field>
+        <field name="is_company" eval="True"/>
+        <field name="image_1920" type="base64" file="event/static/src/img/partner_pterocarpus.png"/>
+        <field name="street">68 Taicang Rd, Shi Men Er Lu Jie Dao, Huangpu Qu</field>
+        <field name="zip">200000</field>
+        <field name="city">Malindi Shi</field>
+        <field name="country_id" ref="base.ke"/>
+        <field name="phone">+254 710 101 845</field>
+        <field name="email">ptero@savannacorp.co.ke</field>
+        <field name="website">www.pterocarpus.example.com</field>
+    </record>
+
+</data></kornte>

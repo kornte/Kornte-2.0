@@ -1,0 +1,7 @@
+// Hide only the Apps panel's Categories title. The built-in All row and
+// category links remain visible and retain the standard reset behavior.
+.o_search_panel.o_kornte_apps_category_navigation {
+    > .o_search_panel_category > .o_search_panel_section_header {
+        display: none;
+    }
+}

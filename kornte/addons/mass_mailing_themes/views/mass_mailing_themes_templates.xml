@@ -1,0 +1,1240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <!-- Kornte v6.9.0 Original Responsive Email Marketing Theme Picker (14 Templates) -->
+    <template id="email_designer_themes" inherit_id="mass_mailing.email_designer_themes">
+        <xpath expr="." position="inside">
+            <div data-name="event" title="Event &amp; Summit Promo" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/event_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_event_template"/>
+            </div>
+            <div data-name="newsletter" title="Kornte Corporate Newsletter" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/newsletter_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_newsletter_template"/>
+            </div>
+            <div data-name="training" title="Academy &amp; Training" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/training_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_training_template"/>
+            </div>
+            <div data-name="coupon" title="VIP Offer &amp; Voucher" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/coupon_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_coupon_template"/>
+            </div>
+            <div data-name="coffeebreak" title="Customer Briefing" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/coffee_break_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_coffeebreak_template"/>
+            </div>
+            <div data-name="blogging" title="Editorial Digest" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/blogging_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_blogging_template"/>
+            </div>
+            <div data-name="magazine" title="Executive Magazine" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/magazine_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_magazine_template"/>
+            </div>
+            <div data-name="bignews" title="Product Launch Announcement" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/bignews_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_bignews_template"/>
+            </div>
+            <div data-name="promotion" title="Seasonal Campaign" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/promotion_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_promotion_template"/>
+            </div>
+            <div data-name="roadshow1" title="Roadshow Schedule" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/roadshow_schedule_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_roadshow1_template"/>
+            </div>
+            <div data-name="roadshow2" title="Roadshow Follow-Up" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/roadshow_followup_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_roadshow2_template"/>
+            </div>
+            <div data-name="membership_welcome" title="Membership Welcome (Kornte)" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/newsletter_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_membership_welcome_template"/>
+            </div>
+            <div data-name="donor_impact" title="Donor Impact Report (Kornte)" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/event_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_donor_impact_template"/>
+            </div>
+            <div data-name="support_update" title="Service &amp; Support Update (Kornte)" data-layout-styles="background-color: rgb(243, 246, 250) !important;" data-img="/mass_mailing_themes/static/src/img/theme_imgs/coffee_break_thumb" data-images-info='{"logo": {"format": "svg"}, "all": {"module": "mass_mailing_themes"}}'>
+                <t t-call="mass_mailing_themes.theme_support_update_template"/>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Event &amp; Summit Promo -->
+    <template id="theme_event_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #0F2942;
+                --h3-color: #0F2942;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0F2942;border-radius:12px 12px 0 0;border-bottom:4px solid #00B394;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        LEADERSHIP SUMMIT
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_summit.jpg" alt="Event &amp; Summit Promo" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#0F2942;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#00B394;">LEADERSHIP SUMMIT</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">You Are Invited: Annual Innovation Summit</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Join executives, policymakers, and builders for two days of keynotes, practical workshops, and curated networking.</p>
+                        <a href="/event" style="display:inline-block;padding:12px 26px;background:#00B394;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Reserve Your Seat &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #00B394;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0F2942;">Keynote Sessions</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Practical panels covering operational scale, cross-border compliance, and customer experience.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0F2942;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0F2942;">Hands-On Clinics</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Interactive roundtables led by certified domain specialists with live Q&amp;A.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Kornte Corporate Newsletter -->
+    <template id="theme_newsletter_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #142641;
+                --h3-color: #142641;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#142641;border-radius:12px 12px 0 0;border-bottom:4px solid #00B394;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        MONTHLY BRIEFING
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_executive.jpg" alt="Kornte Corporate Newsletter" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#142641;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#00B394;">MONTHLY BRIEFING</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Your Monthly Operations &amp; Strategy Digest</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Key product milestones, customer case studies, governance insights, and upcoming dates curated for your team.</p>
+                        <a href="/blog" style="display:inline-block;padding:12px 26px;background:#00B394;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Read Full Edition &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #00B394;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Quarterly Highlights</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Read how multi-entity teams streamlined reporting, scheduling, and client communications.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #142641;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Upcoming Releases</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Preview new self-service portal capabilities, native apps, and automated workflows.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Academy &amp; Training -->
+    <template id="theme_training_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #0E3140;
+                --h3-color: #0E3140;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0E3140;border-radius:12px 12px 0 0;border-bottom:4px solid #059669;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        KORNTE ACADEMY
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_community.jpg" alt="Academy &amp; Training" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#0E3140;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#059669;">KORNTE ACADEMY</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Build Certified Team Mastery This Quarter</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Enrol your staff in instructor-led workshops and self-paced accreditation tracks with verifiable digital certificates.</p>
+                        <a href="/slides" style="display:inline-block;padding:12px 26px;background:#059669;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Explore Courses &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #059669;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0E3140;">Live Cohort Sessions</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Weekly guided labs tailored for operations leads, finance managers, and administrators.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0E3140;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0E3140;">Digital Credentials</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Instant QR-verifiable completion certificates issued directly to each learner profile.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: VIP Offer &amp; Voucher -->
+    <template id="theme_coupon_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #0D2F3A;
+                --h3-color: #0D2F3A;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D2F3A;border-radius:12px 12px 0 0;border-bottom:4px solid #F59E0B;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        EXCLUSIVE OFFER
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_executive.jpg" alt="VIP Offer &amp; Voucher" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#0D2F3A;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#F59E0B;">EXCLUSIVE OFFER</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Save 20% On Your Next Booking Or Renewal</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Thank you for partnering with us. Apply voucher code KORNTE20 at checkout before the end of the month.</p>
+                        <a href="/shop" style="display:inline-block;padding:12px 26px;background:#F59E0B;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Claim Your Offer &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #F59E0B;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0D2F3A;">Voucher Code: KORNTE20</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Valid on eligible bookings, event passes, and annual subscription renewals.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0D2F3A;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0D2F3A;">Flexible Redemption</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Redeem seamlessly online, in your client portal, or via your dedicated account desk.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Customer Briefing -->
+    <template id="theme_coffeebreak_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #1C2E44;
+                --h3-color: #1C2E44;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#1C2E44;border-radius:12px 12px 0 0;border-bottom:4px solid #00B394;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        FIVE-MINUTE READ
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_community.jpg" alt="Customer Briefing" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#1C2E44;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#00B394;">FIVE-MINUTE READ</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Three Quick Wins For Your Operations Desk</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Practical tips designed to help your team save hours every week without changing how people work.</p>
+                        <a href="/contactus" style="display:inline-block;padding:12px 26px;background:#00B394;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">See Workflow Tips &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #00B394;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#1C2E44;">Automate Reminders</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Cut missed appointments by sending timely email and mobile reminders automatically.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #1C2E44;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#1C2E44;">Standardize Approvals</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Route requests with clear thresholds, audit logs, and one-tap sign-off.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Editorial Digest -->
+    <template id="theme_blogging_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #142641;
+                --h3-color: #142641;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#142641;border-radius:12px 12px 0 0;border-bottom:4px solid #0EA5A4;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        EDITORIAL PICKS
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_travel.jpg" alt="Editorial Digest" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#142641;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#0EA5A4;">EDITORIAL PICKS</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Fresh Perspectives &amp; Research Articles</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Deep-dive playbooks and field stories written by practitioners across finance, service delivery, and governance.</p>
+                        <a href="/blog" style="display:inline-block;padding:12px 26px;background:#0EA5A4;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Browse Articles &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0EA5A4;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Featured Analysis</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Designing multi-company reporting structures that stay audit-ready as you expand.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #142641;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Field Case Study</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Modernizing customer booking and membership portals without disrupting legacy workflows.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Executive Magazine -->
+    <template id="theme_magazine_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #142641;
+                --h3-color: #142641;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#142641;border-radius:12px 12px 0 0;border-bottom:4px solid #3B82F6;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        QUARTERLY REVIEW
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_executive.jpg" alt="Executive Magazine" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#142641;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#3B82F6;">QUARTERLY REVIEW</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">The Executive Operations Review</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Strategic interviews, market benchmarks, and leadership essays crafted for boards and senior management.</p>
+                        <a href="/blog" style="display:inline-block;padding:12px 26px;background:#3B82F6;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Open Digital Issue &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #3B82F6;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Boardroom Insights</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Navigating regulatory localization across multi-country subsidiaries with confidence.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #142641;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Digital Delivery</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Why unified mobile, desktop, and web portals outperform disconnected point tools.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Product Launch Announcement -->
+    <template id="theme_bignews_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #0D1B30;
+                --h3-color: #0D1B30;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:12px 12px 0 0;border-bottom:4px solid #00B394;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        MAJOR ANNOUNCEMENT
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_executive.jpg" alt="Product Launch Announcement" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#0D1B30;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#00B394;">MAJOR ANNOUNCEMENT</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Introducing Our Next-Generation Release</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Cleaner interfaces, faster workflows, native cross-platform portals, and rock-solid multi-company governance.</p>
+                        <a href="/contactus" style="display:inline-block;padding:12px 26px;background:#00B394;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">View Release Highlights &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #00B394;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0D1B30;">What Is New</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Refreshed dashboards that auto-adapt to every role plus dedicated self-service web portals.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0D1B30;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0D1B30;">Zero-Disruption Rollout</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Existing records, permissions, and historical ledgers stay fully preserved during upgrades.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Seasonal Campaign -->
+    <template id="theme_promotion_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #0E3A43;
+                --h3-color: #0E3A43;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0E3A43;border-radius:12px 12px 0 0;border-bottom:4px solid #10B981;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        SEASONAL COLLECTION
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_travel.jpg" alt="Seasonal Campaign" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#0E3A43;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#10B981;">SEASONAL COLLECTION</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Discover What Is Trending This Season</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Curated packages, featured services, and transparent direct pricing ready for instant online confirmation.</p>
+                        <a href="/shop" style="display:inline-block;padding:12px 26px;background:#10B981;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Explore Collection &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #10B981;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0E3A43;">Priority Availability</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Lock in preferred dates and allocations directly through our live catalog.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0E3A43;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0E3A43;">Dedicated Support</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Every order includes tracked updates, instant receipts, and responsive local assistance.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Roadshow Schedule -->
+    <template id="theme_roadshow1_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #0F2942;
+                --h3-color: #0F2942;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0F2942;border-radius:12px 12px 0 0;border-bottom:4px solid #0284C7;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        REGIONAL ROADSHOW
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_summit.jpg" alt="Roadshow Schedule" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#0F2942;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#0284C7;">REGIONAL ROADSHOW</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Meet Our Team Live In A City Near You</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Experience live product demonstrations, architecture reviews, and executive networking stops across our tour.</p>
+                        <a href="/event" style="display:inline-block;padding:12px 26px;background:#0284C7;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">View Tour Dates &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0284C7;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0F2942;">Morning Keynotes (09:00)</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Strategic roadmap presentation, live Q&amp;A, and customer success stories.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0F2942;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0F2942;">Afternoon Clinics (14:00)</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">One-on-one consultations covering fiscal localization, portals, and integrations.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Roadshow Follow-Up -->
+    <template id="theme_roadshow2_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #113042;
+                --h3-color: #113042;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#113042;border-radius:12px 12px 0 0;border-bottom:4px solid #0D9488;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        THANK YOU FOR ATTENDING
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_community.jpg" alt="Roadshow Follow-Up" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#113042;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#0D9488;">THANK YOU FOR ATTENDING</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Presentation Slides, Recordings &amp; Next Steps</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">We appreciate your time joining our session. Access the presentation deck, checklist, and direct booking link below.</p>
+                        <a href="/appointments" style="display:inline-block;padding:12px 26px;background:#0D9488;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Schedule Walkthrough &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0D9488;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#113042;">Session Resources</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Download slide summaries, implementation checklists, and architecture reference notes.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #113042;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#113042;">Book A Follow-Up</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Schedule a tailored walkthrough with our solutions team for your organization.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Membership Welcome (Kornte) -->
+    <template id="theme_membership_welcome_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #142641;
+                --h3-color: #142641;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#142641;border-radius:12px 12px 0 0;border-bottom:4px solid #2563EB;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        WELCOME ABOARD
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_community.jpg" alt="Membership Welcome (Kornte)" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#142641;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#2563EB;">WELCOME ABOARD</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Your Official Membership Is Now Active</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Welcome to our network. Your digital membership credential, directory profile, and member resources are ready.</p>
+                        <a href="/members/directory" style="display:inline-block;padding:12px 26px;background:#2563EB;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Open Member Portal &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #2563EB;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Digital Credential</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Access your QR-verifiable membership card anytime from the web or native mobile portal.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #142641;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Member Benefits</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Register for member-only briefings, working groups, and partner programs.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Donor Impact Report (Kornte) -->
+    <template id="theme_donor_impact_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #0E3A43;
+                --h3-color: #0E3A43;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0E3A43;border-radius:12px 12px 0 0;border-bottom:4px solid #00B394;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        TRANSPARENT IMPACT
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_community.jpg" alt="Donor Impact Report (Kornte)" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#0E3A43;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#00B394;">TRANSPARENT IMPACT</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Thank You: See What Your Support Achieved</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Your generosity directly funded verified milestones this quarter. Review audited outcomes and upcoming initiatives.</p>
+                        <a href="/fundraising" style="display:inline-block;padding:12px 26px;background:#00B394;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Read Impact Summary &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #00B394;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0E3A43;">Verified Outcomes</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">100% milestone-tracked program disbursements with downloadable tax receipts.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0E3A43;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0E3A43;">Sustained Giving</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Explore matching grants, institutional partnerships, or flexible recurring contributions.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+
+    <!-- Kornte Original Responsive Email Theme: Service &amp; Support Update (Kornte) -->
+    <template id="theme_support_update_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #FFFFFF;
+                --h2-color: #142641;
+                --h3-color: #142641;
+                --body-color: #334155;
+                font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            }
+            @media only screen and (max-width: 620px) {
+                .km-stack { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+                .km-pad { padding: 24px 18px !important; }
+            }
+        </style>
+        <div class="s_mail_block_header_social o_mail_snippet_general" data-snippet="s_mail_block_header_social" style="background-color:#F3F6FA;padding:20px 12px 0;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#142641;border-radius:12px 12px 0 0;border-bottom:4px solid #0284C7;">
+                <tr>
+                    <td style="padding:18px 28px;" align="left">
+                        <a href="/" style="text-decoration:none;display:inline-flex;align-items:center;">
+                            <img src="/website/static/src/img/kornte_logo_white.svg" alt="Company Logo" height="32" style="height:32px;width:auto;display:block;border:0;"/>
+                        </a>
+                    </td>
+                    <td style="padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#7CF5DF;text-transform:uppercase;" align="right">
+                        CUSTOMER CARE
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_cover o_mail_snippet_general" data-snippet="s_cover" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;">
+                <tr>
+                    <td style="padding:0;">
+                        <img src="/mass_mailing_themes/static/src/img/kornte/banner_executive.jpg" alt="Service &amp; Support Update (Kornte)" width="640" style="width:100%;max-width:640px;height:auto;display:block;border:0;"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="km-pad" style="padding:32px 32px 24px;background:#142641;color:#FFFFFF;">
+                        <p style="margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#0284C7;">CUSTOMER CARE</p>
+                        <h1 style="margin:0 0 12px;font-size:26px;line-height:1.22;font-weight:800;color:#FFFFFF;">Important Service &amp; Portal Availability Update</h1>
+                        <p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#DCE6F2;">Clear, concise operational communication from our support desk so your team always stays informed.</p>
+                        <a href="/helpdesk" style="display:inline-block;padding:12px 26px;background:#0284C7;color:#07221E;font-size:14px;font-weight:800;text-decoration:none;border-radius:8px;">Visit Support Center &#8594;</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_two_columns o_mail_snippet_general" data-snippet="s_two_columns" style="background-color:#F3F6FA;padding:0 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#FFFFFF;border-left:1px solid #DCE4EE;border-right:1px solid #DCE4EE;">
+                <tr>
+                    <td class="km-pad" style="padding:28px 28px 24px;">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="km-stack" width="50%" valign="top" style="padding-right:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #0284C7;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Status &amp; Reliability</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">All core services are operating normally with continuous monitoring and automated backups.</p>
+                                    </div>
+                                </td>
+                                <td class="km-stack" width="50%" valign="top" style="padding-left:10px;">
+                                    <div style="background:#F8FAFC;border:1px solid #DCE4EE;border-top:3px solid #142641;border-radius:10px;padding:18px;">
+                                        <h3 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#142641;">Need Assistance?</h3>
+                                        <p style="margin:0;font-size:13.5px;line-height:1.55;color:#475569;">Submit a tracked support ticket anytime or explore step-by-step self-service guides.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="s_mail_block_footer_social o_mail_snippet_general" data-snippet="s_mail_block_footer_social" style="background-color:#F3F6FA;padding:0 12px 24px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:640px;margin:0 auto;background:#0D1B30;border-radius:0 0 12px 12px;color:#94A3B8;">
+                <tr>
+                    <td style="padding:22px 28px;text-align:center;font-size:12px;line-height:1.6;color:#CBD5E1;">
+                        <strong style="color:#FFFFFF;font-size:13px;">Kornte Organization Communications</strong><br/>
+                        Sent on behalf of your active organization workspace &#183; Responsive &#183; Accessible<br/>
+                        <a href="/unsubscribe_from_list" style="color:#7CF5DF;text-decoration:underline;">Unsubscribe</a>
+                        &#160;&#183;&#160;
+                        <a href="/contactus" style="color:#CBD5E1;text-decoration:underline;">Contact Support</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </template>
+</kornte>

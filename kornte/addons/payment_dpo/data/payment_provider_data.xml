@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte noupdate="1">
+
+    <record id="payment.payment_provider_dpo" model="payment.provider" forcecreate="1">
+        <field name="payment_method_ids" eval="[Command.set([                       ref('payment.payment_method_dpo'),                   ])]"/>
+    <field name="module_id" ref="base.module_payment_dpo"/>
+        <field name="image_128" type="base64" file="payment_dpo/static/description/icon.png"/>
+        <field name="name">DPO Pay</field>
+        <field name="code">dpo</field>
+        <field name="redirect_form_view_id" ref="redirect_form"/>
+    <field name="state">disabled</field></record>
+
+</kornte>

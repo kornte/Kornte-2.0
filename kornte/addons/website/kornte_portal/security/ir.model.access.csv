@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kornte_portal_communication_user,partner.workspace.communication.user,model_partner_workspace_communication,base.group_user,1,1,1,1
+access_kornte_portal_communication_portal,partner.workspace.communication.portal,model_partner_workspace_communication,base.group_portal,1,0,1,0
+access_kornte_portal_request_user,kornte.portal.request.user,model_kornte_portal_request,base.group_user,1,1,1,0
+access_kornte_portal_request_portal,kornte.portal.request.portal,model_kornte_portal_request,base.group_portal,1,1,1,0
+access_kornte_portal_request_system,kornte.portal.request.system,model_kornte_portal_request,base.group_system,1,1,1,1
+access_kornte_portal_request_log_user,kornte.portal.request.log.user,model_kornte_portal_request_log,base.group_user,1,0,1,0
+access_kornte_portal_request_log_portal,kornte.portal.request.log.portal,model_kornte_portal_request_log,base.group_portal,1,0,1,0
+access_kornte_portal_request_log_system,kornte.portal.request.log.system,model_kornte_portal_request_log,base.group_system,1,1,1,1
+access_kornte_portal_error_log_system,kornte.portal.error.log.system,model_kornte_portal_error_log,base.group_system,1,1,1,1

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="web.KornteDashboardAction">
+        <div class="kdash-root">
+            <div class="kdash-scroll">
+                <t t-set="spec" t-value="state.spec"/>
+
+                <t t-if="state.error and !spec">
+                    <header class="kdash-header">
+                        <div class="kdash-header-copy">
+                            <span class="kdash-eyebrow">OVERVIEW</span>
+                            <h1 t-esc="props.action?.name || 'Dashboard'"/>
+                        </div>
+                        <div class="kdash-header-actions">
+                            <button type="button" class="kdash-btn-secondary" t-on-click="refresh">
+                                <i class="fa fa-refresh"/><span>Refresh</span>
+                            </button>
+                        </div>
+                    </header>
+                    <KornteStateView mode="'error'" message="state.error" onRetry="() => this.refresh()"/>
+                </t>
+
+                <t t-elif="spec">
+                    <!-- 1. Authoritative Full-Bleed Navy Header Band -->
+                    <header class="kdash-header">
+                        <div class="kdash-header-copy">
+                            <span t-if="eyebrowText" class="kdash-eyebrow" t-esc="eyebrowText"/>
+                            <h1 t-esc="spec.header.title or props.action?.name or 'Overview'"/>
+                            <p t-if="spec.header.description" t-esc="spec.header.description"/>
+                        </div>
+                        <div class="kdash-header-actions">
+                            <t t-foreach="spec.actions or []" t-as="btn" t-key="btn_index">
+                                <button type="button"
+                                        t-att-class="btn.primary ? 'kdash-btn-primary' : 'kdash-btn-secondary'"
+                                        t-on-click="() => this.open(btn.action)">
+                                    <i t-if="btn.icon" t-attf-class="fa {{ btn.icon }}"/>
+                                    <span t-esc="btn.label"/>
+                                </button>
+                            </t>
+                            <button type="button" class="kdash-btn-secondary"
+                                    t-on-click="refresh" t-att-disabled="state.loading" title="Refresh">
+                                <i t-attf-class="fa fa-refresh {{ state.loading ? 'fa-spin' : '' }}"/>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- 1b. Optional Multi-Page Dashboard Sub-Navigation -->
+                    <nav t-if="visibleTabs.length" class="kdash-subnav" aria-label="Dashboard pages">
+                        <button t-foreach="visibleTabs" t-as="tab" t-key="tab_index" type="button"
+                                t-attf-class="kdash-subnav-tab {{ tab.active ? 'is-active' : '' }}"
+                                t-on-click="() => this.open(tab.action)">
+                            <i t-if="tab.icon" t-attf-class="fa {{ tab.icon }}"/>
+                            <span t-esc="tab.label"/>
+                            <span t-if="tab.badge !== undefined and tab.badge !== null" class="kdash-subnav-badge" t-esc="tab.badge"/>
+                        </button>
+                    </nav>
+
+                    <!-- Non-blocking refresh error banner if stale data is visible -->
+                    <KornteStateView t-if="state.error" mode="'error'" message="state.error" onRetry="() => this.refresh()"/>
+
+                    <!-- 2. Full-Width Top KPI Summary Strip (flush beneath header) -->
+                    <section t-if="summaryKpis.length" class="kdash-summary" t-att-style="summaryColsStyle">
+                        <button t-foreach="summaryKpis" t-as="kpi" t-key="kpi_index" type="button"
+                                t-attf-class="kdash-summary-item {{ toneClass(kpi.tone) }} {{ kpi.action ? 'is-clickable' : '' }}"
+                                t-att-disabled="!kpi.action"
+                                t-on-click="() => this.open(kpi.action)">
+                            <span>
+                                <i t-if="kpi.icon" t-attf-class="fa {{ kpi.icon }}"/>
+                                <t t-esc="kpi.label"/>
+                            </span>
+                            <strong t-esc="format(kpi.value, kpi.fmt)"/>
+                            <small t-if="kpi.sub" t-esc="kpi.sub"/>
+                        </button>
+                    </section>
+
+                    <!-- 3. Quick Actions & Filter Toolbar Card (5px #00B394 stripe) -->
+                    <section t-if="(spec.filters and spec.filters.length) or (spec.links and spec.links.length)" class="kdash-toolbar">
+                        <div class="kdash-filters" t-if="spec.filters and spec.filters.length">
+                            <label t-foreach="spec.filters" t-as="flt" t-key="flt.key" class="kdash-filter">
+                                <span t-esc="flt.label"/>
+                                <select t-on-change="(ev) => this.onFilterChange(flt.key, ev)">
+                                    <option t-foreach="flt.options" t-as="opt" t-key="opt[0]"
+                                            t-att-value="opt[0]" t-att-selected="opt[0] == flt.value"
+                                            t-esc="opt[1]"/>
+                                </select>
+                            </label>
+                            <span t-if="updatedLabel" class="kdash-updated">
+                                <i class="fa fa-clock-o"/>
+                                <t t-esc="updatedLabel"/>
+                            </span>
+                        </div>
+                        <div t-else="" class="kdash-toolbar-lead">
+                            <strong>Quick Actions</strong>
+                            <small t-if="updatedLabel">Updated <t t-esc="updatedLabel"/></small>
+                        </div>
+
+                        <div t-if="spec.links and spec.links.length" class="kdash-toolbar-actions">
+                            <button t-foreach="spec.links" t-as="lnk" t-key="lnk_index" type="button"
+                                    t-on-click="() => this.open(lnk.action)">
+                                <i t-if="lnk.icon" t-attf-class="fa {{ lnk.icon }}"/>
+                                <span t-esc="lnk.label"/>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- 4. Grouped Mint-Header KPI Cards (auto-balanced columns, zero blank space) -->
+                    <section t-if="visibleKpiGroups.length or overflowKpis.length"
+                             class="kdash-kpi-groups"
+                             t-att-style="kpiGroupsStyle">
+                        <article t-foreach="visibleKpiGroups" t-as="grp" t-key="grp_index"
+                                 t-attf-class="kdash-kpi-group {{ visibleKpiGroups.length === 1 ? 'is-solo' : '' }}">
+                            <header>
+                                <i t-if="grp.icon" t-attf-class="fa {{ grp.icon }}"/>
+                                <span t-esc="grp.title"/>
+                            </header>
+                            <div class="kdash-kpis" t-attf-style="--kdash-group-cols: {{ Math.min(Math.max((grp.items || []).length, 1), 4) }};">
+                                <button t-foreach="grp.items or []" t-as="kpi" t-key="kpi_index" type="button"
+                                        t-attf-class="kdash-kpi {{ kpiToneClass(kpi.tone) }} {{ kpi.action ? 'is-clickable' : '' }}"
+                                        t-att-disabled="!kpi.action"
+                                        t-on-click="() => this.open(kpi.action)">
+                                    <span t-esc="kpi.label"/>
+                                    <strong t-esc="format(kpi.value, kpi.fmt)"/>
+                                    <small t-if="kpi.sub" t-esc="kpi.sub"/>
+                                </button>
+                            </div>
+                        </article>
+                        <article t-if="overflowKpis.length" class="kdash-kpi-group" style="grid-column: 1 / -1;">
+                            <header>
+                                <i class="fa fa-th-large"/>
+                                <span>Additional Indicators</span>
+                            </header>
+                            <div class="kdash-kpis" t-attf-style="--kdash-group-cols: {{ Math.min(overflowKpis.length, 4) }};">
+                                <button t-foreach="overflowKpis" t-as="kpi" t-key="kpi_index" type="button"
+                                        t-attf-class="kdash-kpi {{ kpiToneClass(kpi.tone) }} {{ kpi.action ? 'is-clickable' : '' }}"
+                                        t-att-disabled="!kpi.action"
+                                        t-on-click="() => this.open(kpi.action)">
+                                    <span t-esc="kpi.label"/>
+                                    <strong t-esc="format(kpi.value, kpi.fmt)"/>
+                                    <small t-if="kpi.sub" t-esc="kpi.sub"/>
+                                </button>
+                            </div>
+                        </article>
+                    </section>
+
+                    <!-- 5. 12-Column Auto-Compacting Detail / Activity / Chart Panels (zero blank columns) -->
+                    <section t-if="normalizedSections.length" class="kdash-sections" data-kdash-packed="1">
+                        <t t-foreach="normalizedSections" t-as="section" t-key="section_index">
+                            <t t-foreach="section" t-as="panel" t-key="section_index + '_' + panel_index">
+                                <article t-att-class="panelSpanClass(panel) + (panel.type === 'metrics' ? ' is-mint-header' : '')"
+                                         t-att-data-kdash-span="panel._normSpan">
+                                    <header>
+                                        <span class="kdash-panel-title">
+                                            <i t-if="panel.icon" t-attf-class="fa {{ panel.icon }}"/>
+                                            <t t-esc="panel.title"/>
+                                        </span>
+                                        <small t-if="panel.subtitle" class="kdash-panel-sub" t-esc="panel.subtitle"/>
+                                        <button t-if="panel.action" type="button" class="kdash-panel-link"
+                                                t-on-click="() => this.open(panel.action)">
+                                            View all
+                                        </button>
+                                    </header>
+                                    <div class="kdash-panel-body">
+                                        <t t-call="web.KornteDashboardPanelBody"/>
+                                    </div>
+                                </article>
+                            </t>
+                        </t>
+                    </section>
+                </t>
+
+                <KornteStateView t-elif="state.loading" mode="'loading'" message="'Loading overview…'"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web.KornteDashboardPanelBody">
+        <!-- rows -->
+        <t t-if="panel.type === 'rows'">
+            <div t-if="panel.items?.length" class="kdash-rows">
+                <button t-foreach="panel.items" t-as="row" t-key="row_index" type="button"
+                        t-attf-class="kdash-row {{ row.action ? 'is-clickable' : '' }}"
+                        t-att-disabled="!row.action"
+                        t-on-click="() => this.open(row.action)">
+                    <i t-if="row.icon" t-attf-class="fa {{ row.icon }} kdash-row-icon"/>
+                    <span class="kdash-row-main">
+                        <strong t-esc="row.title"/>
+                        <small t-if="row.subtitle" t-esc="row.subtitle"/>
+                    </span>
+                    <span t-if="row.value !== null and row.value !== undefined"
+                          class="kdash-row-value" t-esc="format(row.value, row.fmt or 'int')"/>
+                    <span t-if="row.badge"
+                          t-attf-class="kdash-badge {{ toneClass(row.badge.tone) }}"
+                          t-esc="row.badge.label"/>
+                </button>
+            </div>
+            <KornteStateView t-else="" mode="'empty'" message="panel.empty or 'No records to display.'"/>
+        </t>
+
+        <!-- bars -->
+        <t t-elif="panel.type === 'bars'">
+            <div t-if="panel.items?.length" class="kdash-bars">
+                <button t-foreach="panel.items" t-as="bar" t-key="bar_index" type="button"
+                        t-attf-class="kdash-bar {{ toneClass(bar.tone or 'accent') }} {{ bar.action ? 'is-clickable' : '' }}"
+                        t-att-disabled="!bar.action"
+                        t-on-click="() => this.open(bar.action)">
+                    <span class="kdash-bar-top">
+                        <span class="kdash-bar-label" t-esc="bar.label"/>
+                        <span class="kdash-bar-value" t-esc="format(bar.value, bar.fmt)"/>
+                    </span>
+                    <span class="kdash-bar-track">
+                        <span class="kdash-bar-fill" t-attf-style="width: {{ bar.pct }}%"/>
+                    </span>
+                    <small t-if="bar.sub" class="kdash-bar-sub" t-esc="bar.sub"/>
+                </button>
+            </div>
+            <KornteStateView t-else="" mode="'empty'" message="panel.empty or 'No data available.'"/>
+        </t>
+
+        <!-- chart -->
+        <t t-elif="panel.type === 'chart'">
+            <KornteChartPanel t-if="hasChartData(panel)" panel="panel" currency="spec.currency"/>
+            <KornteStateView t-else="" mode="'empty'" message="panel.empty or 'No chart data for this period.'"/>
+        </t>
+
+        <!-- table -->
+        <t t-elif="panel.type === 'table'">
+            <div t-if="panel.rows?.length" class="kdash-table-wrap">
+                <table class="kdash-table">
+                    <thead>
+                        <tr>
+                            <th t-foreach="panel.columns" t-as="col" t-key="col.key"
+                                t-attf-class="text-{{ col.align || 'start' }}" t-esc="col.label"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="panel.rows" t-as="line" t-key="line_index"
+                            t-att-class="line._action ? 'is-clickable' : ''"
+                            t-on-click="() => this.open(line._action)">
+                            <td t-foreach="panel.columns" t-as="col" t-key="col.key"
+                                t-attf-class="text-{{ col.align || 'start' }}">
+                                <span t-if="line[col.key] and line[col.key].tone"
+                                      t-attf-class="kdash-badge {{ toneClass(line[col.key].tone) }}"
+                                      t-esc="line[col.key].label"/>
+                                <t t-else="" t-esc="format(line[col.key], col.fmt)"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <KornteStateView t-else="" mode="'empty'" message="panel.empty or 'No rows to display.'"/>
+        </t>
+
+        <!-- metrics -->
+        <t t-elif="panel.type === 'metrics'">
+            <div t-if="panel.items?.length" class="kdash-metrics">
+                <button t-foreach="panel.items" t-as="metric" t-key="metric_index" type="button"
+                        t-attf-class="kdash-metric {{ toneClass(metric.tone) }} {{ metric.action ? 'is-clickable' : '' }}"
+                        t-att-disabled="!metric.action"
+                        t-on-click="() => this.open(metric.action)">
+                    <span t-esc="metric.label"/>
+                    <strong t-esc="format(metric.value, metric.fmt)"/>
+                    <small t-if="metric.sub" t-esc="metric.sub"/>
+                </button>
+            </div>
+            <KornteStateView t-else="" mode="'empty'" message="panel.empty or 'No metrics to display.'"/>
+        </t>
+
+        <!-- alerts -->
+        <t t-elif="panel.type === 'alerts'">
+            <div t-if="panel.items?.length" class="kdash-alerts">
+                <button t-foreach="panel.items" t-as="alert" t-key="alert_index" type="button"
+                        t-attf-class="kdash-alert {{ toneClass(alert.tone) }} {{ alert.action ? 'is-clickable' : '' }}"
+                        t-att-disabled="!alert.action"
+                        t-on-click="() => this.open(alert.action)">
+                    <i t-attf-class="fa {{ alert.icon or 'fa-info-circle' }}"/>
+                    <span t-esc="alert.text"/>
+                </button>
+            </div>
+            <KornteStateView t-else="" mode="'empty'" message="panel.empty or 'No alerts.'"/>
+        </t>
+
+        <!-- progress -->
+        <t t-elif="panel.type === 'progress'">
+            <div t-if="panel.items?.length" class="kdash-bars">
+                <button t-foreach="panel.items" t-as="item" t-key="item_index" type="button"
+                        t-attf-class="kdash-bar {{ toneClass(item.tone) }} {{ item.action ? 'is-clickable' : '' }}"
+                        t-att-disabled="!item.action"
+                        t-on-click="() => this.open(item.action)">
+                    <span class="kdash-bar-top">
+                        <span class="kdash-bar-label" t-esc="item.label"/>
+                        <span class="kdash-bar-value">
+                            <t t-esc="format(item.value, item.fmt)"/> / <t t-esc="format(item.target, item.fmt)"/>
+                        </span>
+                    </span>
+                    <span class="kdash-bar-track">
+                        <span class="kdash-bar-fill" t-attf-style="width: {{ Math.min(item.pct, 100) }}%"/>
+                    </span>
+                    <small class="kdash-bar-sub">
+                        <t t-esc="format(item.pct, 'pct')"/>
+                        <t t-if="item.sub"> · <t t-esc="item.sub"/></t>
+                    </small>
+                </button>
+            </div>
+            <KornteStateView t-else="" mode="'empty'" message="panel.empty or 'No targets configured.'"/>
+        </t>
+
+        <!-- text -->
+        <t t-elif="panel.type === 'text'">
+            <p class="kdash-text" t-esc="panel.text"/>
+        </t>
+    </t>
+
+</templates>

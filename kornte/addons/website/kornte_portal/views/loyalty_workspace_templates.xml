@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <template id="workspace_loyalty_cards" name="Loyalty Cards in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title"><h2>Loyalty &amp; Wallets</h2><p>Your active reward balances and wallet cards.</p></div>
+        <div class="pw-card-grid" t-if="loyalty_cards">
+          <a t-foreach="loyalty_cards" t-as="card" class="pw-record-card" t-attf-href="/workspace/loyalty/#{card.id}/history">
+            <span class="pw-kicker" t-out="card.program_id.program_type.title()"/><h3 t-out="card.program_id.name"/>
+            <p t-out="card.points_display"/><small t-if="card.expiration_date">Expires <span t-field="card.expiration_date"/></small>
+          </a>
+        </div>
+        <div class="pw-empty" t-if="not loyalty_cards"><i class="fa fa-gift" title="Gift"/><h3>No active cards</h3></div>
+      </section>
+    </t>
+  </template>
+
+  <template id="workspace_loyalty_history" name="Loyalty History in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title"><div><span class="pw-kicker">Transaction history</span><h2 t-out="loyalty_card.program_id.name"/></div><span class="pw-badge" t-out="loyalty_card.points_display"/></div>
+        <div class="table-responsive" t-if="history_lines">
+          <table class="pw-table"><thead><tr><th>Date</th><th>Description</th><th>Issued</th><th>Used</th></tr></thead>
+            <tbody><tr t-foreach="history_lines" t-as="line"><td><span t-field="line.create_date"/></td><td t-out="line.description"/><td t-out="line.issued"/><td t-out="line.used"/></tr></tbody>
+          </table>
+        </div>
+        <div class="pw-empty" t-if="not history_lines"><i class="fa fa-history" title="History"/><h3>No transactions yet</h3></div>
+        <t t-call="portal.pager"/>
+      </section>
+    </t>
+  </template>
+</kornte>

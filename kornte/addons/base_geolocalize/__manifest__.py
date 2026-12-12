@@ -1,0 +1,15 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{'name': 'Partners Geolocation',
+ 'version': '2.0.2.1',
+ 'category': 'Sales/Sales',
+ 'description': '\nPartners Geolocation\n========================\n    ',
+ 'depends': ['base_setup'],
+ 'data': ['security/ir.model.access.csv',
+          'views/geo_provider_view.xml',
+          'views/res_partner_views.xml',
+          'views/res_config_settings_views.xml',
+          'data/data.xml'],
+ 'installable': True,
+ 'author': 'Kornte Team',
+ 'license': 'LGPL-3',
+ 'website': ''}

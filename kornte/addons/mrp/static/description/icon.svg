@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0c1322"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Large Factory Gear -->
+  <circle cx="52" cy="56" r="14" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <path d="M52 34 v8 M52 70 v8 M30 56 h8 M66 56 h8 M37 41 l6 6 M61 65 l6 6 M37 71 l6 -6 M61 47 l6 -6" fill="none" stroke="#fafafa" stroke-width="6" stroke-linecap="round"/>
+  <!-- Small Interlocking Gear in Accent -->
+  <circle cx="86" cy="80" r="10" fill="none" stroke="#60a5fa" stroke-width="5"/>
+  <path d="M86 64 v6 M86 90 v6 M70 80 h6 M96 80 h6" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <data>
+        <record id="view_base_document_layout" model="ir.ui.view">
+            <field name="name">Document Layout</field>
+            <field name="model">base.document.layout</field>
+            <field name="arch" type="xml">
+                <form class="o_document_layout">
+                    <group>
+                        <group class="o_document_layout_company">
+                            <field name="company_id" invisible="1"/>
+                            <field name="external_report_layout_id" invisible="1" />
+                            <field name="logo_primary_color" invisible="1" />
+                            <field name="logo_secondary_color" invisible="1" />
+
+                            <field name="report_layout_id" string="Layout" widget="selection_badge" required="1" options="{'horizontal': true, 'size': 'sm'}"/>
+                            <field name="layout_background" string="Background" widget="selection" required="1"/>
+                            <field name="layout_background_image" options="{'accepted_file_extensions': 'image/*'}" invisible="layout_background != 'Custom'" required="layout_background == 'Custom'">Upload your file</field>
+                            <field name="font" string="Text" widget="selection" required="1"/>
+                            <field name="logo" string="Logo" widget="image" options="{'size': [0, 50]}"/>
+
+                            <label for="primary_color" string="Colors"/>
+                            <div class="o_document_layout_colors d-flex align-items-end mb-4">
+                                <field name="primary_color" widget="color" class="w-auto m-0 me-1"/>
+                                <field name="secondary_color" widget="color" class="w-auto m-0"/>
+                                <a class="o_custom_colors btn btn-secondary btn-sm position-relative ms-2" role="button" title="Reset to logo colors" invisible="not custom_colors">
+                                    <i class="fa fa-repeat"/> Reset
+                                    <field name="custom_colors" class="position-absolute top-0 start-0 w-100 h-100 opacity-0" nolabel="1"/>
+                                </a>
+                            </div>
+
+                            <field name="company_details" string="Address" options="{'resizable': false}"/>
+                            <field name="report_header" string="Tagline" placeholder="e.g. Global Business Solutions" options="{'resizable': false}"/>
+                            <field name="report_footer" placeholder="Write your phone, email, bank account, tax ID, ..." string="Footer" options="{'resizable': false}"/>
+                            <field name="paperformat_id" widget="selection" required="1"/>
+                            <field name="doc_studio_installed" invisible="1"/>
+
+                            <!-- Kornte v6.0.0 Open Source / Community Document Layout Enhancements (LGPL-3, no Pro Engine required) -->
+                            <separator string="Reusable Layout Presets"/>
+                            <field name="preset_id" placeholder="Load saved company preset..."/>
+                            <div class="d-flex gap-1 mb-2" colspan="2">
+                                <field name="preset_save_name" placeholder="New preset name..." class="flex-fill"/>
+                                <button name="action_save_as_preset" type="object" string="Save Preset" class="btn btn-sm btn-outline-primary"/>
+                            </div>
+
+                            <separator string="Typography &amp; Palette"/>
+                            <field name="doc_font_size_pt"/>
+                            <field name="doc_heading_weight"/>
+                            <field name="doc_accent_color" widget="color"/>
+                            <field name="doc_text_color" widget="color"/>
+
+                            <separator string="Logo &amp; Table Formatting"/>
+                            <field name="doc_logo_position"/>
+                            <field name="doc_logo_height_px"/>
+                            <field name="doc_block_spacing"/>
+                            <field name="doc_table_style"/>
+                            <field name="doc_table_header_bg" widget="color"/>
+                            <field name="doc_table_header_color" widget="color"/>
+
+                            <separator string="Page Size &amp; Margins (mm)"/>
+                            <field name="doc_page_size"/>
+                            <field name="doc_orientation"/>
+                            <field name="doc_margin_top_mm"/>
+                            <field name="doc_margin_bottom_mm"/>
+                            <field name="doc_margin_left_mm"/>
+                            <field name="doc_margin_right_mm"/>
+                            <field name="doc_show_page_numbers"/>
+                            <field name="doc_payment_details" placeholder="Bank name, account / IBAN, MPESA paybill, reference instructions..."/>
+                        </group>
+                        <div class="o_preview">
+                            <field name="preview" widget="iframe_wrapper" class="preview_document_layout d-flex justify-content-center mb-0"/>
+                        </div>
+                    </group>
+                    <footer>
+                        <button string="Continue" class="btn-primary" type="object" name="document_layout_save" data-hotkey="q"/>
+                        <button string="Manage Presets" class="btn-secondary" type="object" name="action_open_preset_library"/>
+                        <button special="cancel" data-hotkey="x" string="Discard" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="rule_web_document_layout_preset_multi_company" model="ir.rule">
+            <field name="name">Document Layout Preset: multi-company</field>
+            <field name="model_id" ref="model_web_document_layout_preset"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="view_web_document_layout_preset_list" model="ir.ui.view">
+            <field name="name">web.document.layout.preset.list</field>
+            <field name="model">web.document.layout.preset</field>
+            <field name="arch" type="xml">
+                <list string="Saved Document Layout Presets">
+                    <field name="name"/>
+                    <field name="report_layout_id"/>
+                    <field name="page_size"/>
+                    <field name="orientation"/>
+                    <field name="table_style"/>
+                    <field name="font_size_pt"/>
+                    <field name="is_default"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <button name="action_apply_to_company" type="object" string="Apply" class="btn-primary btn-sm"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_web_document_layout_preset_form" model="ir.ui.view">
+            <field name="name">web.document.layout.preset.form</field>
+            <field name="model">web.document.layout.preset</field>
+            <field name="arch" type="xml">
+                <form string="Document Layout Preset">
+                    <header>
+                        <button name="action_apply_to_company" type="object" string="Apply to Company" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group string="General">
+                                <field name="name"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="report_layout_id"/>
+                                <field name="is_default"/>
+                                <field name="notes"/>
+                            </group>
+                            <group string="Page Setup">
+                                <field name="page_size"/>
+                                <field name="orientation"/>
+                                <field name="margin_top_mm"/>
+                                <field name="margin_bottom_mm"/>
+                                <field name="margin_left_mm"/>
+                                <field name="margin_right_mm"/>
+                                <field name="show_page_numbers"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Typography &amp; Colors">
+                                <field name="font"/>
+                                <field name="font_size_pt"/>
+                                <field name="heading_weight"/>
+                                <field name="primary_color" widget="color"/>
+                                <field name="secondary_color" widget="color"/>
+                                <field name="accent_color" widget="color"/>
+                                <field name="text_color" widget="color"/>
+                            </group>
+                            <group string="Logo &amp; Table Formatting">
+                                <field name="logo_position"/>
+                                <field name="logo_height_px"/>
+                                <field name="block_spacing"/>
+                                <field name="table_style"/>
+                                <field name="table_header_bg" widget="color"/>
+                                <field name="table_header_color" widget="color"/>
+                            </group>
+                        </group>
+                        <group string="Payment / Bank Details &amp; Header/Footer">
+                            <field name="payment_details"/>
+                            <field name="report_header"/>
+                            <field name="report_footer"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_base_document_layout_configurator" model="ir.actions.act_window">
+            <field name="name">Configure your document layout</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="res_model">base.document.layout</field>
+            <field name="view_id" ref="web.view_base_document_layout"/>
+            <field name="context">{"dialog_size": "extra-large"}</field>
+        </record>
+
+    </data>
+</kornte>

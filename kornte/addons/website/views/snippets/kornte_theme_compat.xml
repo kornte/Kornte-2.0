@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+
+<!-- Selected actual templates and assets from Odoo 20.0 website, revision
+     25cadfbb173b7d1be350dffbacf6ea66109f5d9d (LGPL-3). These were
+     required by the newer bundled themes; old 19.0 templates remain intact.
+     See KORNTE_MIGRATION_LOG.md for provenance and compatibility limits. -->
+
+<!-- Source: addons/website/views/snippets/s_about_bold.xml (template s_about_bold) -->
+<template id="s_about_bold" name="About Bold">
+    <section class="s_about_bold pt112 pb88">
+        <div class="container s_allow_columns">
+            <div class="row">
+                <div class="col-lg-5">
+                    <h2 class="display-4-fs">Your trusted partner in navigating today's challenges. <font style="color: rgb(125, 125, 125);">We provide reliable service and proven expertise.</font></h2>
+                </div>
+                <div class="offset-lg-1 col-lg-6">
+                    <p>We help organizations turn goals into clear strategies, dependable solutions, and consistent execution that delivers measurable results. By combining industry knowledge, proven processes, and continuous improvement, we ensure every engagement creates lasting value.</p>
+                    <p>We support clients across planning, implementation, and ongoing operations—delivering reliable service, accountable teams, and outcomes they can track.</p>
+                    <p><br/></p>
+                    <img src="/web/image/website.set_avatars_square_md_1" style="width: 100% !important;" alt="" class="img img-fluid mx-auto"/>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_animated_cover.xml (template s_animated_cover) -->
+<template id="s_animated_cover" name="Animated Cover">
+    <section class="s_animated_cover o_full_screen_height o_colored_level o_cc o_cc5 oe_img_bg o_bg_img_center o_bg_img_origin_border_box" style="background-image: url('/web/image/website.landscape_xl_1');">
+        <div class="o_we_bg_filter bg-black-15"/>
+        <div class="oe_structure oe_empty">
+            <section class="s_title pt40 pb40 o_colored_level" data-vcss="001" data-snippet="s_title" data-name="Title">
+                <div class="container s_allow_columns">
+                    <t t-snippet-call="website.s_avatars" string="Avatars" hideMore.f="True"/>
+                    <h1 class="h2-fs">Built to last.<br/>Designed to Inspire.</h1>
+                </div>
+            </section>
+            <section class="s_announcement_scroll s_announcement_scroll_direction_left s_announcement_scroll_hover_pause w-100 pt24 pb24" style="--marquee-animation-speed: 5s; --marquee-item-font-size: 320;" role="marquee" data-snippet="s_announcement_scroll" data-name="Announcement Scroll">
+                <div class="s_announcement_scroll_marquee_container d-flex s_announcement_scroll_heading_family">
+                    <div class="o_not_editable s_announcement_scroll_marquee_item lh-1">OUR SERVICES •</div>
+                </div>
+            </section>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_avatars.xml (template s_avatars) -->
+<template name="Avatars" id="s_avatars">
+    <t t-set="count" t-value="count or '100+'"/>
+    <div t-attf-class="s_avatars o_not_editable d-flex flex-row flex-wrap #{extraClasses}">
+        <div class="s_avatars_wrapper d-flex">
+            <img src="/web/image/website.set_avatars_square_md_1" class="s_avatars_avatar o_editable_media o_avatar img border rounded-circle" style="border-color: var(--body-bg) !important; --box-border-left-width: 3px; --box-border-bottom-width: 3px; --box-border-right-width: 3px; --box-border-top-width: 3px;" alt=""/>
+            <img src="/web/image/website.set_avatars_square_md_2" class="s_avatars_avatar o_editable_media o_avatar img border rounded-circle" style="border-color: var(--body-bg) !important; --box-border-left-width: 3px; --box-border-bottom-width: 3px; --box-border-right-width: 3px; --box-border-top-width: 3px;" alt=""/>
+            <img src="/web/image/website.set_avatars_square_md_3" class="s_avatars_avatar o_editable_media o_avatar img border rounded-circle" style="border-color: var(--body-bg) !important; --box-border-left-width: 3px; --box-border-bottom-width: 3px; --box-border-right-width: 3px; --box-border-top-width: 3px;" alt=""/>
+            <div t-attf-class="s_avatars_more s_avatars_avatar justify-content-center align-items-center text-bg-light border rounded-circle o-contenteditable-true #{hideMore and 'd-none' or ''}" style="border-color: var(--body-bg) !important; --box-border-left-width: 3px; --box-border-bottom-width: 3px; --box-border-right-width: 3px; --box-border-top-width: 3px;">
+                <p class="m-0"><t t-out="count"/></p>
+            </div>
+        </div>
+        <p t-attf-class="s_avatars_label o_small-fs m-0 o-contenteditable-true #{hideLabel and 'd-none' or ''}">
+            <strong><t t-out="count"/></strong><br/>
+            <t t-if="labelText" t-out="labelText"/>
+            <t t-else="">Happy customers</t>
+        </p>
+    </div>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_awards_list.xml (template s_awards_list) -->
+<template id="s_awards_list" name="Awards List">
+    <section class="s_awards_list pt72 pb72">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 class="display-2-fs">Best Innovation Award 2023</h2>
+                    <t t-snippet-call="website.s_hr" string="Separator"/>
+                    <h2 class="display-2-fs">Top Industry Recognition 2022 &amp; 2024</h2>
+                    <t t-snippet-call="website.s_hr" string="Separator"/>
+                    <h2 class="display-2-fs">Excellence in Design Award</h2>
+                    <t t-snippet-call="website.s_hr" string="Separator"/>
+                </div>
+                <div class="col-lg-6">
+                    <p class="lead">Recognized for excellence and innovation across the industry. Each award reflects our commitment to delivering outstanding results.</p>
+                    <a href="#" class="btn btn-lg btn-primary">Get in touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_banner_contained.xml (template s_banner_contained) -->
+<template id="s_banner_contained" name="Banner Contained">
+    <section class="s_banner_contained o_full_screen_height oe_img_bg o_bg_img_center o_bg_img_origin_border_box o_colored_level o_cc o_cc5 pt88 pb88" style="background-image: url('/web/image/website.landscape_xl_1');" data-oe-shape-data="{'shape':'html_builder/Containers/03', 'colors': {'c5': 'o-color-4'}, 'flip': [], 'showOnMobile': false}">
+        <div class="o_we_bg_filter bg-black-15"/>
+        <div class="o_we_shape o_html_builder_Containers_03" style="background-image: url('/html_editor/shape/html_builder/Containers/03.svg?c5=o-color-4');"/>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h1 class="display-3">Built for Impact.<br/>Designed to Inspire.</h1>
+                    <p class="lead">We unite diverse perspectives, shared passion, and relentless drive. By fostering a collaborative environment, we empower our team to turn ambitious ideas into extraordinary realities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_banner_glow.xml (template s_banner_glow) -->
+<template id="s_banner_glow" name="Banner Glow">
+    <section class="s_banner_glow o_cc o_cc5 pt96 pb96">
+        <div class="container">
+            <div class="row o_grid_mode" data-row-count="19">
+                <div class="o_grid_item g-height-6 g-col-lg-8 col-lg-8" style="grid-area: 1 / 3 / 7 / 11; z-index: 1; --grid-item-padding-y: 0px; --grid-item-padding-x: 0px;">
+                    <h1 class="display-2" style="text-align: center;">Introducing<br/>Our New Collection</h1>
+                    <p class="lead" style="text-align: center;">Discover what makes our story unique and see how it all comes together.</p>
+                    <p style="text-align: center;">
+                        <a t-att-href="cta_btn_href" class="btn btn-lg btn-primary">Discover</a>
+                    </p>
+                </div>
+                <div class="o_grid_item o_grid_item_image o-shadow-custom rounded g-col-lg-10 g-height-11 col-lg-10" style="grid-area: 9 / 2 / 20 / 12; z-index: 2; --grid-item-padding-x: 0px; --grid-item-padding-y: 0px; box-shadow: var(--o-color-1) 0px 0px 80px 0px !important;">
+                    <img class="img img-fluid" src="/web/image/website.landscape_xl_3"/>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_chart_text.xml (template s_chart_text) -->
+<template id="s_chart_text" name="Chart - Text">
+    <section class="s_chart_text pt80 pb80">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 pt40 pb40 border rounded">
+                    <div class="s_chart" data-snippet="s_chart" data-name="Chart" data-type="line" data-legend-position="none" data-stacked="false" data-border-width="2" data-ticks-max="25" data-data="{&quot;labels&quot;:[&quot;First&quot;,&quot;Second&quot;,&quot;Third&quot;,&quot;Fourth&quot;,&quot;Fifth&quot;],&quot;datasets&quot;:[{&quot;label&quot;:&quot;One&quot;,&quot;data&quot;:[&quot;6&quot;,&quot;12&quot;,&quot;9&quot;,&quot;16&quot;,&quot;22&quot;],&quot;backgroundColor&quot;:&quot;o-color-1&quot;,&quot;borderColor&quot;:&quot;o-color-1&quot;}]}">
+                        <canvas height="0" role="img"/>
+                    </div>
+                    <!-- Placeholder chart, to be displayed in the preview modal -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="s_dialog_preview d-block mx-auto" width="450" height="230" viewBox="0 0 100 55">
+                        <g stroke="var(--o-color-1)" stroke-width="0.4" opacity="0.25">
+                            <line x1="5" y1="45" x2="95" y2="45"/>
+                            <line x1="5" y1="37" x2="95" y2="37"/>
+                            <line x1="5" y1="29" x2="95" y2="29"/>
+                            <line x1="5" y1="21" x2="95" y2="21"/>
+                            <line x1="5" y1="13" x2="95" y2="13"/>
+                            <line x1="5" y1="5" x2="95" y2="5"/>
+                            <line x1="5" y1="5" x2="5" y2="45"/>
+                            <line x1="27.5" y1="5" x2="27.5" y2="45"/>
+                            <line x1="50" y1="5" x2="50" y2="45"/>
+                            <line x1="72.5" y1="5" x2="72.5" y2="45"/>
+                            <line x1="95" y1="5" x2="95" y2="45"/>
+                        </g>
+                        <polyline points="5,35.4 27.5,25.8 50,30.6 72.5,19.4 95,9.8" fill="none" stroke="var(--o-color-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- End of placeholder -->
+                    <p><br/></p>
+                    <p class="o_small-fs text-600" style="text-align: center;">Steady year-over-year growth driven by continuous product improvements.</p>
+                </div>
+                <div class="col-lg-6 offset-lg-1 pt16 pb16">
+                    <h2>Discover new opportunities</h2>
+                    <p>Write one or two paragraphs describing your product or services. To be successful your content needs to be useful to your readers.</p>
+                    <p>Start with the customer – find out what they want and give it to them.</p>
+                    <p><a href="#" class="btn btn-secondary o_translate_inline">Learn more</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_cta_centered.xml (template s_cta_centered) -->
+<template id="s_cta_centered" name="Centered Call to Action">
+    <section class="s_cta_centered pt80 pb80">
+        <div class="container">
+            <div class="s_card card o_cc o_cc4" data-snippet="s_card" data-vxml="001" data-name="Card" style="--card-spacer-x: 64px; --card-spacer-y: 64px; border-width: 0px !important;">
+                <div class="card-body">
+                    <h2 class="card-title" style="text-align: center;">Bring your team together<br/>to grow your business.</h2>
+                    <p class="card-text" style="text-align: center;">Join us and make your company a better place.</p>
+                    <p><br/></p>
+                    <p style="text-align: center;">
+                        <a t-att-href="cta_btn_href" class="btn btn-lg btn-secondary">Contact Us</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_faq_collapse_centered.xml (template s_faq_collapse_centered) -->
+<template id="s_faq_collapse_centered" name="FAQ Centered">
+    <section class="s_faq_collapse pt80 pb80" data-vcss="001">
+        <div class="container">
+            <div class="row align-items-start s_nb_column_fixed">
+                <div class="col-lg-8 offset-lg-2">
+                    <h2 class="display-1-fs" style="text-align: center;">Frequently<br/>asked questions</h2>
+                    <p><br/></p>
+                </div>
+                <div class="col-lg-8 offset-lg-2 s_col_no_bgcolor" data-name="Accordion Box">
+                    <t t-snippet-call="website.s_accordion" extra_classes.f="accordion-flush"/>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_image_text_full.xml (template s_image_text_full) -->
+<template id="s_image_text_full" name="Image - Text Full Width">
+    <section class="s_text_image_full">
+        <div class="container-fluid">
+            <div class="row o_grid_mode" data-row-count="12">
+                <div class="o_grid_item o_grid_item_image g-height-12 g-col-lg-6 col-lg-6" style="grid-area: 1 / 1 / 13 / 7; z-index: 0; --grid-item-padding-y: 0px; --grid-item-padding-x: 0px;">
+                    <img src="/web/image/website.landscape_md_8" class="img img-fluid mx-auto" alt=""/>
+                </div>
+                <div class="o_grid_item g-height-8 g-col-lg-4 col-lg-4" style="grid-area: 4 / 8 / 12 / 12; z-index: 1; --grid-item-padding-x: 16px; --grid-item-padding-y: 16px;">
+                    <p class="small" style="text-align: center;"><font class="text-o-color-2">WHY CHOOSE US</font></p>
+                    <h2 style="text-align: center;">Designed to make a difference</h2>
+                    <p style="text-align: center;">Highlight what sets you apart. Focus on the value you bring and the problems you solve, and keep the message clear and concise.</p>
+                    <p style="text-align: center;">
+                        <a href="#" class="btn btn-primary o_translate_inline">Get started</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_intro_spotlight.xml (template s_intro_spotlight) -->
+<template id="s_intro_spotlight" name="Intro Spotlight">
+    <section class="s_intro_spotlight o_cc o_cc5 pt112 pb72">
+        <div class="container">
+            <div class="row o_grid_mode" data-row-count="17">
+                <div class="o_grid_item g-col-lg-6 g-height-10 col-lg-6" style="z-index: 1; grid-area: 1 / 4 / 11 / 10; --grid-item-padding-x: 24px;">
+                    <h1 class="display-1" style="text-align: center;">Experience the real innovation</h1>
+                    <p class="lead" style="text-align: center;">Every great story deserves its moment in the spotlight. Explore the standout pieces we handpicked and put front and center, each one chosen to capture attention and spark a little curiosity.</p>
+                    <p class="lead" style="text-align: center;">
+                        <a t-att-href="cta_btn_href" class="btn btn-primary o_translate_inline">Discover Now</a>
+                    </p>
+                </div>
+                <div class="o_grid_item o_grid_item_image g-col-lg-3 g-height-9 col-lg-3" style="z-index: 2; grid-area: 7 / 10 / 16 / 13;">
+                    <img class="img img-fluid rounded" src="/web/image/website.portrait_lg_2" alt=""/>
+                </div>
+                <div class="o_grid_item o_grid_item_image o_snippet_mobile_invisible d-lg-block d-none g-col-lg-3 g-height-8 col-lg-3" style="z-index: 3; grid-area: 9 / 1 / 17 / 4;">
+                    <img class="img img-fluid rounded" src="/web/image/website.portrait_lg_1" alt=""/>
+                </div>
+                <div class="o_grid_item o_grid_item_image o_snippet_mobile_invisible d-lg-block d-none g-col-lg-4 g-height-7 col-lg-4" style="z-index: 4; grid-area: 11 / 5 / 18 / 9;">
+                    <img class="img img-fluid rounded" src="/web/image/website.landscape_md_1" alt=""/>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_manifesto.xml (template s_manifesto) -->
+<template id="s_manifesto" name="Manifesto">
+    <section class="s_manifesto pt64 pb64">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <h3 class="h5-fs">Our features</h3>
+                </div>
+                <div class="col-lg-4">
+                    <p>01.</p>
+                    <h3 class="h5-fs">Performance</h3>
+                    <p>Speed and efficiency ensure tasks are completed quickly and resources are used optimally, enhancing productivity and satisfaction.</p>
+                </div>
+                <div class="col-lg-4">
+                    <p>02.</p>
+                    <h3 class="h5-fs">Clarity</h3>
+                    <p>Clear structure and plain language help everyone understand goals and next steps, reducing confusion and building trust across teams.</p>
+                </div>
+                <div class="col-lg-4 offset-lg-4">
+                    <t t-snippet-call="website.s_hr" string="Separator"/>
+                    <p>03.</p>
+                    <h3 class="h5-fs">Assistance</h3>
+                    <p>Responsive support and thoughtful guidance remove blockers when they appear, so people stay focused and confident as they move forward.</p>
+                </div>
+                <div class="col-lg-4">
+                    <t t-snippet-call="website.s_hr" string="Separator"/>
+                    <p>04.</p>
+                    <h3 class="h5-fs">Iterations</h3>
+                    <p>Regular feedback loops and steady refinements turn early ideas into stronger outcomes, improving quality without slowing momentum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_masonry_block.xml (template s_masonry_block_quad_template) -->
+<template id="s_masonry_block_quad_template" name="Masonry">
+    <t t-snippet-call="website.s_masonry_block">
+        <div class="row o_grid_mode" data-row-count="14" style="gap: 16px;">
+            <div class="o_grid_item o_cc o_cc3 g-height-7 g-col-lg-5 col-lg-5 justify-content-end order-lg-0 rounded-4" data-name="Block" style="--grid-item-padding-y: 20px; --grid-item-padding-x: 20px; z-index: 1; grid-area: 1 / 1 / 8 / 6; order: 1;">
+                <h2 class="display-2-fs">Key<br/>Milestone</h2>
+            </div>
+            <div class="o_grid_item o_grid_item_image g-height-7 g-col-lg-7 col-lg-7 order-lg-0 rounded-4" data-name="Block" style="z-index: 2; grid-area: 1 / 6 / 8 / 13; order: 0;">
+                <img src="/web/image/website.landscape_md_1" class="img img-fluid mx-auto" alt=""/>
+            </div>
+            <div class="o_grid_item o_grid_item_image g-height-7 g-col-lg-7 col-lg-7 order-lg-0 rounded-4" data-name="Block" style="z-index: 3; grid-area: 8 / 1 / 15 / 8; order: 2;">
+                <img src="/web/image/website.landscape_md_2" class="img img-fluid mx-auto" alt=""/>
+            </div>
+            <div class="o_grid_item o_cc o_cc3 g-height-7 g-col-lg-5 col-lg-5 justify-content-end order-lg-0 rounded-4" data-name="Block" style="--grid-item-padding-y: 20px; --grid-item-padding-x: 20px; z-index: 4; grid-area: 8 / 8 / 15 / 13; order: 3;">
+                <h2 class="display-2-fs">Innovation<br/>Center</h2>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_numbers_inline.xml (template s_numbers_inline) -->
+<template id="s_numbers_inline" name="Numbers Inline">
+    <section class="s_numbers_inline o_cc o_cc1 pt80 pb80">
+        <div class="container">
+            <div class="row s_nb_column_fixed">
+                <div class="col-lg-3">
+                    <p style="text-align: center;">
+                        <strong>Useful options</strong>
+                    </p>
+                    <p class="display-2-fs" style="text-align: center;">
+                        <strong>12k</strong>
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <p style="text-align: center;">
+                        <strong>More leads</strong>
+                    </p>
+                    <p class="display-2-fs" style="text-align: center;">
+                        <strong>45%</strong>
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <p style="text-align: center;">
+                        <strong>Amazing pages</strong>
+                    </p>
+                    <p class="display-2-fs" style="text-align: center;">
+                        <strong>8+</strong>
+                    </p>
+                </div>
+                <div class="col-lg-3">
+                    <p style="text-align: center;">
+                        <strong>Revenue Growth</strong>
+                    </p>
+                    <p class="display-2-fs" style="text-align: center;">
+                        <strong>15%</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_numbers_lite.xml (template s_numbers_lite) -->
+<template id="s_numbers_lite" name="Numbers Lite">
+    <section class="s_numbers_lite o_cc o_cc1 pt80 pb80">
+        <div class="container">
+            <div class="row s_nb_column_fixed">
+                <div class="col-lg-3">
+                    <h2 class="display-1-fs" style="text-align: center;">250+</h2>
+                    <p class="h5-fs" style="text-align: center;">Useful options</p>
+                </div>
+                <div class="col-lg-3">
+                    <h2 class="display-1-fs" style="text-align: center;">730</h2>
+                    <p class="h5-fs" style="text-align: center;">More leads</p>
+                </div>
+                <div class="col-lg-3">
+                    <h2 class="display-1-fs" style="text-align: center;">400+</h2>
+                    <p class="h5-fs" style="text-align: center;">Amazing pages</p>
+                </div>
+                <div class="col-lg-3">
+                    <h2 class="display-1-fs" style="text-align: center;">143</h2>
+                    <p class="h5-fs" style="text-align: center;">Happy customers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_opening_hours_alt.xml (template s_opening_hours_alt) -->
+<template id="s_opening_hours_alt" name="Opening Hours Alt">
+    <section class="s_opening_hours_alt oe_img_bg o_bg_img_center o_bg_img_origin_border_box" style="background-image: url('/web/image/website.landscape_xl_2');">
+        <div class="container-fluid">
+            <div class="row o_grid_mode" data-row-count="14">
+                <div class="o_grid_item o_cc o_cc5 g-height-4 g-col-lg-4 col-lg-4" style="grid-area: 4 / 9 / 8 / 13; z-index: 1; --grid-item-padding-y: 32px; --grid-item-padding-x: 32px;">
+                    <h2 class="h3-fs">Let's get in touch</h2>
+                    <p class="lead">
+                        <a href="mailto:info@yourcompany.example.com">info@yourcompany.example.com</a>
+                    </p>
+                    <p class="lead">
+                        <a href="tel:+1 555-555-5556">+1 555-555-5556</a>
+                    </p>
+                </div>
+                <div class="o_grid_item o_cc o_cc1 g-height-7 g-col-lg-4 col-lg-4" style="grid-area: 8 / 9 / 15 / 13; z-index: 2; --grid-item-padding-y: 32px; --grid-item-padding-x: 32px;">
+                    <div class="row s_col_no_bgcolor">
+                        <div class="col-6 col-lg-6">
+                            <p class="o_small-fs"><u>Monday</u><br/>8.00am-6.00pm</p>
+                            <p class="o_small-fs"><u>Tuesday</u><br/>8.00am-6.00pm</p>
+                            <p class="o_small-fs"><u>Wednesday</u><br/>8.00am-12.00pm</p>
+                            <p class="o_small-fs"><u>Thursday</u><br/>8.00am-6.00pm</p>
+                        </div>
+                        <div class="col-6 col-lg-6">
+                            <p class="o_small-fs"><u>Friday</u><br/>8.00am-6.00pm</p>
+                            <p class="o_small-fs"><u>Saturday</u><br/>8.00am-6.00pm</p>
+                            <p class="o_small-fs"><u>Sunday</u><br/>Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_projects_grid_minimal.xml (template s_projects_grid_minimal) -->
+<template id="s_projects_grid_minimal" name="Projects Grid Minimal">
+    <section class="s_projects_grid_minimal pt80 pb80">
+        <div class="container">
+            <h2 style="text-align: center;">Our case studies</h2>
+            <p class="lead" style="text-align: center;">Some of the latest projects we had the pleasure to work on</p>
+            <p><br/></p>
+            <div class="row">
+                <div class="col-lg-6">
+                    <p><img src="/web/image/website.landscape_md_1" alt="" class="img img-fluid rounded"/></p>
+                    <h2 class="h3-fs">Project 1</h2>
+                    <p>2026</p>
+                </div>
+                <div class="col-lg-6">
+                    <p><img src="/web/image/website.landscape_md_2" alt="" class="img img-fluid rounded"/></p>
+                    <h2 class="h3-fs">Project 2</h2>
+                    <p>2025</p>
+                </div>
+                <div class="col-lg-6 pt32">
+                    <p><img src="/web/image/website.landscape_md_3" alt="" class="img img-fluid rounded"/></p>
+                    <h2 class="h3-fs">Project 3</h2>
+                    <p>2024</p>
+                </div>
+                <div class="col-lg-6 pt32">
+                    <p><img src="/web/image/website.landscape_md_4" alt="" class="img img-fluid rounded"/></p>
+                    <h2 class="h3-fs">Project 4</h2>
+                    <p>2023</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_references.xml (template s_references_columns) -->
+<template id="s_references_columns">
+    <div class="col-6 col-lg-2 pt16 pb16">
+        <img src="/web/image/website.s_reference_demo_image_1" class="img img-fluid mx-auto" alt=""/>
+    </div>
+    <div class="col-6 col-lg-2 pt16 pb16">
+        <img src="/web/image/website.s_reference_demo_image_2" class="img img-fluid mx-auto" alt=""/>
+    </div>
+    <div class="col-6 col-lg-2 pt16 pb16">
+        <img src="/web/image/website.s_reference_demo_image_3" class="img img-fluid mx-auto" alt=""/>
+    </div>
+    <div class="col-6 col-lg-2 pt16 pb16">
+        <img src="/web/image/website.s_reference_demo_image_4" class="img img-fluid mx-auto" alt=""/>
+    </div>
+    <div class="col-6 col-lg-2 pt16 pb16">
+        <img src="/web/image/website.s_reference_demo_image_5" class="img img-fluid mx-auto" alt=""/>
+    </div>
+    <div class="col-6 col-lg-2 pt16 pb16">
+        <img src="/web/image/website.s_reference_default_image_6" class="img img-fluid mx-auto" alt=""/>
+    </div>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_references_lite.xml (template s_references_lite) -->
+<template id="s_references_lite" name="References Lite">
+    <section class="s_references_lite o_cc o_cc1 pt32 pb32">
+        <div class="container">
+            <div class="row align-items-center">
+                <t t-call="website.s_references_columns"/>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_references_tiles.xml (template s_references_tiles) -->
+<template id="s_references_tiles" name="References Tiles">
+    <section class="s_references_tiles pt64 pb64">
+        <div class="container">
+            <div class="row o_grid_mode" data-row-count="4" style="gap: 8px;">
+                <div class="o_grid_item g-height-4 g-col-lg-5 col-lg-5 justify-content-center" style="grid-area: 1 / 1 / 5 / 6; z-index: 1;">
+                    <h2 class="h1-fs">Trusted by<br/><font style="color: rgb(125, 125, 125);">World leaders</font></h2>
+                </div>
+                <div class="o_grid_item o_grid_item_image o_cc o_cc2 g-col-lg-2 g-height-2 col-6 col-lg-2" style="grid-area: 1 / 7 / 3 / 9; z-index: 2; --grid-item-padding-y: 16px; --grid-item-padding-x: 16px;">
+                    <img src="/web/image/website.s_reference_demo_image_1" class="img img-fluid" alt=""/>
+                </div>
+                <div class="o_grid_item o_grid_item_image o_cc o_cc2 g-col-lg-2 g-height-2 col-6 col-lg-2" style="grid-area: 1 / 9 / 3 / 11; z-index: 3; --grid-item-padding-y: 16px; --grid-item-padding-x: 16px;">
+                    <img src="/web/image/website.s_reference_demo_image_2" class="img img-fluid" alt=""/>
+                </div>
+                <div class="o_grid_item o_grid_item_image o_cc o_cc2 g-col-lg-2 g-height-2 col-6 col-lg-2" style="grid-area: 1 / 11 / 3 / 13; z-index: 4; --grid-item-padding-y: 16px; --grid-item-padding-x: 16px;">
+                    <img src="/web/image/website.s_reference_demo_image_3" class="img img-fluid" alt=""/>
+                </div>
+                <div class="o_grid_item o_grid_item_image o_cc o_cc2 g-col-lg-2 g-height-2 col-6 col-lg-2" style="grid-area: 3 / 7 / 5 / 9; z-index: 5; --grid-item-padding-y: 16px; --grid-item-padding-x: 16px;">
+                    <img src="/web/image/website.s_reference_demo_image_4" class="img img-fluid" alt=""/>
+                </div>
+                <div class="o_grid_item o_grid_item_image o_cc o_cc2 g-col-lg-2 g-height-2 col-6 col-lg-2" style="grid-area: 3 / 9 / 5 / 11; z-index: 6; --grid-item-padding-y: 16px; --grid-item-padding-x: 16px;">
+                    <img src="/web/image/website.s_reference_demo_image_5" class="img img-fluid" alt=""/>
+                </div>
+                <div class="o_grid_item o_grid_item_image o_cc o_cc2 g-col-lg-2 g-height-2 col-6 col-lg-2" style="grid-area: 3 / 11 / 5 / 13; z-index: 7; --grid-item-padding-y: 16px; --grid-item-padding-x: 16px;">
+                    <img src="/web/image/website.s_reference_default_image_6" class="img img-fluid" alt=""/>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_services_grid.xml (template s_services_grid) -->
+<template id="s_services_grid" name="Services Grid">
+    <section class="s_services_grid pt64 pb64">
+        <div class="container">
+            <h2 class="h3-fs">Our Services</h2>
+            <p class="lead">We offer a wide range of services to meet your needs.</p>
+            <div class="row">
+                <div class="col-lg-4">
+                    <p><img src="/web/image/website.landscape_md_1" class="img img-fluid rounded" alt=""/></p>
+                    <h3 class="h5-fs">Reliability</h3>
+                    <p>Stable systems, tested processes, and clear ownership keep your website dependable during peaks, updates, and everyday usage.</p>
+                </div>
+                <div class="col-lg-4">
+                    <p><img src="/web/image/website.landscape_md_2" class="img img-fluid rounded" alt=""/></p>
+                    <h3 class="h5-fs">Efficiency</h3>
+                    <p>Smart automation and streamlined content tools help you publish faster, reduce manual work, and focus on customers today.</p>
+                </div>
+                <div class="col-lg-4">
+                    <p><img src="/web/image/website.landscape_md_3" class="img img-fluid rounded" alt=""/></p>
+                    <h3 class="h5-fs">Quality</h3>
+                    <p>Careful design, consistent typography, and polished visuals make every section feel premium, coherent, and easy to scan quickly.</p>
+                </div>
+                <div class="col-lg-4">
+                    <t t-snippet-call="website.s_hr" string="Separator"/>
+                    <p><img src="/web/image/website.landscape_md_4" class="img img-fluid rounded" alt=""/></p>
+                    <h3 class="h5-fs">Innovation</h3>
+                    <p>New layouts, modern components, and flexible options let you experiment safely, iterate often, and stay ahead competitively online.</p>
+                </div>
+                <div class="col-lg-4">
+                    <t t-snippet-call="website.s_hr" string="Separator"/>
+                    <p><img src="/web/image/website.landscape_md_5" class="img img-fluid rounded" alt=""/></p>
+                    <h3 class="h5-fs">Security</h3>
+                    <p>Secure defaults, controlled permissions, and reliable hosting features protect your content, users, and data from threats common everywhere.</p>
+                </div>
+                <div class="col-lg-4">
+                    <t t-snippet-call="website.s_hr" string="Separator"/>
+                    <p><img src="/web/image/website.landscape_md_6" class="img img-fluid rounded" alt=""/></p>
+                    <h3 class="h5-fs">Support</h3>
+                    <p>Helpful guidance, quick answers, and proactive monitoring ensure issues are resolved fast, with minimal disruption for your team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_showcase_square.xml (template s_showcase_square) -->
+<template id="s_showcase_square" name="Showcase Square">
+    <section class="s_showcase pt80 pb80" data-vcss="003">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="row">
+                        <div class="col-lg-12 pb32">
+                            <h2 class="h3-fs">Our Features</h2>
+                            <p class="lead">Discover all our features and benefits that set us apart from the competition and can boost your business.</p>
+                        </div>
+                        <div class="col-lg-6 pt8 pb8" data-name="Feature">
+                            <i class="oi s_showcase_icon rounded bg-o-color-3" data-icon="star" role="img"/>
+                            <div class="d-flex flex-column">
+                                <h3 class="h5-fs">Highlights Attributes</h3>
+                                <p>We clearly showcase the main benefits and unique aspects of your product.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 pt8 pb8" data-name="Feature">
+                            <i class="oi s_showcase_icon rounded bg-o-color-3" data-icon="person" role="img"/>
+                            <div class="d-flex flex-column">
+                                <h3 class="h5-fs">Engages Visitors</h3>
+                                <p>We capture your visitors' attention and help them quickly understand the value of your product.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 pt8 pb8" data-name="Feature">
+                            <i class="oi s_showcase_icon rounded bg-o-color-3" data-icon="favorite" role="img"/>
+                            <div class="d-flex flex-column">
+                                <h3 class="h5-fs">Boosts Conversions</h3>
+                                <p>We organize and present key information effectively, increasing the likelihood of turning your visitors into customers.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 pt8 pb8" data-name="Feature">
+                            <i class="oi s_showcase_icon rounded bg-o-color-3" data-icon="bookmark" role="img"/>
+                            <div class="d-flex flex-column">
+                                <h3 class="h5-fs">Organizes Information</h3>
+                                <p>We structure and categorize information efficiently for easy access and understanding.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 o_snippet_mobile_invisible d-lg-block d-none">
+                    <img src="/web/image/website.set_2_square_md_1" class="img img-fluid ms-auto rounded float-end" alt="" style="width: 100% !important;"/>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_splash_intro.xml (template s_splash_intro) -->
+<template id="s_splash_intro" name="Splash Intro">
+    <section class="s_splash_intro o_full_screen_height oe_img_bg o_bg_img_center o_bg_img_origin_border_box o_colored_level o_cc o_cc5 pt88 pb88" style="background-image: url('/web/image/website.landscape_xl_2');">
+        <div class="o_we_bg_filter bg-black-25"/>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <p class="lead text-muted"><strong>Find the solution for you</strong></p>
+                    <h1 class="display-3">Built for Impact.<br/>Designed to Inspire.</h1>
+                    <p><br/></p>
+                    <p>
+                        <a t-att-href="cta_btn_href" class="btn btn-lg btn-primary o_translate_inline"><t t-out="cta_btn_text">Discover More</t></a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <a class="o_scroll_button rounded-circle align-items-center justify-content-center mx-auto mb-4 o_cc o_cc1 o_not_editable" href="#" title="Scroll down to next section">
+            <i class="oi oi-2x" data-icon="keyboard_arrow_down"/>
+        </a>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_text_block_split.xml (template s_text_block_split) -->
+<template id="s_text_block_split" name="Text Split">
+    <section class="s_text_block_split pt80 pb80">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2">
+                    <p class="h5-fs">OUR STORY</p>
+                </div>
+                <div class="col-lg-7 offset-lg-3">
+                    <h2 class="h3-fs">Our story is built on passion, dedication, and a commitment to delivering meaningful experiences. Every step of our journey reflects our values and the vision that continues to drive us forward.</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_text_bold.xml (template s_text_bold) -->
+<template id="s_text_bold" name="Text Bold">
+    <section class="s_text_bold pt112 pb112">
+        <div class="container s_allow_columns">
+            <h2 class="h1-fs">Your trusted partner in navigating today's challenges. We provide reliable service and proven expertise.</h2>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_text_chart.xml (template s_text_chart) -->
+<template id="s_text_chart" name="Text - Chart">
+    <section class="s_text_chart pt80 pb80">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 pt16 pb16">
+                    <h2>Enhance your experience</h2>
+                    <p>Write one or two paragraphs describing your product or services. To be successful your content needs to be useful to your readers.</p>
+                    <p>Start with the customer – find out what they want and give it to them.</p>
+                    <p><a href="#" class="btn btn-secondary o_translate_inline">Learn more</a></p>
+                </div>
+                <div class="col-lg-5 offset-lg-1 pt40 pb40 border rounded">
+                    <div class="s_chart" data-snippet="s_chart" data-name="Chart" data-type="doughnut" data-legend-position="none" data-tooltip-display="false" data-stacked="false" data-border-width="2" data-data="{&quot;labels&quot;:[&quot;First&quot;,&quot;Second&quot;],&quot;datasets&quot;:[{&quot;label&quot;:&quot;One&quot;,&quot;data&quot;:[&quot;25&quot;,&quot;75&quot;],&quot;backgroundColor&quot;:[&quot;o-color-3&quot;,&quot;o-color-1&quot;],&quot;borderColor&quot;:[&quot;&quot;,&quot;&quot;]}]}">
+                        <canvas height="0" role="img"/>
+                    </div>
+                    <!-- Placeholder chart, to be displayed in the preview modal -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="s_dialog_preview d-block mx-auto" width="450" height="230" viewBox="0 0 100 110">
+                        <circle cx="50" cy="55" r="40" fill="transparent" stroke="var(--o-color-3)" stroke-width="25"/>
+                        <circle cx="50" cy="55" r="40" fill="transparent" stroke="var(--o-color-1)" stroke-width="25" stroke-dasharray="251.2" stroke-dashoffset="62.8"/>
+                    </svg>
+                    <!-- End of placeholder -->
+                    <p><br/></p>
+                    <p class="o_small-fs text-600" style="text-align: center;">75% of clients have been using the service for over a decade consistently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_text_image_full.xml (template s_text_image_full) -->
+<template id="s_text_image_full" name="Text - Image Full Width">
+    <section class="s_text_image_full">
+        <div class="container-fluid">
+            <div class="row o_grid_mode" data-row-count="12">
+                <div class="o_grid_item g-height-8 g-col-lg-4 col-lg-4" style="grid-area: 4 / 2 / 12 / 6; z-index: 1; --grid-item-padding-x: 16px; --grid-item-padding-y: 16px;">
+                    <p class="small" style="text-align: center;"><font class="text-o-color-2">DISCOVER</font></p>
+                    <h2 style="text-align: center;">Enhance your experience</h2>
+                    <p style="text-align: center;">Write one or two paragraphs describing your product or services. To be successful your content needs to be useful to your readers.</p>
+                    <p style="text-align: center;">
+                        <a href="#" class="btn btn-primary o_translate_inline">Learn more</a>
+                    </p>
+                </div>
+                <div class="o_grid_item o_grid_item_image g-height-12 g-col-lg-6 col-lg-6" style="grid-area: 1 / 7 / 13 / 13; z-index: 2; --grid-item-padding-y: 0px; --grid-item-padding-x: 0px;">
+                    <img src="/web/image/website.landscape_md_9" class="img img-fluid mx-auto" alt=""/>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: addons/website/views/snippets/s_title_split.xml (template s_title_split) -->
+<template id="s_title_split" name="Title Split">
+    <section class="s_title_split pt80 pb80">
+        <div class="container s_allow_columns">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="display-3-fs">SECTION TITLE</h2>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <p>Our story is built on passion, dedication, and a commitment to delivering meaningful experiences. Every step of our journey reflects our values and the vision that continues to drive us forward.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</template>
+
+<!-- Source: Odoo 20.0 new_page_template_templates.xml; genuine primary wrapper. -->
+<template id="new_page_template_s_company_team_spotlight" inherit_id="website.s_company_team_spotlight" primary="True"/>
+
+<asset id="website.s_animated_cover_000_scss" name="Animated Cover 000 SCSS">
+    <bundle>web.assets_frontend</bundle>
+    <path>website/static/src/snippets/s_animated_cover/000.scss</path>
+</asset>
+
+<asset id="website.s_avatars_000_scss" name="Avatars 000 SCSS">
+    <bundle>web.assets_frontend</bundle>
+    <path>website/static/src/snippets/s_avatars/000.scss</path>
+</asset>
+
+<asset id="website.s_references_tiles_000_scss" name="References Tiles 000 SCSS">
+    <bundle>web.assets_frontend</bundle>
+    <path>website/static/src/snippets/s_references_tiles/000.scss</path>
+</asset>
+
+<asset id="website.s_splash_intro_000_scss" name="Splash Intro 000 SCSS">
+    <bundle>web.assets_frontend</bundle>
+    <path>website/static/src/snippets/s_splash_intro/000.scss</path>
+</asset>
+
+<!-- Icons used by the bundled 20.0 theme templates, scoped to data-icon. -->
+<asset id="website.kornte_theme_compat_icons_scss" name="Theme compatibility icons">
+    <bundle>web.assets_frontend</bundle>
+    <path>website/static/src/scss/kornte_theme_compat_icons.scss</path>
+</asset>
+
+</kornte>

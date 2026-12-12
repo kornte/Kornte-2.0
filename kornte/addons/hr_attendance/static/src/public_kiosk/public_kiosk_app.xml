@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="hr_attendance.companyHeader">
+    <img t-att-src="companyImageUrl" alt="Company Logo" class="o_hr_attendance_kiosk_company_image align-self-center"/>
+</t>
+
+<!-- Screen 2: Attendance Recording Method Selection ("Choose how to record attendances") -->
+<t t-name="hr_attendance.PublicKiosksSettingScreen">
+    <div class="kr_options_stage d-flex flex-column align-items-center justify-content-center flex-grow-1 w-100">
+        <!-- Exact Teal + Gold Two-Tone Accent Bar above Heading -->
+        <div class="kr_heading_accent_bar" aria-hidden="true">
+            <span class="kr_hab_teal"/>
+            <span class="kr_hab_gold"/>
+        </div>
+
+        <h1 class="kr_options_heading text-center">Choose how to record attendances</h1>
+
+        <!-- 3 Balanced Responsive Method Cards -->
+        <div class="kr_options_grid o_hr_kiosk_settings_grid" role="list">
+            <!-- Card 1: Select on Tablet (Teal bottom border) -->
+            <button
+                type="button"
+                role="listitem"
+                class="kr_option_card kr_option_card--teal o_hr_kiosk_setting_btn"
+                data-kornte-method="manual"
+                t-on-click="() => this.setSetting('manual')">
+                <div class="kr_option_art">
+                    <t t-call="hr_attendance.KornteMethodIconManual"/>
+                </div>
+                <div class="kr_option_copy">
+                    <h2 class="kr_option_title m-0">Select on Tablet</h2>
+                    <p class="kr_option_sub m-0"><em>with optional PIN code</em></p>
+                </div>
+            </button>
+
+            <!-- Card 2: Badge with Barcode on Tablet (Deep Navy bottom border) -->
+            <button
+                type="button"
+                role="listitem"
+                class="kr_option_card kr_option_card--navy o_hr_kiosk_setting_btn"
+                data-kornte-method="barcode"
+                t-on-click="() => this.setSetting('barcode', 'barcode')">
+                <div class="kr_option_art">
+                    <t t-call="hr_attendance.KornteMethodIconBarcode"/>
+                </div>
+                <div class="kr_option_copy">
+                    <h2 class="kr_option_title m-0">Badge with<br/>Barcode on Tablet</h2>
+                </div>
+            </button>
+
+            <!-- Card 3: RFID Token with Reader on Tablet (Teal bottom border) -->
+            <button
+                type="button"
+                role="listitem"
+                class="kr_option_card kr_option_card--teal o_hr_kiosk_setting_btn"
+                data-kornte-method="rfid"
+                t-on-click="() => this.setSetting('barcode_manual', 'rfid')">
+                <div class="kr_option_art">
+                    <t t-call="hr_attendance.KornteMethodIconRfid"/>
+                </div>
+                <div class="kr_option_copy">
+                    <h2 class="kr_option_title m-0">RFID Token with<br/>reader on tablet</h2>
+                </div>
+            </button>
+        </div>
+
+        <!-- Subtle Live Presence Strip (real DB counts, zero hardcoding) -->
+        <div t-if="state.summary and state.summary.total_employees &gt; 0" class="kr_live_strip d-inline-flex flex-wrap align-items-center justify-content-center gap-3">
+            <span class="kr_live_metric">
+                <span class="kr_dot kr_dot--green"/>
+                <strong t-out="state.summary.on_site_count || 0"/> On Site
+            </span>
+            <span t-if="state.summary.on_break_count &gt; 0" class="kr_live_metric">
+                <span class="kr_dot kr_dot--gold"/>
+                <strong t-out="state.summary.on_break_count"/> On Break
+            </span>
+            <span class="kr_live_sep" aria-hidden="true">·</span>
+            <span class="kr_live_metric">
+                <strong t-out="state.summary.total_employees"/> Total Staff
+            </span>
+            <t t-if="props.usePin">
+                <span class="kr_live_sep" aria-hidden="true">·</span>
+                <span class="kr_live_metric">
+                    <i class="fa fa-lock" aria-hidden="true"/> PIN Required
+                </span>
+            </t>
+        </div>
+    </div>
+</t>
+
+<t t-name="hr_attendance.public_kiosk_app">
+    <MainComponentsContainer/>
+    <CardLayout
+        fromTrialMode="props.fromTrialMode"
+        companyImageUrl="companyImageUrl"
+        companyName="props.companyName"
+        kioskReturn.bind="kioskReturn"
+        activeDisplay="state.active_display"
+        scanMode="state.scanMode"
+        showBackButton="showHeaderBack"
+        showHeaderSearch="showHeaderSearch"
+        searchQuery="state.searchQuery"
+        onSearchInput.bind="onSearchInput"
+        onClearSearch.bind="onClearSearch"
+        onSelectMode.bind="onHeaderSelectMode"
+        onOpenSetup.bind="newSetUp"
+        onRefreshStatus="() => this.refreshStatus(false)"
+        audioMuted="state.audioMuted"
+        onToggleAudio.bind="onToggleAudio"
+        isFullscreen="state.isFullscreen"
+        onToggleFullscreen.bind="onToggleFullscreen"
+        summary="state.summary">
+
+        <!-- Screen 2: Attendance Recording Method Selection -->
+        <t t-if="state.active_display === 'settings'">
+            <t t-call="hr_attendance.PublicKiosksSettingScreen"/>
+        </t>
+
+        <!-- Screen 1: RFID Reader / Barcode Scanning -->
+        <t t-if="state.active_display === 'main'">
+            <KioskBarcodeScanner
+                kioskMode="state.kioskMode"
+                scanMode="state.scanMode"
+                fromTrialMode="props.fromTrialMode"
+                token="props.token"
+                barcodeSource="props.barcodeSource"
+                devices="state.devices"
+                selectedDeviceId="state.selectedDeviceId"
+                onSelectDevice.bind="onSelectDevice"
+                isScanningBusy="state.isScanningBusy"
+                lastError="state.scanLastError"
+                onClearError="() => state.scanLastError = ''"
+                onBarcodeScanned="(code) => this.onBarcodeScanned(code)"
+                onIdentifyManually="() => this.onHeaderSelectMode('manual')"
+                onNavigateHome="() => this.onHeaderSelectMode('settings')"
+                onOpenSetup="() => this.newSetUp()"/>
+        </t>
+
+        <!-- Screen 3: Employee Selection Dashboard -->
+        <t t-if="state.active_display === 'manual'">
+            <KioskManualSelection
+                displayBackButton="!manualKioskMode || props.fromTrialMode"
+                departments="state.departments"
+                summary="state.summary"
+                searchQuery="state.searchQuery"
+                refreshTick="state.refreshTick"
+                onSearchInput.bind="onSearchInput"
+                onClearSearch.bind="onClearSearch"
+                onMetaUpdated.bind="onDirectoryMetaUpdated"
+                onSelectEmployee="(id) => this.kioskConfirm(id)"
+                onClickBack="() => this.kioskReturn()"
+                token="props.token"/>
+        </t>
+
+        <!-- Screen 4: Individual Person Verification Dashboard -->
+        <t t-if="state.active_display === 'verify'">
+            <KioskPersonVerification
+                phase="state.verify.phase"
+                method="state.verify.method"
+                employeeData="state.verify.employeeData"
+                recordedAction="state.verify.recordedAction"
+                recordedAt="state.verify.recordedAt"
+                closedOpenBreak="state.verify.closedOpenBreak"
+                errorCode="state.verify.errorCode"
+                errorMessage="state.verify.errorMessage"
+                scannedCode="state.verify.scannedCode"
+                isSubmitting="state.verify.isSubmitting"
+                workModes="props.workModes"
+                hasUltraAttendance="props.hasUltraAttendance"
+                kioskDelay="props.kioskDelay"
+                onConfirm.bind="onConfirmVerification"
+                onToggleBreak.bind="onToggleBreak"
+                onCancel.bind="onCancelVerification"
+                onContinue.bind="onContinueAfterConfirm"
+                onTryAgain.bind="onRetryVerification"
+                onIdentifyManually="() => this.onHeaderSelectMode('manual')"
+                onNavigateHome="() => this.onHeaderSelectMode('settings')"
+                onNavigateMethod.bind="onCancelVerification"/>
+        </t>
+
+        <!-- Legacy fallback screens (preserved for backward compatibility) -->
+        <t t-if="state.active_display === 'greet'">
+            <KioskGreetings employeeData="employeeData" kioskReturn="() => this.kioskReturn(true)"/>
+        </t>
+        <t t-if="state.active_display === 'pin'">
+            <KioskPinCode
+                employeeData="employeeData"
+                onPinConfirm="(id, pin) => this.onManualSelection(id, pin)"
+                onClickBack="() => this.kioskReturn()"/>
+        </t>
+    </CardLayout>
+</t>
+
+</templates>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <template id="workspace_events" name="Events in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title"><h2>My Event Registrations</h2><p>Registrations matched to your account or verified email address.</p></div>
+        <div class="table-responsive" t-if="registrations">
+          <table class="pw-table"><thead><tr><th>Event</th><th>Attendee</th><th>Starts</th><th>Status</th><th>Ticket</th></tr></thead>
+            <tbody><tr t-foreach="registrations" t-as="registration"><td t-out="registration.event_id.name"/><td t-out="registration.name"/><td><span t-field="registration.event_begin_date"/></td><td><span class="pw-badge" t-out="registration.state"/></td><td><a class="pw-btn" t-att-href="ticket_urls.get(registration.id)" target="_blank" role="button"><i class="fa fa-download"/> Download</a></td></tr></tbody>
+          </table>
+        </div>
+        <div class="pw-empty" t-if="not registrations"><i class="fa fa-calendar" title="Calendar"/><h3>No event registrations</h3></div>
+        <t t-call="portal.pager"/>
+      </section>
+    </t>
+  </template>
+</kornte>

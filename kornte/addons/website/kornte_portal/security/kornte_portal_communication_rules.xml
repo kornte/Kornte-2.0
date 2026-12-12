@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+  <record id="kornte_portal_communication_portal_rule" model="ir.rule">
+    <field name="name">Workspace conversations: own partner only</field>
+    <field name="model_id" ref="model_partner_workspace_communication"/>
+    <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    <field name="domain_force">[('partner_id', 'child_of', [user.partner_id.commercial_partner_id.id])]</field>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+  </record>
+
+  <!-- Multi-company global rules for new unified portal models -->
+  <record id="kornte_portal_request_mc_rule" model="ir.rule">
+    <field name="name">Portal requests: allowed companies</field>
+    <field name="model_id" ref="model_kornte_portal_request"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="kornte_portal_request_portal_rule" model="ir.rule">
+    <field name="name">Portal requests: external users own/organisation only</field>
+    <field name="model_id" ref="model_kornte_portal_request"/>
+    <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    <field name="domain_force">['|', ('requester_user_id', '=', user.id), '&amp;', ('audience', 'in', ['customer', 'supplier', 'partner']), ('commercial_partner_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="True"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+  </record>
+
+  <record id="kornte_portal_request_log_mc_rule" model="ir.rule">
+    <field name="name">Portal request logs: allowed companies</field>
+    <field name="model_id" ref="model_kornte_portal_request_log"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="kornte_portal_request_log_portal_rule" model="ir.rule">
+    <field name="name">Portal request logs: external users non-internal own only</field>
+    <field name="model_id" ref="model_kornte_portal_request_log"/>
+    <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    <field name="domain_force">[('is_internal', '=', False), '|', ('request_id.requester_user_id', '=', user.id), ('request_id.commercial_partner_id', '=', user.partner_id.commercial_partner_id.id)]</field>
+    <field name="perm_read" eval="True"/><field name="perm_write" eval="False"/><field name="perm_create" eval="True"/><field name="perm_unlink" eval="False"/>
+  </record>
+
+  <record id="kornte_portal_error_log_mc_rule" model="ir.rule">
+    <field name="name">Portal error logs: allowed companies</field>
+    <field name="model_id" ref="model_kornte_portal_error_log"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+</kornte>

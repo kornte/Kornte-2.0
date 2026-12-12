@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0b1528"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Ledger Document Outline -->
+  <rect x="32" y="26" width="64" height="76" rx="8" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <!-- Entries Lines -->
+  <path d="M46 44 h36 M46 60 h24 M46 76 h36" fill="none" stroke="#fafafa" stroke-width="5" stroke-linecap="round"/>
+  <!-- Gold Currency Badge -->
+  <circle cx="82" cy="60" r="10" fill="#38bdf8"/>
+</svg>

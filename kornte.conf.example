@@ -1,0 +1,10 @@
+[options]
+; Copy to a protected location and configure for your environment.
+; An empty master password disables database-manager authentication.
+admin_passwd =
+list_db = False
+; db_host = localhost
+; db_port = 5432
+; db_user = kornte
+; db_password = set-a-unique-secret-in-your-protected-config
+; addons_path = /absolute/path/to/kornte/kornte/addons,/absolute/path/to/kornte/custom_addons

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="hr_attendance.BarcodeScanner">
+    <div class="kr_stage kr_stage--rfid d-flex flex-column w-100">
+        <!-- Breadcrumb: Access Control > RFID Reader / Barcode Scanner -->
+        <nav class="kr_breadcrumb d-flex align-items-center justify-content-between flex-wrap gap-2" aria-label="Breadcrumb">
+            <ol class="kr_breadcrumb_list d-flex align-items-center gap-2 list-unstyled m-0 p-0">
+                <li>
+                    <button type="button" class="kr_bc_link" t-on-click="onHomeClick">
+                        <i class="fa fa-home kr_bc_home_icon" aria-hidden="true"/>
+                        <span>Access Control</span>
+                    </button>
+                </li>
+                <li class="kr_bc_sep" aria-hidden="true">
+                    <i class="fa fa-angle-right"/>
+                </li>
+                <li class="kr_bc_current" aria-current="page" t-out="breadcrumbLabel"/>
+            </ol>
+
+            <!-- Live Connection State Pill -->
+            <div t-attf-class="kr_conn_badge kr_conn_badge--{{effectiveStatus.key}}" role="status" aria-live="polite">
+                <span class="kr_conn_dot" aria-hidden="true"/>
+                <span t-out="effectiveStatus.label"/>
+            </div>
+        </nav>
+
+        <!-- Primary Elevated White Card -->
+        <section class="kr_panel_card d-flex flex-column" aria-label="Badge Scanning Terminal">
+            <!-- Deep Navy Banner with Gold Icon & Diagonal Teal + Gold Stripes -->
+            <div class="kr_panel_banner d-flex align-items-center justify-content-between position-relative overflow-hidden">
+                <div class="kr_banner_content d-flex align-items-center gap-3 position-relative">
+                    <div class="kr_banner_icon_wrap flex-shrink-0">
+                        <t t-if="isBarcodeMode">
+                            <t t-call="hr_attendance.KornteBarcodeGlyph"/>
+                        </t>
+                        <t t-else="">
+                            <t t-call="hr_attendance.KornteRfidGlyph"/>
+                        </t>
+                    </div>
+                    <div class="kr_banner_titles">
+                        <h1 class="kr_banner_title m-0" t-out="bannerTitle"/>
+                        <p class="kr_banner_subtitle m-0" t-out="bannerSubtitle"/>
+                    </div>
+                </div>
+                <div class="kr_banner_stripes" aria-hidden="true">
+                    <span class="kr_bs kr_bs--navy"/>
+                    <span class="kr_bs kr_bs--teal"/>
+                    <span class="kr_bs kr_bs--gold"/>
+                </div>
+            </div>
+
+            <!-- Card Body with Faint Translucent Mint K Watermark -->
+            <div class="kr_panel_body kr_panel_body--scan position-relative d-flex flex-column justify-content-center align-items-center flex-grow-1">
+                <div class="kr_watermark_slot kr_watermark_slot--left" aria-hidden="true">
+                    <t t-call="hr_attendance.KornteWatermark"/>
+                </div>
+
+                <div class="kr_scan_row d-flex align-items-start justify-content-center position-relative">
+                    <!-- Central Teal-Bordered Scan Box -->
+                    <div
+                        t-attf-class="kr_scan_box d-flex flex-column align-items-center {{kioskState.scanPulse ? 'is-pulsing' : ''}} {{props.isScanningBusy ? 'is-busy' : ''}}"
+                        role="region"
+                        aria-label="Badge scan area">
+
+                        <!-- Active Interactive Scanner Viewport (4 Teal Corner Brackets) -->
+                        <button
+                            type="button"
+                            class="kr_viewfinder o_mobile_barcode_trigger"
+                            t-on-click="onScanBoxClick"
+                            t-att-disabled="props.isScanningBusy"
+                            t-att-title="isBarcodeMode ? 'Tap to launch barcode camera or enter code' : 'Tap to enter badge / RFID token code, or scan directly on your reader'">
+                            <span class="kr_vf_corner kr_vf_corner--tl" aria-hidden="true"/>
+                            <span class="kr_vf_corner kr_vf_corner--tr" aria-hidden="true"/>
+                            <span class="kr_vf_corner kr_vf_corner--bl" aria-hidden="true"/>
+                            <span class="kr_vf_corner kr_vf_corner--br" aria-hidden="true"/>
+
+                            <!-- Crisp Barcode Graphic + Live Animated Teal Scan Line -->
+                            <svg class="kr_vf_barcode" viewBox="0 0 180 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <g fill="#001B3D">
+                                    <rect x="6" y="4" width="6" height="78"/>
+                                    <rect x="16" y="4" width="2.8" height="78"/>
+                                    <rect x="23" y="4" width="5.5" height="78"/>
+                                    <rect x="33" y="4" width="3" height="78"/>
+                                    <rect x="40" y="4" width="7" height="78"/>
+                                    <rect x="52" y="4" width="2.5" height="78"/>
+                                    <rect x="58" y="4" width="4" height="78"/>
+                                    <rect x="66" y="4" width="7.5" height="78"/>
+                                    <rect x="78" y="4" width="2.8" height="78"/>
+                                    <rect x="85" y="4" width="5.5" height="78"/>
+                                    <rect x="94" y="4" width="2.6" height="78"/>
+                                    <rect x="101" y="4" width="6.5" height="78"/>
+                                    <rect x="112" y="4" width="3" height="78"/>
+                                    <rect x="119" y="4" width="2.6" height="78"/>
+                                    <rect x="125" y="4" width="7.2" height="78"/>
+                                    <rect x="137" y="4" width="2.8" height="78"/>
+                                    <rect x="144" y="4" width="6" height="78"/>
+                                    <rect x="154" y="4" width="3" height="78"/>
+                                    <rect x="161" y="4" width="5" height="78"/>
+                                    <rect x="170" y="4" width="4" height="78"/>
+                                </g>
+                            </svg>
+                            <span class="kr_scan_laser" aria-hidden="true"/>
+                            <span t-if="props.isScanningBusy" class="kr_scan_spinner_overlay">
+                                <i class="fa fa-spinner fa-spin fa-2x"/>
+                            </span>
+                        </button>
+
+                        <h2 class="kr_scan_heading m-0">
+                            <t t-if="props.isScanningBusy">Verifying badge...</t>
+                            <t t-else="">Scan your badge</t>
+                        </h2>
+
+                        <!-- Inline Real Badge / RFID Token Input (for keyboard-wedge or direct token entry) -->
+                        <form t-if="kioskState.showCodeEntry" class="kr_code_form d-flex align-items-center gap-2 w-100" t-on-submit="submitTypedCode">
+                            <input
+                                t-ref="badgeCodeInput"
+                                type="text"
+                                class="kr_code_input"
+                                data-kornte-scan-input="1"
+                                t-att-placeholder="isBarcodeMode ? 'Scan or type barcode ID...' : 'Tap RFID card or type badge ID...'"
+                                autocomplete="off"
+                                t-att-value="kioskState.typedCode"
+                                t-on-input="onTypedCodeInput"/>
+                            <button type="submit" class="kr_code_submit_btn" t-att-disabled="props.isScanningBusy">
+                                <i class="fa fa-arrow-right" aria-hidden="true"/>
+                            </button>
+                        </form>
+
+                        <!-- Camera trigger when in Barcode mode & browser supports camera -->
+                        <div t-if="isBarcodeMode and !kioskState.showCodeEntry" class="kr_camera_links d-flex align-items-center gap-3 mt-1">
+                            <button t-if="isBarcodeScannerSupported" type="button" class="kr_inline_action_link" t-on-click="openMobileScanner">
+                                <i class="fa fa-camera me-1" aria-hidden="true"/>Open Camera
+                            </button>
+                            <button type="button" class="kr_inline_action_link" t-on-click="toggleCodeEntry">
+                                <i class="fa fa-pencil me-1" aria-hidden="true"/>Enter Badge Code
+                            </button>
+                        </div>
+
+                        <div class="kr_or_divider d-flex align-items-center gap-3 w-100">
+                            <span class="kr_or_line flex-grow-1"/>
+                            <span class="kr_or_text">OR</span>
+                            <span class="kr_or_line flex-grow-1"/>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="kr_identify_btn"
+                            t-on-click="onManualClick">
+                            <i class="fa fa-keyboard-o" aria-hidden="true"/>
+                            <span>Identify Manually</span>
+                        </button>
+                    </div>
+
+                    <!-- Floating Right Install Pill Button (matches Mockup 1 exactly) -->
+                    <div class="kr_install_col d-flex flex-column align-items-start gap-2">
+                        <button
+                            t-if="!isDisplayStandalone"
+                            type="button"
+                            class="kr_install_btn o_hr_attendance_install_btn_kr"
+                            t-on-click="onInstallClick">
+                            <i class="fa fa-download" aria-hidden="true"/>
+                            <span>Install</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mint-tinted Footer Info Strip -->
+            <div class="kr_panel_footer_wrap">
+                <t t-call="hr_attendance.KornteCardFooter">
+                    <t t-set="krFooterText" t-value="footerText"/>
+                    <t t-set="krFooterTone" t-value="footerTone"/>
+                    <t t-set="krFooterIcon" t-value="footerIcon"/>
+                </t>
+            </div>
+        </section>
+
+        <!-- Install Kiosk App & RFID Hardware Reader Setup Modal -->
+        <div t-if="kioskState.showInstallModal" class="kr_modal_backdrop" role="dialog" aria-modal="true" aria-labelledby="krInstallTitle" t-on-click="closeInstallModal">
+            <div class="kr_modal_card" t-on-click.stop="() => {}">
+                <div class="kr_modal_header d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa fa-download text-warning" aria-hidden="true"/>
+                        <h3 id="krInstallTitle" class="m-0">Install Terminal &amp; Reader Setup</h3>
+                    </div>
+                    <button type="button" class="kr_modal_close" t-on-click="closeInstallModal" aria-label="Close">
+                        <i class="fa fa-times"/>
+                    </button>
+                </div>
+                <div class="kr_modal_body d-flex flex-column gap-3">
+                    <div class="kr_modal_block">
+                        <div class="kr_modal_block_title">1. Install Kiosk Web App (PWA)</div>
+                        <p class="kr_modal_desc mb-2">Launch KORNTE Attendance in dedicated fullscreen mode on this tablet or kiosk desktop.</p>
+                        <a class="kr_btn_navy_sm text-decoration-none" t-att-href="installURL" target="_blank" rel="noopener">
+                            <i class="fa fa-external-link me-2" aria-hidden="true"/>Open Standalone Installer
+                        </a>
+                    </div>
+
+                    <div class="kr_modal_block">
+                        <div class="kr_modal_block_title">2. Connect RFID / Barcode Hardware</div>
+                        <p class="kr_modal_desc mb-2">USB and Bluetooth keyboard-wedge readers work immediately on this screen — tap any badge and it will advance directly to Person Verification.</p>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <button type="button" class="kr_btn_teal_outline_sm" t-on-click="connectHidReader">
+                                <i class="fa fa-usb me-2" aria-hidden="true"/>Pair USB HID Reader
+                            </button>
+                            <button type="button" class="kr_btn_teal_outline_sm" t-on-click="() => { this.closeInstallModal(); this.toggleCodeEntry(); }">
+                                <i class="fa fa-barcode me-2" aria-hidden="true"/>Enter Badge Code Manually
+                            </button>
+                        </div>
+                        <div t-if="kioskState.installFeedback" class="kr_modal_feedback mt-2" t-out="kioskState.installFeedback"/>
+                    </div>
+
+                    <div t-if="props.devices and props.devices.length" class="kr_modal_block">
+                        <div class="kr_modal_block_title">3. Active Registered Terminal (Ultra Attendance)</div>
+                        <select class="kr_work_mode_select mt-1" t-on-change="onDeviceChange" t-att-value="props.selectedDeviceId || ''">
+                            <option value="">Auto-detect / Browser Kiosk</option>
+                            <t t-foreach="props.devices" t-as="dev" t-key="dev.id">
+                                <option t-att-value="dev.id" t-att-selected="props.selectedDeviceId === dev.id">
+                                    <t t-out="dev.name"/> (<t t-out="dev.device_code"/>) — <t t-out="dev.state"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div t-if="props.fromTrialMode and props.onOpenSetup" class="kr_modal_block">
+                        <div class="kr_modal_block_title">4. Provision Employee Badge</div>
+                        <button type="button" class="kr_btn_teal_outline_sm" t-on-click="() => { this.closeInstallModal(); this.props.onOpenSetup(); }">
+                            <i class="fa fa-user-plus me-2" aria-hidden="true"/>New Employee / Assign Badge
+                        </button>
+                    </div>
+                </div>
+                <div class="kr_modal_footer d-flex justify-content-end">
+                    <button type="button" class="kr_btn_navy_sm" t-on-click="closeInstallModal">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</t>
+
+</templates>

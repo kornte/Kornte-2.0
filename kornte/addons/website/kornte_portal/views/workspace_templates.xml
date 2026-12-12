@@ -1,0 +1,318 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <!-- Independent authenticated root document. Do not wrap this template in
+       website.layout, portal.portal_layout or web.frontend_layout. -->
+  <template id="workspace_document" name="Kornte Portal Document">
+    <t t-set="_pw_brand" t-value="workspace_brand if workspace_brand else {}"/>
+    <t t-set="_pw_profile" t-value="workspace_profile if workspace_profile else {}"/>
+    <html t-att-lang="request.env.lang or 'en_US'">
+      <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="robots" content="noindex,nofollow"/>
+        <title><t t-out="workspace_title or 'My Workspace'"/> | <t t-out="_pw_brand.get('name', 'My Workspace')"/></title>
+        <link rel="icon" t-att-href="_pw_brand.get('favicon_url')"/>
+        <t t-call-assets="web.assets_frontend" t-js="false"/>
+      </head>
+      <body t-attf-class="pw-document pw-theme-#{_pw_profile.get('theme', 'system')} pw-accent-#{_pw_profile.get('accent', 'indigo')}">
+        <t t-out="0"/>
+        <t t-call-assets="web.assets_frontend" t-css="false"/>
+      </body>
+    </html>
+  </template>
+
+  <template id="workspace_shell" name="Kornte Portal Shell">
+    <t t-set="_pw_shell_fallback" t-value="request.env['portal.workspace.registry']._fallback_workspace_values(workspace_page_key or 'workspace_home') if (not workspace_brand or not workspace_profile) else {}"/>
+    <t t-set="workspace_brand" t-value="workspace_brand or _pw_shell_fallback.get('workspace_brand') or {}"/>
+    <t t-set="workspace_profile" t-value="workspace_profile or _pw_shell_fallback.get('workspace_profile') or {}"/>
+    <t t-set="workspace_navigation" t-value="workspace_navigation or _pw_shell_fallback.get('workspace_navigation') or []"/>
+    <t t-set="workspace_company" t-value="workspace_company or _pw_shell_fallback.get('workspace_company') or request.env.company"/>
+    <t t-set="workspace_is_public" t-value="workspace_is_public if workspace_is_public is not None else _pw_shell_fallback.get('workspace_is_public', False)"/>
+    <t t-call="website.workspace_document">
+      <div class="pw-shell" data-pw-shell="1">
+        <aside class="pw-sidebar" aria-label="Workspace navigation">
+          <div class="pw-sidebar-tools">
+            <a class="pw-sidebar-home" href="/my" aria-label="Portal overview" title="Portal overview">
+              <span class="pw-sidebar-mark"><i class="fa fa-th-large"/></span>
+              <span class="pw-sidebar-brand"><small>KORNTE PORTAL</small><strong t-out="workspace_company.name or workspace_brand.get('name', 'My Workspace')"/></span>
+            </a>
+            <button type="button" class="pw-sidebar-collapse" data-pw-toggle="collapse" aria-label="Collapse navigation" aria-expanded="true" title="Collapse navigation">
+              <i class="fa fa-angle-double-left"/>
+            </button>
+          </div>
+
+          <nav class="pw-nav" aria-label="Workspace sections">
+            <div class="pw-nav-label">Workspace</div>
+            <t t-foreach="workspace_navigation or []" t-as="section">
+              <div t-if="section.get('key') == 'my_account'" class="pw-nav-label pw-nav-label-account">Account</div>
+              <a t-if="section.get('direct')" t-att-href="section.get('items', [{}])[0].get('url', '/workspace')" t-att-class="'pw-nav-direct active' if workspace_page_key == section.get('items', [{}])[0].get('key') else 'pw-nav-direct'">
+                <i t-attf-class="fa #{section.get('icon') or 'fa-folder-o'}"/>
+                <span t-out="section.get('name')"/>
+              </a>
+              <details t-else="" t-attf-class="pw-nav-section #{'pw-nav-account' if section.get('key') == 'my_account' else 'pw-nav-workflow'}" t-att-open="'open' if section.get('active') else None">
+                <summary>
+                  <i t-attf-class="fa #{section.get('icon') or 'fa-folder-o'}"/>
+                  <span t-out="section.get('name')"/>
+                  <i class="fa fa-angle-down pw-chevron"/>
+                </summary>
+                <a t-foreach="section.get('items', []) or []" t-as="item" t-att-href="item.get('url')" t-att-class="'active' if workspace_page_key == item.get('key') else ''">
+                  <i t-attf-class="fa #{item.get('icon') or 'fa-circle-o'}"/>
+                  <span t-out="item.get('name')"/>
+                </a>
+              </details>
+            </t>
+          </nav>
+
+          <a t-if="not workspace_is_public" class="pw-signout" href="/web/session/logout?redirect=/" title="Sign out securely">
+            <i class="fa fa-sign-out"/> <span>Sign out</span>
+          </a>
+          <a t-else="" class="pw-signout" href="/web/login" title="Sign in">
+            <i class="fa fa-sign-in"/> <span>Sign in</span>
+          </a>
+        </aside>
+
+        <button type="button" class="pw-overlay" data-pw-toggle="sidebar" aria-label="Close navigation"/>
+
+        <div class="pw-main">
+          <header class="pw-topbar">
+            <div class="pw-topbar-left">
+              <button type="button" class="pw-menu-toggle" data-pw-toggle="sidebar" aria-label="Open navigation">
+                <i class="fa fa-bars"/>
+              </button>
+              <div class="pw-topbar-heading">
+                <t t-if="workspace_title and workspace_title not in ('Overview', 'My account')">
+                  <a href="/my" class="pw-crumb-home">Overview</a>
+                  <i class="fa fa-angle-right pw-crumb-sep" aria-hidden="true"/>
+                </t>
+                <strong class="pw-topbar-title" t-out="workspace_title or 'Overview'"/>
+              </div>
+            </div>
+            <div class="pw-topbar-right">
+              <t t-if="not workspace_is_public">
+                <t t-set="_pw_unread" t-value="request.env['portal.workspace.registry'].get_unread_notification_count()"/>
+                <t t-set="_pw_ai_ok" t-value="request.env['portal.workspace.registry']._is_kornte_ai_portal_available()"/>
+                <a t-if="_pw_ai_ok" href="/workspace/ai" class="pw-topbar-icon-btn pw-topbar-ai-btn" title="Work Assistant (Optional AI)">
+                  <i class="fa fa-magic" aria-hidden="true"/> <span>Assistant</span>
+                </a>
+                <a href="/workspace/notifications" class="pw-topbar-icon-btn" title="Notifications &amp; Activity" aria-label="Notifications">
+                  <i class="fa fa-bell-o" aria-hidden="true"/>
+                  <span t-if="_pw_unread" class="pw-notif-dot" t-out="_pw_unread if _pw_unread &lt; 100 else '99+'"/>
+                </a>
+              </t>
+              <div class="pw-user-summary" aria-label="Signed-in user information">
+                <a href="/workspace/profile" class="pw-user-link" title="Account profile">
+                  <img t-if="workspace_profile.get('avatar_128')" t-att-src="image_data_uri(workspace_profile.get('avatar_128'))" alt="Profile photo"/>
+                  <span class="pw-user-avatar-fallback" t-else=""><t t-out="(workspace_profile.get('name') or 'U')[:1].upper()"/></span>
+                  <div class="pw-user-identity">
+                    <strong t-out="workspace_profile.get('name', '')"/>
+                    <small t-out="workspace_profile.get('email', '')"/>
+                  </div>
+                </a>
+                <a t-if="not workspace_is_public" href="/web/session/logout?redirect=/" class="pw-topbar-signout" title="Sign out" aria-label="Sign out">
+                  <i class="fa fa-sign-out"/>
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <main class="pw-content" id="pw-content">
+            <t t-out="0"/>
+          </main>
+
+          <footer class="pw-footer">
+            <span>© <t t-out="workspace_company.name"/></span>
+            <nav t-if="not workspace_is_public" aria-label="Legal links"><a href="/workspace/legal/privacy">Privacy Policy</a><a href="/workspace/legal/terms">Terms &amp; Conditions</a></nav>
+            <nav t-else="" aria-label="Legal links"><a href="/privacy-policy">Privacy Policy</a><a href="/terms-conditions">Terms &amp; Conditions</a></nav>
+          </footer>
+        </div>
+      </div>
+    </t>
+  </template>
+
+  <!-- The same markup, without the standalone document, for native frontend pages. -->
+  <template id="workspace_shell_content" name="Shared Portal Shell Content" inherit_id="website.workspace_shell" primary="True">
+    <xpath expr="//t[@t-call='website.workspace_document']" position="replace">
+      <xpath expr="//div[hasclass('pw-shell')]" position="move"/>
+    </xpath>
+  </template>
+
+  <template id="workspace_home" name="Kornte Portal Home">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Dashboard</t>
+      <section class="pw-hero">
+        <div>
+          <span class="pw-kicker">Welcome back</span>
+          <h2 t-out="workspace_profile.get('name', '')"/>
+          <p>Your services, documents and account activity in one secure workspace.</p>
+        </div>
+      </section>
+
+      <section class="pw-grid" t-if="workspace_widgets">
+        <article t-foreach="workspace_widgets or []" t-as="widget" t-attf-class="pw-widget pw-span-#{widget.get('span', 1)}">
+          <div class="pw-widget-head">
+            <span t-out="widget.get('title')"/>
+            <a t-if="widget.get('url')" t-att-href="widget.get('url')">Open</a>
+          </div>
+          <div class="pw-widget-value" t-out="widget.get('value', '')"/>
+          <p t-if="widget.get('subtitle')" t-out="widget.get('subtitle')"/>
+        </article>
+      </section>
+
+      <section class="pw-empty" t-else="">
+        <i class="fa fa-th-large" title="Th large"/>
+        <h3>Your workspace is ready</h3>
+        <p>Installed applications add services only when they provide valid workspace routes.</p>
+      </section>
+    </t>
+  </template>
+
+  <template id="workspace_messages" name="Messages">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Messages</t>
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><h2>Messages</h2><p>Recent conversations on your invoices, orders, and other documents.</p></div>
+        </div>
+        <div class="alert alert-success" t-if="request.params.get('msg_sent')" role="alert">Your message has been sent.</div>
+        <div t-if="doc_messages">
+          <div class="pw-thread pw-doc-thread">
+            <article t-foreach="doc_messages" t-as="msg" class="pw-thread-item">
+              <header>
+                <strong t-out="msg.author_id.name or 'Team'"/>
+                <small t-out="format_datetime(msg.date)"/>
+                <t t-if="msg.model and msg.res_id">
+                  <!-- Build a best-effort link to the document in the workspace -->
+                  <t t-set="_doc_url" t-value="'/workspace/invoices/%s' % msg.res_id if msg.model == 'account.move' else ('/workspace/orders/%s' % msg.res_id if msg.model == 'sale.order' else False)"/>
+                  <a t-if="_doc_url" t-att-href="_doc_url" class="pw-doc-link">
+                    <i class="fa fa-file-text-o"/> <t t-out="doc_message_labels.get(msg.id, 'Related record')"/>
+                  </a>
+                  <span t-else="" class="pw-doc-ref"><i class="fa fa-file-o"/> <t t-out="doc_message_labels.get(msg.id, 'Related record')"/></span>
+                </t>
+              </header>
+              <div t-out="msg.body"/>
+            </article>
+          </div>
+        </div>
+        <div class="pw-empty" t-else="">
+          <i class="fa fa-comments-o" title="Discussion"/>
+          <h3>No messages yet</h3>
+          <p>When you or your service team send messages on invoices or other documents, they will appear here.</p>
+          <a class="pw-btn pw-primary" href="/workspace/invoices" role="button"><i class="fa fa-file-text-o"/> View invoices</a>
+        </div>
+      </section>
+    </t>
+  </template>
+
+  <template id="workspace_profile" name="Workspace Profile">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Profile</t>
+      <form action="/workspace/profile" method="post" enctype="multipart/form-data" class="pw-form">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <div class="alert alert-danger" t-if="error" t-out="error" role="alert"/>
+        <div class="alert alert-success" t-if="request.params.get('updated')" role="alert">Profile updated.</div>
+        <section class="pw-panel">
+          <div class="pw-panel-title"><h2>Identity</h2><p>Information used across your account.</p></div>
+          <div class="pw-profile-media">
+            <img t-if="workspace_profile.get('avatar_256')" t-att-src="image_data_uri(workspace_profile.get('avatar_256'))" alt="Profile photo"/>
+            <span class="pw-avatar-fallback pw-avatar-large" t-else=""><t t-out="(workspace_profile.get('name') or 'P')[:1].upper()"/></span>
+            <div class="pw-profile-photo-actions">
+              <label class="pw-btn pw-secondary" for="pw-avatar-upload"><i class="fa fa-upload"/> Upload photo</label>
+              <input id="pw-avatar-upload" class="pw-visually-hidden" type="file" name="avatar" accept="image/jpeg,image/png,image/webp"/>
+              <label class="pw-btn pw-secondary" for="pw-avatar-camera"><i class="fa fa-camera"/> Use camera</label>
+              <input id="pw-avatar-camera" class="pw-visually-hidden" type="file" name="avatar_camera" accept="image/*" capture="user"/>
+              <label class="pw-check"><input type="checkbox" name="remove_avatar" value="1"/> Remove current photo</label>
+            </div>
+          </div>
+          <div class="pw-fields">
+            <label>Name<input name="name" required="required" t-att-value="workspace_profile.get('name', '')"/></label>
+            <label>Professional title<input name="workspace_title" t-att-value="workspace_profile.get('title', '')"/></label>
+            <label class="pw-full">Biography<textarea name="workspace_bio" rows="5" t-out="workspace_profile.get('bio', '')"/></label>
+          </div>
+        </section>
+        <section class="pw-panel">
+          <div class="pw-panel-title"><h2>Contact details</h2></div>
+          <div class="pw-fields">
+            <label>Email<input type="email" t-att-value="workspace_profile.get('email', '')" disabled="disabled"/></label>
+            <label>Telephone<input name="phone" t-att-value="workspace_profile.get('phone', '')"/></label>
+            <label>Mobile<input name="mobile" t-att-value="workspace_profile.get('mobile', '')"/></label>
+          </div>
+        </section>
+        <section class="pw-panel"><div class="pw-panel-title"><h2>Media and signature</h2></div><div class="pw-fields"><label>Cover image<input type="file" name="cover" accept="image/jpeg,image/png,image/webp"/><span class="pw-check"><input type="checkbox" name="remove_cover" value="1"/> Remove</span></label><label>Digital signature<div class="pw-signature-draw" data-pw-signature-pad="1"><canvas width="560" height="180" aria-label="Draw signature"/><input type="hidden" name="drawn_signature"/><div class="pw-signature-actions"><button type="button" class="pw-btn pw-secondary" data-signature-clear="1"><i class="fa fa-eraser"/> Clear drawing</button></div></div><div class="pw-signature-or">or upload an image</div><input type="file" name="signature" accept="image/jpeg,image/png,image/webp"/><span class="pw-check"><input type="checkbox" name="remove_signature" value="1"/> Remove</span></label></div></section>
+        <section class="pw-panel"><div class="pw-panel-title"><h2>Privacy and notifications</h2></div><div class="pw-switches"><label><input type="checkbox" name="workspace_directory_visible" t-att-checked="workspace_profile.get('directory_visible')"/> Directory visibility</label><label><input type="checkbox" name="workspace_notify_email" t-att-checked="workspace_profile.get('notify_email')"/> Email notifications</label><label><input type="checkbox" name="workspace_notify_sms" t-att-checked="workspace_profile.get('notify_sms')"/> SMS notifications</label><label><input type="checkbox" name="workspace_notify_whatsapp" t-att-checked="workspace_profile.get('notify_whatsapp')"/> WhatsApp notifications</label></div></section>
+        <button class="pw-btn pw-primary" type="submit">Save profile</button>
+      </form>
+    </t>
+  </template>
+
+  <template id="workspace_preferences" name="Workspace Preferences">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Preferences</t>
+      <form action="/workspace/preferences" method="post" class="pw-form">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <div class="alert alert-success" t-if="request.params.get('updated')" role="alert">Preferences updated.</div>
+        <section class="pw-panel">
+          <div class="pw-panel-title">
+            <h2>Appearance</h2>
+            <p>Choose a readable workspace presentation saved to your profile.</p>
+          </div>
+          <div class="pw-fields">
+            <label>Theme
+              <select name="workspace_theme">
+                <option t-foreach="workspace_profile.get('theme_options', [])" t-as="opt" t-att-value="opt[0]" t-att-selected="workspace_profile.get('theme') == opt[0]" t-out="opt[1]"/>
+              </select>
+            </label>
+            <label>Accent
+              <select name="workspace_accent">
+                <option t-foreach="workspace_profile.get('accent_options', [])" t-as="opt" t-att-value="opt[0]" t-att-selected="workspace_profile.get('accent') == opt[0]" t-out="opt[1]"/>
+              </select>
+            </label>
+          </div>
+        </section>
+        <button class="pw-btn pw-primary" type="submit">Save preferences</button>
+      </form>
+    </t>
+  </template>
+
+  <template id="workspace_addresses" name="Workspace Addresses">
+    <t t-call="website.workspace_shell"><t t-set="workspace_title">Addresses</t>
+      <form action="/workspace/addresses" method="post" class="pw-form">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <div class="alert alert-danger" t-if="error" t-out="error" role="alert"/>
+        <div class="alert alert-success" t-if="request.params.get('updated')" role="alert">Address updated.</div>
+        <section class="pw-panel"><div class="pw-panel-title"><h2>Primary address</h2><p>Keep your contact address current for official correspondence.</p></div><div class="pw-fields"><label class="pw-full">Street<input name="street" t-att-value="workspace_profile.get('street', '')"/></label><label class="pw-full">Street 2<input name="street2" t-att-value="workspace_profile.get('street2', '')"/></label><label>City<input name="city" t-att-value="workspace_profile.get('city', '')"/></label><label>Postal code<input name="zip" t-att-value="workspace_profile.get('zip', '')"/></label><label class="pw-full">Country<input t-att-value="workspace_profile.get('country_name', '')" disabled="disabled"/><small>Country changes are managed by your organisation.</small></label></div></section>
+        <button class="pw-btn pw-primary" type="submit">Save address</button>
+      </form>
+    </t>
+  </template>
+
+  <template id="workspace_security" name="Workspace Security">
+    <t t-call="website.workspace_shell"><t t-set="workspace_title">Security</t>
+      <form action="/workspace/security" method="post" class="pw-form">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <div class="alert alert-danger" t-if="error" t-out="error" role="alert"/>
+        <div class="alert alert-success" t-if="success" role="alert">Your password has been updated.</div>
+        <section class="pw-panel"><div class="pw-panel-title"><h2>Change password</h2><p>Use a unique password with at least eight characters.</p></div><div class="pw-fields"><label class="pw-full">Current password<input type="password" name="old_password" autocomplete="current-password" required="required"/></label><label>New password<input type="password" name="new_password" autocomplete="new-password" required="required" minlength="8"/></label><label>Confirm new password<input type="password" name="confirm_password" autocomplete="new-password" required="required" minlength="8"/></label></div></section>
+        <button class="pw-btn pw-primary" type="submit">Update password</button>
+      </form>
+    </t>
+  </template>
+
+  <template id="workspace_legal_page" name="Workspace Legal Page">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title" t-value="legal_title"/>
+      <section class="pw-panel pw-legal-panel">
+        <div class="pw-panel-title pw-legal-heading">
+          <div>
+            <span class="pw-kicker">Legal</span>
+            <h2 t-out="legal_title"/>
+            <p>This policy is managed from Website configuration and displayed securely inside your workspace.</p>
+          </div>
+          <a class="pw-btn" t-att-href="legal_url" target="_blank" rel="noopener noreferrer" role="button"><i class="fa fa-external-link"/> Open original page</a>
+        </div>
+        <div class="pw-legal-frame-wrap">
+          <iframe class="pw-legal-frame" t-att-src="legal_url" t-att-title="legal_title" loading="eager" referrerpolicy="same-origin"/>
+        </div>
+      </section>
+    </t>
+  </template>
+</kornte>

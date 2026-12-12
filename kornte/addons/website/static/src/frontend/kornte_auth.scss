@@ -1,0 +1,212 @@
+// Kornte Website account layout. All assets are local, all rules are scoped.
+@import url("/website/static/src/fonts/bundled/inter/fonts.css");
+
+.o_kornte_website_auth_body {
+    background: #edf2f3 !important;
+    color: #142a3b;
+    min-width: 280px;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    #wrapwrap { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; background: transparent; }
+    #wrapwrap > main { display: block; height: 100%; }
+}
+
+.o_wa_page {
+    --wa-ink: #142a3b;
+    --wa-muted: #77858d;
+    --wa-teal: #087c71;
+    --wa-accent: #56d9c5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 0;
+    padding: clamp(12px, 2.2vh, 24px) clamp(16px, 2.5vw, 32px);
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(ellipse at 10% 0, #dce8e8 0, transparent 55%), #edf2f3;
+}
+
+.o_wa_shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    width: 100%;
+    max-width: 1140px;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(20, 42, 59, .06);
+    border-radius: 22px;
+    box-shadow: 0 24px 80px rgba(20, 42, 59, .12), 0 2px 8px rgba(20, 42, 59, .03);
+    background: #fff;
+}
+
+.o_wa_brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    padding: clamp(20px, 3vh, 34px) clamp(24px, 2.8vw, 38px) clamp(18px, 2.4vh, 26px);
+    overflow: hidden;
+    color: #fff;
+    background: radial-gradient(ellipse at 110% 60%, rgba(22, 112, 113, .22), transparent 70%), #0c2333;
+    &::after { position: absolute; inset: 0; pointer-events: none; content: ''; border-right: 1px solid rgba(255, 255, 255, .06); }
+}
+
+.o_wa_wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -.055em;
+    img { display: block; width: 150px; max-width: 100%; height: auto; border-radius: 0; }
+    .o_wa_wordmark_dot { color: var(--wa-accent); }
+    &:focus-visible { outline: 2px solid var(--wa-accent); outline-offset: 8px; border-radius: 4px; }
+}
+
+.o_wa_brand_copy {
+    margin-top: clamp(14px, 2.8vh, 34px);
+    .o_wa_eyebrow { color: #8cb6bc; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+    h1 { margin: clamp(10px, 1.6vh, 16px) 0 clamp(8px, 1.4vh, 14px); color: #fff; font-family: inherit; font-size: clamp(24px, 2.8vw, 38px); font-weight: 600; letter-spacing: -.055em; line-height: 1.14; }
+    h1 span { color: var(--wa-accent); }
+    p { margin: 0; color: #a1b6c1; font-size: 12.5px; line-height: 1.65; }
+}
+
+.o_wa_visual {
+    position: relative;
+    margin: clamp(8px, 1.5vh, 18px) -16px clamp(6px, 1vh, 10px);
+    svg { display: block; width: 100%; max-height: clamp(125px, 21vh, 210px); height: auto; }
+}
+.o_wa_visual_chip {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 14px;
+    border: 1px solid rgba(178, 220, 221, .14);
+    border-radius: 9px;
+    background: #15313f;
+    color: #c6d9de;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+    font-size: 10px;
+    i { color: #7dd4c8; font-size: 12px; }
+}
+.o_wa_visual_chip_one { top: 10%; left: 6%; transform: rotate(-5deg); }
+.o_wa_visual_chip_two { top: 32%; right: 2%; transform: rotate(4deg); }
+.o_wa_visual_chip_three { bottom: 6%; left: 19%; transform: rotate(-2deg); }
+.o_wa_brand_footer {
+    display: flex; align-items: center; gap: 10px; margin-top: auto; color: #839ca9; font-size: 10px; letter-spacing: .02em;
+    .o_wa_brand_footer_line { width: 22px; height: 1px; background: #4c6d79; }
+}
+
+.o_wa_access {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(16px, 2.5vh, 28px) clamp(24px, 3vw, 42px) clamp(14px, 2vh, 22px);
+    overflow-y: auto;
+    color: var(--wa-ink);
+    background: #fff;
+}
+.o_wa_back {
+    display: inline-flex; align-items: center; gap: 9px; width: fit-content;
+    color: #78868e !important; font-size: 11px; font-weight: 500; text-decoration: none !important;
+    i { font-size: 10px; }
+    &:hover { color: var(--wa-teal) !important; }
+}
+.o_wa_form_wrap { width: 100%; max-width: 368px; margin: auto; padding: clamp(10px, 2vh, 24px) 0 clamp(8px, 1.6vh, 18px); }
+.o_wa_site_identity {
+    display: flex; align-items: center; justify-content: center; gap: 13px; margin-bottom: clamp(12px, 2vh, 22px);
+    img { object-fit: contain; object-position: center; width: auto; max-width: 200px; max-height: clamp(38px, 6vh, 52px); }
+    div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .o_wa_identity_label { color: #91a0a7; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+    strong { color: #273f4d; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+}
+
+.o_wa_form_content {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    .oe_login_form, .oe_signup_form, .oe_reset_password_form { width: 100%; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    .o_kornte_login_intro { margin-bottom: clamp(12px, 2vh, 20px); }
+    h2, .o_kornte_login_intro h2 { margin: 0 0 6px; color: var(--wa-ink); font-family: inherit; font-size: clamp(23px, 2.2vw, 28px); line-height: 1.15; font-weight: 600; letter-spacing: -.055em; }
+    .o_kornte_login_intro p { margin: 0; color: var(--wa-muted); font-size: 11px; line-height: 1.55; }
+    .form-label, .col-form-label { margin-bottom: 5px; color: #304652; font-size: 11px; font-weight: 600; }
+    .form-control {
+        min-height: 40px; padding: 8px 12px; border: 1px solid #dce4e8; border-radius: 8px;
+        color: #203746; background: #fcfdfe; font-family: inherit; font-size: 12px; box-shadow: none;
+        &::placeholder { color: #9aa6ae; opacity: 1; }
+        &:hover { border-color: #bfced4; }
+        &:focus { border-color: #15998b; background: #fff; box-shadow: 0 0 0 3px rgba(21, 153, 139, .12); }
+    }
+    .input-group { flex-wrap: nowrap; }
+    .input-group .form-control { border-radius: 8px 0 0 8px; }
+    .input-group > .btn { border-radius: 0 8px 8px 0; border-color: #dce4e8 !important; background: #fcfdfe; color: #789099; font-size: 11px; }
+    .o_show_password { min-width: 44px; }
+    .mb-3 { margin-bottom: 12px !important; }
+    .oe_login_buttons { margin-top: 4px; gap: 6px; }
+    .oe_login_buttons.pt-3 { padding-top: 8px !important; }
+    .oe_login_buttons > .btn-primary, .oe_login_buttons > button[type='submit']:not(.btn-link) {
+        min-height: 42px; border: 1px solid var(--wa-teal); border-radius: 8px; background: var(--wa-teal); color: #fff;
+        font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: .01em; box-shadow: 0 3px 8px rgba(8, 124, 113, .12);
+        &:hover { border-color: #066a61; background: #066a61; }
+        &:focus-visible { box-shadow: 0 0 0 4px rgba(8, 124, 113, .18); }
+    }
+    .btn-link, a:not(.btn-primary):not(.list-group-item) { color: var(--wa-teal); font-size: 11px; text-decoration: none; }
+    .alert { margin-top: 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; }
+    .o_login_auth .list-group-item { border-color: #dce4e8; border-radius: 8px; color: #304652; font-size: 12px; }
+    .o_login_auth em { margin: 8px 0 !important; font-style: normal; font-size: 10px; }
+    .o_user_switch { max-width: 100%; }
+}
+.o_wa_support {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px;
+    margin-top: clamp(14px, 2vh, 22px); padding-top: clamp(12px, 1.8vh, 16px); border-top: 1px solid #edf1f3; color: #94a1a9; font-size: 10px;
+    a { color: #425c6a !important; text-decoration: none; font-weight: 500; }
+    i { margin-left: 6px; font-size: 8px; transform: rotate(45deg); }
+}
+.o_wa_access_footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    color: #9aa7ae; font-size: 9px;
+    a { display: inline-flex; align-items: center; gap: 5px; color: #889ba6 !important; text-decoration: none; }
+}
+.o_wa_page a:focus-visible { outline: 2px solid #15998b; outline-offset: 4px; border-radius: 3px; }
+
+@media (max-width: 900px) {
+    .o_wa_page { padding: 16px; }
+    .o_wa_brand { padding: 24px 22px; }
+    .o_wa_access { padding: 22px 24px 18px; }
+    .o_wa_brand_copy h1 { font-size: 26px; }
+    .o_wa_visual_chip { padding: 7px 9px; font-size: 8px; }
+}
+@media (max-width: 680px) {
+    .o_kornte_website_auth_body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        #wrapwrap { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
+        #wrapwrap > main { height: auto; }
+    }
+    .o_wa_page { height: auto; min-height: 100vh; min-height: 100dvh; align-items: flex-start; padding: 14px; overflow: visible; }
+    .o_wa_shell { grid-template-columns: 1fr; min-height: 0; max-height: none; border-radius: 16px; }
+    .o_wa_brand { padding: 20px 22px; }
+    .o_wa_wordmark { font-size: 24px; img { width: 130px; height: auto; } }
+    .o_wa_brand_copy { margin-top: 16px; }
+    .o_wa_brand_copy h1 { margin: 10px 0 8px; font-size: 24px; }
+    .o_wa_brand_copy p { font-size: 11px; line-height: 1.6; }
+    .o_wa_visual, .o_wa_brand_footer { display: none; }
+    .o_wa_access { padding: 20px 22px 18px; overflow-y: visible; }
+    .o_wa_form_wrap { max-width: 400px; padding: 18px 0; }
+    .o_wa_site_identity { margin-bottom: 16px; }
+    .o_wa_form_content h2, .o_wa_form_content .o_kornte_login_intro h2 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .o_wa_page *, .o_wa_page *::before, .o_wa_page *::after { transition: none !important; animation: none !important; } }

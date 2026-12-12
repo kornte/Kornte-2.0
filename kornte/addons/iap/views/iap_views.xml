@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+
+    <!-- Legacy account compatibility views now lead to external providers. -->
+    <record id="iap_account_view_form" model="ir.ui.view">
+        <field name="name">iap.account.form</field>
+        <field name="model">iap.account</field>
+        <field name="arch" type="xml">
+            <form string="External Service Account" duplicate="false">
+                <sheet>
+                    <group name="account" string="Service Account">
+                        <group>
+                            <field name="name"/>
+                            <field name="service_id" readonly="service_locked"
+                                   options="{'no_open': True, 'no_create': True}"/>
+                            <field name="description"/>
+                            <field name="company_ids" widget="many2many_tags"
+                                   domain="[('id', 'in', allowed_company_ids)]"/>
+                            <field name="account_token" groups="base.group_no_one"/>
+                        </group>
+                        <group name="external">
+                            <button type="object" name="action_manage"
+                                    class="btn-link py-0">
+                                <i class="oi oi-arrow-right"/>
+                                Manage External Providers
+                            </button>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="iap_account_view_tree" model="ir.ui.view">
+        <field name="name">iap.account.list</field>
+        <field name="model">iap.account</field>
+        <field name="arch" type="xml">
+            <list string="External Service Accounts" duplicate="false"
+                  multi_edit="1" editable="bottom">
+                <field name="name"/>
+                <field name="service_id"/>
+                <field name="description"/>
+                <field name="company_ids" widget="many2many_tags"/>
+                <field name="account_token" optional="hidden"/>
+                <button name="action_manage" type="object" string="Manage Providers"
+                        class="btn btn-primary" icon="fa-gear"/>
+                <button name="action_rotate_token" type="object" string="Rotate Local Token"
+                        class="btn btn-secondary" icon="fa-lock"
+                        confirm="This only rotates the local compatibility token; it does not contact any provider. Continue?"/>
+            </list>
+        </field>
+    </record>
+    <!-- Actions -->
+    <record id="iap_account_action" model="ir.actions.act_window">
+        <field name="name">External Service Accounts</field>
+        <field name="res_model">iap.account</field>
+        <field name="path">external-service-accounts</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="iap_root_menu" name="In-App Services"
+              parent="base.menu_custom" sequence="5"/>
+    <!-- Keep old account data/models for database upgrades, but do not expose a credit-account menu. -->
+    <record id="iap_account_menu" model="ir.ui.menu">
+        <field name="name">Legacy Service Accounts</field>
+        <field name="parent_id" ref="iap_root_menu"/>
+        <field name="action" ref="iap_account_action"/>
+        <field name="sequence">10</field>
+        <field name="active" eval="False"/>
+    </record>
+
+</kornte>

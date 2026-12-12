@@ -1,0 +1,638 @@
+// Kornte account access
+// Isolated from backend-theme card rules so login, signup, reset, TOTP,
+// passkey, and OAuth screens share one predictable responsive layout.
+
+.o_kornte_login_body {
+    margin: 0;
+    min-width: 320px;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    color: #13263d;
+    background: #eef4f5;
+
+    #wrapwrap,
+    #wrapwrap > main {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+    }
+}
+
+.o_kornte_login_body .o_kornte_login_shell {
+    display: grid !important;
+    grid-template-columns: minmax(260px, 0.76fr) minmax(400px, 1.24fr) !important;
+    width: 100% !important;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 !important;
+    overflow: hidden;
+}
+
+.o_kornte_login_body .o_kornte_login_brand {
+    position: relative;
+    isolation: isolate;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: clamp(1.5rem, 3.5vh, 2.75rem);
+    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(circle at 88% 14%, rgba(105, 213, 204, 0.18), transparent 24rem),
+        linear-gradient(150deg, #091827 0%, #13263d 58%, #124456 100%);
+
+    &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+        background-size: 46px 46px;
+        content: "";
+        mask-image: linear-gradient(135deg, #000, transparent 76%);
+    }
+}
+
+.o_kornte_brand_wordmark,
+.o_kornte_mobile_wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: 0.2em;
+
+    img {
+        display: block;
+        width: 11rem;
+        max-width: 42vw;
+        height: auto;
+        border-radius: 0;
+    }
+}
+
+.o_kornte_brand_message {
+    position: relative;
+    z-index: 1;
+    max-width: 34rem;
+    margin: auto 0;
+    padding: 2rem 0;
+
+    h1 {
+        max-width: 8.5em;
+        margin: 1.15rem 0 1rem;
+        color: #fff;
+        font-size: 3.8rem;
+        font-weight: 650;
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+    }
+
+    p {
+        max-width: 32rem;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.02rem;
+        line-height: 1.65;
+    }
+}
+
+.o_kornte_version_badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.85rem;
+    padding: 0.3rem 0.68rem;
+    border: 1px solid rgba(105, 213, 204, 0.38);
+    border-radius: 999px;
+    color: #a6ece6;
+    background: rgba(25, 184, 168, 0.1);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.o_kornte_brand_footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.o_kornte_deployment_note {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.76rem;
+    letter-spacing: 0.025em;
+
+    span {
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: #69d5cc;
+        box-shadow: 0 0 0 0.26rem rgba(105, 213, 204, 0.1);
+    }
+}
+
+.o_kornte_database_admin_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.52rem;
+    min-height: 2.25rem;
+    padding: 0.44rem 0.74rem;
+    border: 1px solid rgba(105, 213, 204, 0.3);
+    border-radius: 0.62rem;
+    color: rgba(255, 255, 255, 0.84);
+    background: rgba(25, 184, 168, 0.09);
+    font-size: 0.77rem;
+    font-weight: 650;
+    text-decoration: none;
+
+    &:hover {
+        border-color: rgba(105, 213, 204, 0.55);
+        color: #fff;
+        background: rgba(25, 184, 168, 0.17);
+    }
+
+    &:focus-visible {
+        outline: 0.16rem solid rgba(105, 213, 204, 0.5);
+        outline-offset: 0.18rem;
+    }
+}
+
+.o_kornte_brand_orbit {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(105, 213, 204, 0.16);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.o_kornte_brand_orbit-one {
+    right: -19rem;
+    bottom: -10rem;
+    width: 45rem;
+    height: 20rem;
+    transform: rotate(-24deg);
+}
+
+.o_kornte_brand_orbit-two {
+    right: -14rem;
+    bottom: -16rem;
+    width: 45rem;
+    height: 20rem;
+    transform: rotate(24deg);
+}
+
+.o_kornte_login_body .o_kornte_login_panel {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: clamp(0.85rem, 2.5vh, 1.5rem) 2.5rem !important;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(25, 184, 168, 0.08), transparent 24rem),
+        linear-gradient(145deg, #f7fafb 0%, #eef5f5 100%);
+}
+
+.o_kornte_mobile_wordmark {
+    display: none;
+    flex: 0 0 auto;
+    color: #13263d;
+}
+
+.o_kornte_login_body .o_kornte_login_content {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    width: 100% !important;
+    max-width: 27rem !important;
+    min-height: 0;
+    max-height: calc(100dvh - 1.75rem);
+    margin: 0 !important;
+}
+
+.o_kornte_login_body .o_kornte_login_card {
+    flex: 0 1 auto;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0;
+    max-height: calc(100dvh - 3.75rem);
+    margin: 0 !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 1px solid rgba(19, 38, 61, 0.08) !important;
+    border-top: 0.24rem solid #19b8a8 !important;
+    border-radius: 1.15rem !important;
+    background: #fff !important;
+    box-shadow:
+        0 1.3rem 4.5rem rgba(19, 38, 61, 0.1),
+        0 0.18rem 0.7rem rgba(19, 38, 61, 0.045) !important;
+    scrollbar-color: #b7cfce transparent;
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+        width: 0.45rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: #b7cfce;
+    }
+}
+
+.o_kornte_login_body .o_kornte_login_card_body {
+    padding: clamp(1rem, 2.2vh, 1.35rem) 1.45rem !important;
+}
+
+.o_kornte_company_identity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 2rem;
+    margin-bottom: clamp(0.65rem, 1.4vh, 0.9rem);
+    padding-bottom: clamp(0.5rem, 1.1vh, 0.7rem);
+    border-bottom: 1px solid #e5edef;
+
+    img {
+        display: block;
+        width: auto;
+        max-width: 12.5rem;
+        height: auto;
+        max-height: clamp(2.25rem, 4.8vh, 3rem);
+        object-fit: contain;
+        object-position: center;
+    }
+}
+
+.o_kornte_access_caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 0 0 auto;
+    color: #66808e;
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+}
+
+.o_kornte_login_intro,
+.o_kornte_auth_intro {
+    margin-bottom: clamp(0.65rem, 1.4vh, 0.85rem);
+
+    h2 {
+        margin: 0 0 0.2rem;
+        color: #10273e;
+        font-size: clamp(1.35rem, 2.2vh, 1.6rem);
+        font-weight: 730;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+    }
+
+    p {
+        margin: 0;
+        color: #687d8a;
+        font-size: 0.82rem;
+        line-height: 1.4;
+    }
+}
+
+.o_kornte_login_body .o_kornte_login_card {
+    .form-label,
+    .col-form-label,
+    label.fw-bold {
+        margin-bottom: 0.25rem;
+        padding-top: 0;
+        color: #2c4358;
+        font-size: 0.78rem;
+        font-weight: 680 !important;
+    }
+
+    .mb-3 {
+        margin-bottom: 0.6rem !important;
+    }
+
+    .field-password.pt-2,
+    .oe_login_buttons.pt-3 {
+        padding-top: 0.35rem !important;
+    }
+
+    .oe_login_buttons.mt-3 {
+        margin-top: 0.6rem !important;
+    }
+
+    .oe_login_buttons .mt-2 {
+        margin-top: 0.3rem !important;
+    }
+
+    .form-control,
+    .form-select,
+    .input-group > .btn {
+        min-height: 2.35rem;
+        border-color: #d4e0e4;
+        background-color: #fbfcfd;
+        color: #13263d;
+        box-shadow: none;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 0.55rem 0.78rem;
+        font-size: 0.88rem;
+
+        &::placeholder {
+            color: #91a0aa;
+        }
+
+        &:focus {
+            border-color: #19b8a8;
+            background-color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(25, 184, 168, 0.12);
+        }
+    }
+
+    .input-group:focus-within .o_show_password {
+        border-color: #19b8a8 !important;
+    }
+
+    .o_show_password {
+        min-width: 2.55rem;
+        border-color: #d4e0e4 !important;
+        color: #4f6777;
+        background: #fbfcfd;
+
+        &:hover {
+            color: #13263d;
+            background: #edf7f6;
+        }
+
+        &:focus-visible {
+            position: relative;
+            z-index: 4;
+            outline: 0.16rem solid rgba(25, 184, 168, 0.32);
+            outline-offset: -0.1rem;
+        }
+    }
+
+    .alert {
+        margin: 0.75rem 0 0;
+        border-width: 1px;
+        border-radius: 0.65rem;
+        font-size: 0.8rem;
+    }
+
+    .btn-primary {
+        min-height: 2.58rem;
+        border-color: #18a99a;
+        border-radius: 0.62rem;
+        background: #18a99a;
+        font-size: 0.9rem;
+        font-weight: 720;
+        box-shadow: 0 0.38rem 1rem rgba(25, 169, 154, 0.16);
+
+        &:hover,
+        &:focus {
+            border-color: #128d81;
+            background: #128d81;
+        }
+
+        &:focus-visible {
+            box-shadow: 0 0 0 0.22rem rgba(25, 184, 168, 0.26);
+        }
+    }
+
+    .btn-link,
+    a {
+        color: #137f77;
+        text-underline-offset: 0.17em;
+
+        &:hover {
+            color: #0d625c;
+        }
+    }
+
+    .o_login_auth em {
+        margin-top: 0.65rem !important;
+        margin-bottom: 0.65rem !important;
+    }
+
+    .o_login_auth .list-group-item {
+        border-color: #dce7e9;
+        border-radius: 0.62rem;
+        color: #33495e;
+        background: #fff;
+
+        &:hover {
+            background: #f0f8f7;
+        }
+    }
+
+    h5.card-title {
+        margin: 0 0 0.45rem;
+        color: #10273e;
+        font-size: 1.35rem;
+        font-weight: 720;
+    }
+}
+
+.o_kornte_mobile_database_admin {
+    display: none;
+}
+
+.o_kornte_login_footer {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 1.7rem;
+    margin-top: 0.55rem;
+    color: #7b8d97;
+    font-size: 0.72rem;
+
+    a {
+        color: #526c7b;
+        text-decoration: none;
+
+        &:hover {
+            color: #137f77;
+            text-decoration: underline;
+            text-underline-offset: 0.17em;
+        }
+
+        &:focus-visible {
+            border-radius: 0.18rem;
+            outline: 0.14rem solid rgba(25, 184, 168, 0.32);
+            outline-offset: 0.15rem;
+        }
+    }
+}
+
+@media (min-width: 640px) and (max-width: 960px) {
+    .o_kornte_login_body .o_kornte_login_shell {
+        grid-template-columns: minmax(235px, 0.68fr) minmax(385px, 1.32fr) !important;
+    }
+
+    .o_kornte_login_body .o_kornte_login_brand {
+        display: flex !important;
+        padding: 1.65rem;
+    }
+
+    .o_kornte_brand_wordmark {
+        font-size: 0.9rem;
+    }
+
+    .o_kornte_brand_message {
+        padding: 1rem 0;
+
+        h1 {
+            font-size: 2.45rem;
+        }
+
+        p {
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+    }
+
+    .o_kornte_login_body .o_kornte_login_panel {
+        padding: 1rem 1.5rem !important;
+    }
+
+    .o_kornte_login_body .o_kornte_login_content {
+        max-width: 25.5rem !important;
+        max-height: calc(100dvh - 1.75rem);
+    }
+
+    .o_kornte_login_body .o_kornte_login_card {
+        max-height: calc(100dvh - 3.75rem);
+    }
+}
+
+@media (min-width: 640px) and (max-height: 700px) {
+    .o_kornte_login_body .o_kornte_login_brand {
+        padding: 1.25rem 1.75rem;
+    }
+
+    .o_kornte_brand_message {
+        padding: 0.75rem 0;
+
+        h1 {
+            margin: 0.75rem 0 0.65rem;
+            font-size: 2.25rem;
+        }
+
+        p {
+            font-size: 0.85rem;
+        }
+    }
+
+    .o_kornte_login_body .o_kornte_login_panel {
+        padding-top: 0.65rem !important;
+        padding-bottom: 0.65rem !important;
+    }
+
+    .o_kornte_login_body .o_kornte_login_content {
+        max-height: calc(100dvh - 1.3rem);
+    }
+
+    .o_kornte_login_body .o_kornte_login_card {
+        max-height: calc(100dvh - 3.2rem);
+    }
+}
+
+@media (max-width: 639px) {
+    .o_kornte_login_body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        #wrapwrap,
+        #wrapwrap > main {
+            height: auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+    }
+
+    .o_kornte_login_body .o_kornte_login_shell {
+        display: block !important;
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+    }
+
+    .o_kornte_login_body .o_kornte_login_brand {
+        display: none !important;
+    }
+
+    .o_kornte_login_body .o_kornte_login_panel {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 0.85rem !important;
+        overflow: visible;
+    }
+
+    .o_kornte_mobile_wordmark {
+        display: inline-flex;
+        margin-bottom: 0.7rem;
+    }
+
+    .o_kornte_login_body .o_kornte_login_content {
+        display: block;
+        max-width: 27rem !important;
+        max-height: none;
+    }
+
+    .o_kornte_login_body .o_kornte_login_card {
+        max-height: none;
+        overflow: visible;
+        border-radius: 0.95rem !important;
+        box-shadow: 0 0.8rem 2.6rem rgba(19, 38, 61, 0.085) !important;
+    }
+
+    .o_kornte_mobile_database_admin {
+        display: inline;
+    }
+}
+
+@media (max-width: 420px) {
+    .o_kornte_login_body .o_kornte_login_card_body {
+        padding: 1.1rem !important;
+    }
+
+    .o_kornte_access_caption {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_kornte_login_card *,
+    .o_kornte_login_footer * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

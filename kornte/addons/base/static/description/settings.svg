@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#09090b"/>
+      <stop offset="1" stop-color="#3f3f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Precision Gear / Cog -->
+  <circle cx="64" cy="64" r="16" fill="none" stroke="#fafafa" stroke-width="7"/>
+  <path d="M64 26 v12 M64 90 v12 M26 64 h12 M90 64 h12 M37 37 l9 9 M82 82 l9 9 M37 91 l9-9 M82 46 l9-9" fill="none" stroke="#fafafa" stroke-width="7" stroke-linecap="round"/>
+  <!-- Central Core Tuning Dot -->
+  <circle cx="64" cy="64" r="7" fill="#38bdf8"/>
+</svg>

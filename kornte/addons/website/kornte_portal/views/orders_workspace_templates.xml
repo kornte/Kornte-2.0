@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <template id="account_orders" name="My Account Order History">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Order History</t>
+      <section class="pw-panel">
+        <div class="pw-panel-title"><h2>Order history</h2><p>Review your orders, open an order, or cancel an order that is still eligible for cancellation.</p></div>
+        <div class="table-responsive"><table class="pw-table"><thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th><th/></tr></thead><tbody>
+          <tr t-foreach="orders" t-as="order"><td><a t-attf-href="/account/orders/#{order.id}" t-out="order.name"/></td><td t-out="order.date_order"/><td><span class="pw-badge" t-out="dict(order._fields['state'].selection).get(order.state, order.state)"/></td><td t-out="order.amount_total"/><td><a t-attf-href="/account/orders/#{order.id}">View</a></td></tr>
+          <tr t-if="not orders"><td colspan="5">No orders found.</td></tr>
+        </tbody></table></div>
+      </section>
+    </t>
+  </template>
+  <template id="account_order_detail" name="My Account Order Detail">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Order <t t-out="order.name"/></t>
+      <a class="pw-back-link" href="/account/orders"><i class="fa fa-arrow-left"/> Back to order history</a>
+      <section class="pw-panel"><div class="pw-panel-title"><h2 t-out="order.name"/><p t-out="order.date_order"/></div>
+        <table class="pw-table"><thead><tr><th>Product</th><th>Quantity</th><th>Unit price</th><th>Total</th></tr></thead><tbody><tr t-foreach="order.order_line" t-as="line"><td t-out="line.name"/><td t-out="line.product_uom_qty"/><td t-out="line.price_unit"/><td t-out="line.price_subtotal"/></tr></tbody></table>
+        <div class="pw-order-actions" t-if="order.state in ('draft','sent','sale')"><form method="post" t-attf-action="/account/orders/#{order.id}/cancel"><input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/><button class="pw-btn" type="submit">Cancel order</button></form></div>
+      </section>
+    </t>
+  </template>
+</kornte>

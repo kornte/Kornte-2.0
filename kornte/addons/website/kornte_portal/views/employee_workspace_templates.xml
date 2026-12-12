@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kornte>
+  <!-- Employee Self-Service Hub -->
+  <template id="employee_workspace_home" name="Employee Self-Service Hub">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div>
+            <span class="pw-kicker">Employee Self-Service &#183; <t t-out="employee.company_id.name"/></span>
+            <h2>Welcome, <t t-out="employee.name"/></h2>
+            <p>
+              <t t-out="employee.job_title or (employee.job_id.name if employee.job_id else 'Team Member')"/>
+              <t t-if="employee.department_id"> &#183; <t t-out="employee.department_id.name"/></t>
+            </p>
+          </div>
+          <a class="pw-btn pw-btn-ghost" href="/workspace/employee/profile"><i class="fa fa-user-o"/> My HR Profile</a>
+        </div>
+
+        <div class="pw-kpi-strip">
+          <a href="/workspace/tasks" class="pw-kpi-card">
+            <span class="pw-kpi-label">My Open Tasks</span>
+            <strong class="pw-kpi-value" t-out="open_task_count"/>
+            <small>View assigned work &#8594;</small>
+          </a>
+          <a t-if="has_leave" href="/workspace/employee/leave" class="pw-kpi-card">
+            <span class="pw-kpi-label">Pending Leave</span>
+            <strong class="pw-kpi-value" t-out="pending_leaves"/>
+            <small>Balances &amp; requests &#8594;</small>
+          </a>
+          <a t-if="has_attendance" href="/workspace/employee/attendance" class="pw-kpi-card">
+            <span class="pw-kpi-label">Check-ins (7 days)</span>
+            <strong class="pw-kpi-value" t-out="recent_attendance"/>
+            <small>Logs &amp; schedule &#8594;</small>
+          </a>
+          <a t-if="has_expense" href="/workspace/employee/expenses" class="pw-kpi-card">
+            <span class="pw-kpi-label">Expense Claims</span>
+            <strong class="pw-kpi-value" t-out="open_expenses"/>
+            <small>Submit &amp; track &#8594;</small>
+          </a>
+        </div>
+
+        <div class="pw-quick-actions" style="margin: 16px 0;">
+          <a t-if="has_leave" class="pw-btn pw-btn-primary" href="/workspace/employee/leave"><i class="fa fa-calendar-plus-o"/> Request Leave</a>
+          <a t-if="has_expense" class="pw-btn" href="/workspace/employee/expenses"><i class="fa fa-receipt"/> Submit Expense</a>
+          <a t-if="has_attendance" class="pw-btn" href="/workspace/employee/attendance"><i class="fa fa-clock-o"/> Attendance Correction</a>
+          <a t-if="has_payslip" class="pw-btn" href="/workspace/employee/payslips"><i class="fa fa-file-text-o"/> Payslips</a>
+          <a class="pw-btn" href="/workspace/employee/announcements"><i class="fa fa-bullhorn"/> Announcements</a>
+        </div>
+
+        <div class="pw-subpanel">
+          <div class="pw-subpanel-head">
+            <h3>My Assigned Work</h3>
+            <a href="/workspace/tasks">All tasks &#8594;</a>
+          </div>
+          <div class="table-responsive" t-if="my_tasks">
+            <table class="pw-table">
+              <thead><tr><th>Task</th><th>Project</th><th>Stage</th><th>Deadline</th></tr></thead>
+              <tbody>
+                <tr t-foreach="my_tasks" t-as="task">
+                  <td><a t-attf-href="/workspace/tasks/#{task.id}" t-out="task.name"/></td>
+                  <td t-out="task.project_id.name or '-'"/>
+                  <td><span class="pw-badge" t-out="task.stage_id.name or '-'"/></td>
+                  <td><span t-if="task.date_deadline" t-field="task.date_deadline"/><span t-else="">-</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pw-empty" t-if="not my_tasks">
+            <i class="fa fa-check-circle-o"/>
+            <h3>All caught up</h3>
+            <p>No active tasks are assigned to your account right now.</p>
+          </div>
+        </div>
+      </section>
+    </t>
+  </template>
+
+  <!-- Employee HR Profile -->
+  <template id="employee_workspace_profile" name="My HR Profile">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><span class="pw-kicker">Employee Self-Service</span><h2>My HR Profile</h2><p>Read-only employment info and editable personal emergency contacts.</p></div>
+          <a class="pw-btn" href="/workspace/employee">&#8592; Back to hub</a>
+        </div>
+        <div t-if="saved" class="alert alert-success" role="alert">Personal details updated successfully.</div>
+        <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+
+        <div class="pw-card-grid" style="margin-bottom:20px;">
+          <article class="pw-record-card"><small>Work Email</small><h3 t-out="employee.work_email or '-'"/></article>
+          <article class="pw-record-card"><small>Department</small><h3 t-out="employee.department_id.name if employee.department_id else '-'"/></article>
+          <article class="pw-record-card"><small>Job Position</small><h3 t-out="employee.job_title or (employee.job_id.name if employee.job_id else '-')"/></article>
+          <article class="pw-record-card"><small>Manager</small><h3 t-out="employee.parent_id.name if employee.parent_id else '-'"/></article>
+        </div>
+
+        <form method="post" action="/workspace/employee/profile" class="pw-form-card">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <h3>Editable Contact &amp; Emergency Details</h3>
+          <div class="pw-form-grid">
+            <label><span>Private Phone</span><input type="text" name="private_phone" t-att-value="employee.private_phone or ''"/></label>
+            <label><span>Private Email</span><input type="email" name="private_email" t-att-value="employee.private_email or ''"/></label>
+            <label><span>Emergency Contact Name</span><input type="text" name="emergency_contact" t-att-value="employee.emergency_contact or ''"/></label>
+            <label><span>Emergency Contact Phone</span><input type="text" name="emergency_phone" t-att-value="employee.emergency_phone or ''"/></label>
+          </div>
+          <button type="submit" class="pw-btn pw-btn-primary">Save Changes</button>
+        </form>
+      </section>
+    </t>
+  </template>
+
+  <!-- Leave & Time Off -->
+  <template id="employee_workspace_leave" name="Employee Leave Self-Service">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><span class="pw-kicker">Employee Self-Service</span><h2>Leave &amp; Time Off</h2><p>Check your leave balances and submit time-off requests.</p></div>
+          <a class="pw-btn" href="/workspace/employee">&#8592; Back to hub</a>
+        </div>
+        <div t-if="saved" class="alert alert-success" role="alert">Leave request submitted for manager approval.</div>
+        <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+
+        <div t-if="allocations" class="pw-kpi-strip" style="margin-bottom:20px;">
+          <div t-foreach="allocations" t-as="alloc" class="pw-kpi-card">
+            <span class="pw-kpi-label" t-out="alloc.holiday_status_id.name"/>
+            <strong class="pw-kpi-value"><t t-out="alloc.number_of_days"/> d</strong>
+            <small>Approved allocation</small>
+          </div>
+        </div>
+
+        <form method="post" action="/workspace/employee/leave" class="pw-form-card" style="margin-bottom:24px;">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <h3>New Leave Request</h3>
+          <div class="pw-form-grid">
+            <label>
+              <span>Leave Type</span>
+              <select name="holiday_status_id" required="required">
+                <option t-foreach="leave_types" t-as="lt" t-att-value="lt.id" t-out="lt.name"/>
+              </select>
+            </label>
+            <label><span>Start Date</span><input type="date" name="request_date_from" required="required"/></label>
+            <label><span>End Date</span><input type="date" name="request_date_to" required="required"/></label>
+            <label><span>Reason / Note</span><input type="text" name="name" placeholder="Optional description"/></label>
+          </div>
+          <button type="submit" class="pw-btn pw-btn-primary">Submit Request</button>
+        </form>
+
+        <h3>My Requests</h3>
+        <div t-if="request.params.get('notice')" class="kp-alert kp-alert-success" role="status"><i class="fa fa-check-circle"/> <t t-out="request.params.get('notice')"/></div>
+        <div t-if="request.params.get('error')" class="kp-alert kp-alert-danger" role="alert"><i class="fa fa-exclamation-triangle"/> <t t-out="request.params.get('error')"/></div>
+        <div class="kp-table-wrap" t-if="leaves">
+          <table class="kp-table">
+            <thead><tr><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr t-foreach="leaves" t-as="lv">
+                <td t-out="lv.holiday_status_id.name"/>
+                <td><span t-field="lv.request_date_from"/></td>
+                <td><span t-field="lv.request_date_to"/></td>
+                <td t-out="lv.number_of_days"/>
+                <td><span t-attf-class="kp-badge kp-state-#{'approved' if lv.state == 'validate' else ('rejected' if lv.state == 'refuse' else 'submitted')}" t-out="lv.state"/></td>
+                <td>
+                  <form t-if="lv.state in ('draft', 'confirm')" t-attf-action="/workspace/employee/leave/#{lv.id}/cancel" method="post" style="margin:0">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button type="submit" class="kp-btn kp-btn-sm kp-btn-danger-outline">Cancel</button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pw-empty" t-if="not leaves"><i class="fa fa-calendar-o"/><h3>No leave requests yet</h3></div>
+      </section>
+    </t>
+  </template>
+
+  <!-- Attendance & Shifts -->
+  <template id="employee_workspace_attendance" name="Employee Attendance Self-Service">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><span class="pw-kicker">Employee Self-Service</span><h2>Attendance &amp; Shifts</h2><p>Review your check-ins, working schedule and request corrections.</p></div>
+          <a class="pw-btn" href="/workspace/employee">&#8592; Back to hub</a>
+        </div>
+        <div t-if="saved or request.params.get('notice')" class="kp-alert kp-alert-success" role="alert"><i class="fa fa-check-circle"/> <t t-out="request.params.get('notice') or 'Attendance correction request logged and queued for manager review.'"/></div>
+        <div t-if="error or request.params.get('error')" class="kp-alert kp-alert-danger" role="alert"><i class="fa fa-exclamation-triangle"/> <t t-out="error or request.params.get('error')"/></div>
+
+        <t t-set="_open_att" t-value="attendances.filtered(lambda a: not a.check_out)[:1] if attendances else False"/>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#F4F9F8;border:1px solid #D5E8E3;border-radius:8px;margin-bottom:16px;">
+          <div>
+            <strong t-if="_open_att" style="color:#007A65;">Currently Checked In</strong>
+            <strong t-else="" style="color:#001B3D;">Ready to Check In</strong>
+            <div style="font-size:12px;color:#4A5F75;">
+              <t t-if="_open_att">Since <span t-field="_open_att.check_in" t-options='{"widget": "datetime"}'/></t>
+              <t t-else="">Record your live attendance punch directly against HR Attendance.</t>
+            </div>
+          </div>
+          <form method="post" action="/workspace/employee/attendance/punch">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <button t-if="_open_att" type="submit" class="kp-btn kp-btn-amber"><i class="fa fa-sign-out"/> Check Out Now</button>
+            <button t-else="" type="submit" class="kp-btn kp-btn-teal"><i class="fa fa-sign-in"/> Check In Now</button>
+          </form>
+        </div>
+
+        <div t-if="calendar" class="pw-record-card" style="margin-bottom:20px;">
+          <small>Working Schedule</small>
+          <h3 t-out="calendar.name"/>
+        </div>
+
+        <form method="post" action="/workspace/employee/attendance" class="pw-form-card" style="margin-bottom:24px;">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <h3>Request Attendance Correction</h3>
+          <div class="pw-form-grid">
+            <label><span>Date</span><input type="date" name="correction_date" required="required"/></label>
+            <label>
+              <span>Issue Type</span>
+              <select name="correction_type">
+                <option value="missed_check_in">Missed Check-In</option>
+                <option value="missed_check_out">Missed Check-Out</option>
+                <option value="late_justification">Late Arrival Explanation</option>
+                <option value="offsite_work">Approved Offsite Work</option>
+              </select>
+            </label>
+            <label style="grid-column:1 / -1;"><span>Explanation</span><textarea name="reason" rows="2" required="required" placeholder="Explain the expected time and reason..."/></label>
+          </div>
+          <button type="submit" class="pw-btn pw-btn-primary">Submit Correction Request</button>
+        </form>
+
+        <h3>Recent Check-ins</h3>
+        <div class="table-responsive" t-if="attendances">
+          <table class="pw-table">
+            <thead><tr><th>Check In</th><th>Check Out</th><th>Worked Hours</th></tr></thead>
+            <tbody>
+              <tr t-foreach="attendances" t-as="att">
+                <td><span t-field="att.check_in"/></td>
+                <td><span t-if="att.check_out" t-field="att.check_out"/><span t-else="">In progress</span></td>
+                <td><t t-out="'%.2f' % (att.worked_hours or 0.0)"/> h</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pw-empty" t-if="not attendances"><i class="fa fa-clock-o"/><h3>No attendance records</h3></div>
+      </section>
+    </t>
+  </template>
+
+  <!-- Expense Claims -->
+  <template id="employee_workspace_expenses" name="Employee Expenses Self-Service">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><span class="pw-kicker">Employee Self-Service</span><h2>Expenses</h2><p>Submit expense claims and track reimbursement progress.</p></div>
+          <a class="pw-btn" href="/workspace/employee">&#8592; Back to hub</a>
+        </div>
+        <div t-if="saved" class="alert alert-success" role="alert">Expense claim submitted successfully.</div>
+        <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+
+        <form method="post" action="/workspace/employee/expenses" class="pw-form-card" style="margin-bottom:24px;">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <h3>New Expense Claim</h3>
+          <div class="pw-form-grid">
+            <label><span>Description</span><input type="text" name="name" required="required" placeholder="e.g. Client visit transport"/></label>
+            <label t-if="products">
+              <span>Category</span>
+              <select name="product_id">
+                <option t-foreach="products" t-as="p" t-att-value="p.id" t-out="p.display_name"/>
+              </select>
+            </label>
+            <label><span>Amount</span><input type="number" step="0.01" min="0.01" name="total_amount" required="required"/></label>
+            <label><span>Date</span><input type="date" name="date" required="required"/></label>
+          </div>
+          <button type="submit" class="pw-btn pw-btn-primary">Submit Claim</button>
+        </form>
+
+        <h3>My Claims</h3>
+        <div class="table-responsive" t-if="expenses">
+          <table class="pw-table">
+            <thead><tr><th>Description</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr t-foreach="expenses" t-as="exp">
+                <td t-out="exp.name"/>
+                <td><span t-field="exp.date"/></td>
+                <td t-out="exp.total_amount"/>
+                <td><span class="pw-badge" t-out="exp.state"/></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pw-empty" t-if="not expenses"><i class="fa fa-credit-card"/><h3>No expense claims submitted</h3></div>
+      </section>
+    </t>
+  </template>
+
+  <!-- Payslips -->
+  <template id="employee_workspace_payslips" name="Employee Payslips">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><span class="pw-kicker">Employee Self-Service</span><h2>Payslips</h2><p>Confirmed pay statements for your account.</p></div>
+          <a class="pw-btn" href="/workspace/employee">&#8592; Back to hub</a>
+        </div>
+        <div class="table-responsive" t-if="payslips">
+          <table class="pw-table">
+            <thead><tr><th>Reference</th><th>Period</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr t-foreach="payslips" t-as="ps">
+                <td t-out="ps.name"/>
+                <td><span t-field="ps.date_from"/> &#8211; <span t-field="ps.date_to"/></td>
+                <td><span class="pw-badge" t-out="ps.state"/></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pw-empty" t-if="not payslips"><i class="fa fa-file-text-o"/><h3>No confirmed payslips available</h3></div>
+      </section>
+    </t>
+  </template>
+
+  <!-- Announcements & Company Documents -->
+  <template id="employee_workspace_announcements" name="Employee Announcements">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><span class="pw-kicker">Employee Self-Service</span><h2>Announcements &amp; Documents</h2><p>Latest company communications and shared handbooks.</p></div>
+          <a class="pw-btn" href="/workspace/employee">&#8592; Back to hub</a>
+        </div>
+        <div t-if="notices">
+          <article t-foreach="notices" t-as="msg" class="pw-thread-item">
+            <header><strong t-out="msg.author_id.name or 'Management'"/><small t-field="msg.date"/></header>
+            <div t-out="msg.body"/>
+          </article>
+        </div>
+        <div class="pw-empty" t-if="not notices"><i class="fa fa-bullhorn"/><h3>No announcements yet</h3></div>
+        <div t-if="docs" style="margin-top:24px;">
+          <h3>Shared Company Documents</h3>
+          <div class="pw-card-grid">
+            <a t-foreach="docs" t-as="doc" class="pw-record-card" t-attf-href="/web/content/#{doc.id}?download=true">
+              <i class="fa fa-file-o"/> <span t-out="doc.name"/>
+            </a>
+          </div>
+        </div>
+      </section>
+    </t>
+  </template>
+</kornte>

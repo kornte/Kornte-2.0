@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="web.KornteDashboardLayout">
+        <div t-attf-class="kdash-root {{ props.extraClass || '' }}">
+            <div class="kdash-scroll">
+                <t t-slot="default"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web.KornteDashboardHeader">
+        <header class="kdash-header">
+            <div class="kdash-header-copy">
+                <span t-if="props.eyebrow" class="kdash-eyebrow" t-esc="props.eyebrow"/>
+                <h1 t-esc="props.title"/>
+                <p t-if="props.subtitle" t-esc="props.subtitle"/>
+            </div>
+            <div class="kdash-header-actions">
+                <t t-slot="actions"/>
+                <button t-if="props.onRefresh" type="button" class="kdash-btn-secondary"
+                        t-on-click="props.onRefresh" t-att-disabled="props.loading">
+                    <i t-attf-class="fa fa-refresh {{ props.loading ? 'fa-spin' : '' }}"/>
+                    <span>Refresh</span>
+                </button>
+            </div>
+        </header>
+    </t>
+
+    <t t-name="web.KornteSummaryStrip">
+        <section class="kdash-summary" t-att-style="styleCols">
+            <t t-foreach="props.items" t-as="item" t-key="item_index">
+                <button type="button"
+                        t-attf-class="kdash-summary-item {{ item.tone ? 'is-tone-' + item.tone : '' }} {{ item.clickable !== false and props.onSelect ? 'is-clickable' : '' }}"
+                        t-att-disabled="!(item.clickable !== false and props.onSelect)"
+                        t-on-click="() => props.onSelect and props.onSelect(item)">
+                    <span>
+                        <i t-if="item.icon" t-attf-class="fa {{ item.icon }}"/>
+                        <t t-esc="item.label"/>
+                    </span>
+                    <strong t-esc="item.value"/>
+                    <small t-if="item.sub" t-esc="item.sub"/>
+                </button>
+            </t>
+        </section>
+    </t>
+
+    <t t-name="web.KornteQuickActionsBar">
+        <section class="kdash-toolbar">
+            <div t-if="props.title or props.subtitle" class="kdash-toolbar-lead">
+                <strong t-if="props.title" t-esc="props.title"/>
+                <small t-if="props.subtitle" t-esc="props.subtitle"/>
+            </div>
+            <t t-slot="left"/>
+            <div class="kdash-toolbar-actions">
+                <t t-slot="default"/>
+            </div>
+        </section>
+    </t>
+
+    <t t-name="web.KornteKpiCard">
+        <button type="button"
+                t-attf-class="kdash-kpi {{ toneClass }} {{ props.onClick ? 'is-clickable' : '' }}"
+                t-att-disabled="!props.onClick"
+                t-on-click="() => props.onClick and props.onClick()">
+            <span t-esc="props.label"/>
+            <strong t-esc="props.value"/>
+            <small t-if="props.subtitle" t-esc="props.subtitle"/>
+        </button>
+    </t>
+
+    <t t-name="web.KornteKpiGroup">
+        <article class="kdash-kpi-group">
+            <header>
+                <i t-if="props.icon" t-attf-class="fa {{ props.icon }}"/>
+                <span t-esc="props.title"/>
+            </header>
+            <div class="kdash-kpis" t-att-style="styleCols">
+                <t t-slot="default"/>
+            </div>
+        </article>
+    </t>
+
+    <t t-name="web.KornteDashboardPanel">
+        <section t-attf-class="kdash-panel {{ props.mintHeader ? 'is-mint-header' : '' }} {{ props.extraClass || '' }}">
+            <header>
+                <span class="kdash-panel-title">
+                    <i t-if="props.icon" t-attf-class="fa {{ props.icon }}"/>
+                    <t t-esc="props.title"/>
+                </span>
+                <small t-if="props.subtitle" class="kdash-panel-sub" t-esc="props.subtitle"/>
+                <button t-if="props.onAction" type="button" class="kdash-panel-link" t-on-click="props.onAction">
+                    <t t-esc="props.actionLabel || 'View all'"/>
+                </button>
+            </header>
+            <div class="kdash-panel-body">
+                <t t-slot="default"/>
+            </div>
+        </section>
+    </t>
+
+    <t t-name="web.KornteStatusBadge">
+        <span t-attf-class="kdash-badge {{ toneClass }}">
+            <i t-if="props.icon" t-attf-class="fa {{ props.icon }}"/>
+            <t t-esc="props.label"/>
+        </span>
+    </t>
+
+    <t t-name="web.KornteInfoPanel">
+        <div t-attf-class="kdash-banner {{ props.tone ? 'is-' + props.tone : '' }}">
+            <t t-slot="default"/>
+        </div>
+    </t>
+
+    <t t-name="web.KornteStateView">
+        <div t-if="props.mode === 'loading'" class="kdash-loading">
+            <i class="fa fa-circle-o-notch fa-spin"/>
+            <span t-esc="props.message || 'Loading overview…'"/>
+        </div>
+        <div t-elif="props.mode === 'error'" class="kdash-error" role="alert">
+            <span>
+                <i class="fa fa-exclamation-triangle me-2"/>
+                <t t-esc="props.message || 'The dashboard could not be loaded.'"/>
+            </span>
+            <button t-if="props.onRetry" type="button" t-on-click="props.onRetry">
+                <i class="fa fa-refresh me-1"/>Retry
+            </button>
+        </div>
+        <div t-else="" class="kdash-empty">
+            <i t-if="props.icon" t-attf-class="fa {{ props.icon }}"/>
+            <span t-esc="props.message || 'No records to display.'"/>
+        </div>
+    </t>
+
+    <t t-name="web.KornteChartPanel">
+        <div t-attf-class="kdash-chart-wrap {{ props.size === 'compact' ? 'is-compact' : props.size === 'tall' ? 'is-tall' : '' }}">
+            <canvas t-ref="canvas"/>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+  <record id="action_kornte_portal_communication" model="ir.actions.act_window">
+    <field name="name">Workspace Messages</field><field name="res_model">partner.workspace.communication</field><field name="view_mode">list,form</field>
+  </record>
+  <!-- Kornte v6.0.0: Redundant Workspace Messages menu retired from Settings.
+       Model & historical mail.message records are preserved untouched. -->
+  <menuitem id="menu_kornte_portal_communication" name="Workspace Messages" parent="base.menu_administration" action="action_kornte_portal_communication" sequence="90" groups="base.group_user" active="False"/>
+  <record id="view_kornte_portal_communication_list" model="ir.ui.view">
+    <field name="name">partner.workspace.communication.list</field><field name="model">partner.workspace.communication</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="partner_id"/><field name="state"/><field name="last_message_date"/></list></field>
+  </record>
+  <record id="view_kornte_portal_communication_form" model="ir.ui.view">
+    <field name="name">partner.workspace.communication.form</field><field name="model">partner.workspace.communication</field>
+    <field name="arch" type="xml"><form string="Workspace Message"><header><button name="action_reopen" type="object" string="Reopen" invisible="state == 'open'"/><button name="action_close" type="object" string="Close conversation" invisible="state == 'closed'"/><field name="state" widget="statusbar"/></header><sheet><group><field name="name"/><field name="partner_id"/><field name="last_message_date" readonly="1"/></group></sheet><chatter/></form></field>
+  </record>
+</kornte>

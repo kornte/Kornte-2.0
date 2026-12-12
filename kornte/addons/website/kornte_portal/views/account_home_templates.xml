@@ -1,0 +1,183 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <!-- Keep XML ID for clean view upgrades; breadcrumb now renders once in workspace_shell topbar-left -->
+  <template id="workspace_shell_title" name="Workspace shell: page title" inherit_id="website.workspace_shell" priority="20">
+    <xpath expr="//header[hasclass('pw-topbar')]" position="attributes">
+      <attribute name="data-pw-topbar-v65">1</attribute>
+    </xpath>
+  </template>
+
+  <!-- ==================================================================================
+       Unified Kornte Portal Overview (/my & /my/home) — v6.5.0
+       Authoritative visual alignment: Kornte Attendance Overview (kornte_dashboard.scss)
+       Zero manual role-switching toggles; 100% independent of kornte_ai.
+       ================================================================================== -->
+  <template id="account_home" name="Account (premium)">
+    <t t-set="_fallback_values" t-value="request.env['portal.workspace.registry']._fallback_account_home_values() if not workspace_profile else {}"/>
+    <t t-set="workspace_profile" t-value="workspace_profile or _fallback_values.get('workspace_profile') or {}"/>
+    <t t-set="workspace_navigation" t-value="workspace_navigation or _fallback_values.get('workspace_navigation') or []"/>
+    <t t-set="workspace_brand" t-value="workspace_brand or _fallback_values.get('workspace_brand') or {}"/>
+    <t t-set="workspace_company" t-value="workspace_company or _fallback_values.get('workspace_company') or request.env.company"/>
+    <t t-set="workspace_page_key" t-value="workspace_page_key or _fallback_values.get('workspace_page_key') or 'workspace_home'"/>
+    <t t-set="workspace_is_internal" t-value="workspace_is_internal if workspace_is_internal is not None else _fallback_values.get('workspace_is_internal', False)"/>
+    <t t-set="workspace_is_public" t-value="workspace_is_public if workspace_is_public is not None else _fallback_values.get('workspace_is_public', False)"/>
+    <t t-set="account_identity" t-value="account_identity or _fallback_values.get('account_identity') or {}"/>
+    <t t-set="account_roles" t-value="account_roles if account_roles is not None else _fallback_values.get('account_roles') or []"/>
+    <t t-set="account_widgets" t-value="account_widgets if account_widgets is not None else _fallback_values.get('account_widgets') or []"/>
+    <t t-set="account_quick_actions" t-value="account_quick_actions if account_quick_actions is not None else _fallback_values.get('account_quick_actions') or []"/>
+    <t t-set="account_sections" t-value="account_sections if account_sections is not None else _fallback_values.get('account_sections') or []"/>
+    <t t-set="account_meta" t-value="account_meta if account_meta is not None else _fallback_values.get('account_meta') or []"/>
+    <t t-set="identity_context" t-value="identity_context or _fallback_values.get('identity_context') or {}"/>
+    <t t-set="recent_portal_requests" t-value="recent_portal_requests if recent_portal_requests is not None else _fallback_values.get('recent_portal_requests') or []"/>
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Overview</t>
+
+      <!-- Authoritative Kornte Header Band (#142641 + #F5820B left bar + #4ADE80 display title) -->
+      <section class="kp-hero-band">
+        <div class="kp-hero-left">
+          <span class="kp-hero-avatar">
+            <img t-if="workspace_profile.get('avatar_128')" t-att-src="image_data_uri(workspace_profile.get('avatar_128'))" t-att-alt="workspace_profile.get('name') or 'Profile photo'"/>
+            <t t-else="" t-out="(workspace_profile.get('name') or 'U')[:1].upper()"/>
+          </span>
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow"><t t-out="workspace_company.name"/> · UNIFIED PORTAL</span>
+            <h2 class="kp-hero-title" t-out="workspace_profile.get('name') or account_identity.get('name')"/>
+            <p class="kp-hero-sub">
+              <t t-if="identity_context.get('employee_job')"><t t-out="identity_context.get('employee_job')"/> · </t>
+              <t t-if="identity_context.get('employee_dept')"><t t-out="identity_context.get('employee_dept')"/> · </t>
+              <t t-if="workspace_profile.get('email')"><t t-out="workspace_profile.get('email')"/></t>
+            </p>
+            <div class="kp-role-chips" t-if="account_roles" aria-label="Active account relationships">
+              <span t-foreach="account_roles" t-as="role" class="kp-role-chip">
+                <i t-attf-class="fa #{role.get('icon') or 'fa-user-o'}" aria-hidden="true"/>
+                <t t-out="role.get('name')"/>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a class="kp-btn kp-btn-white" href="/workspace/requests/new" role="button">
+            <i class="fa fa-paper-plane-o" aria-hidden="true"/> New request
+          </a>
+          <a class="kp-btn kp-btn-outline-light" href="/workspace/profile" role="button">
+            <i class="fa fa-pencil" aria-hidden="true"/> Edit profile
+          </a>
+          <a class="kp-btn kp-btn-outline-light" href="/kornte" t-if="workspace_is_internal" role="button">
+            <i class="fa fa-th-large" aria-hidden="true"/> Back Office
+          </a>
+        </div>
+      </section>
+
+      <!-- Semantic KPI Strip (4px bottom accent bars matching Attendance Overview) -->
+      <section class="kp-kpi-grid" t-if="account_widgets" aria-label="Account summary metrics">
+        <a t-foreach="account_widgets" t-as="w" t-att-href="w.get('url') or '/my'" t-attf-class="kp-kpi-card kp-tone-#{w.get('tone', 'teal')}">
+          <div class="kp-kpi-top">
+            <span class="kp-kpi-label" t-out="w.get('title')"/>
+            <span class="kp-kpi-icon"><i t-attf-class="fa #{w.get('icon') or 'fa-circle-o'}" aria-hidden="true"/></span>
+          </div>
+          <div class="kp-kpi-val" t-out="w.get('value', '0')"/>
+          <div class="kp-kpi-sub">
+            <span t-out="w.get('subtitle') or w.get('text') or ''"/>
+            <i class="fa fa-arrow-right" aria-hidden="true"/>
+          </div>
+        </a>
+      </section>
+
+      <!-- Quick Actions Strip -->
+      <section class="kp-card kp-quick-card" t-if="account_quick_actions">
+        <div class="kp-card-head">
+          <div>
+            <h3><i class="fa fa-bolt" aria-hidden="true"/> Quick actions</h3>
+            <p class="kp-muted">Automatically tailored to your active relationships and permissions.</p>
+          </div>
+        </div>
+        <div class="kp-quick-pills">
+          <a t-foreach="account_quick_actions" t-as="qa" t-att-href="qa.get('url')" class="kp-pill-action">
+            <i t-attf-class="fa #{qa.get('icon') or 'fa-arrow-right'}" aria-hidden="true"/>
+            <span t-out="qa.get('name')"/>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Requests & Approval Activity (Title strictly ABOVE table) -->
+      <section class="kp-card" t-if="recent_portal_requests">
+        <div class="kp-card-head">
+          <div>
+            <h3><i class="fa fa-inbox" aria-hidden="true"/> Recent requests</h3>
+            <p class="kp-muted">Latest submissions, statuses and review tracking.</p>
+          </div>
+          <a href="/workspace/requests" class="kp-link">View all <i class="fa fa-angle-right"/></a>
+        </div>
+        <div class="kp-table-wrap">
+          <table class="kp-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr t-foreach="recent_portal_requests" t-as="req">
+                <td><a t-attf-href="/workspace/requests/#{req.id}" class="kp-ref-link" t-out="req.reference"/></td>
+                <td><a t-attf-href="/workspace/requests/#{req.id}" t-out="req.name"/></td>
+                <td t-out="req._type_label()"/>
+                <td><span t-attf-class="kp-badge kp-state-#{req.state}" t-out="req._state_label()"/></td>
+                <td class="kp-nowrap" t-out="format_datetime(req.create_date) if req.create_date else ''"/>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Grouped Authorised Workspaces (Combined Automatically — Zero Duplicate Sections) -->
+      <t t-foreach="workspace_navigation or []" t-as="sec">
+        <section class="kp-section-group" t-if="sec.get('key') not in ('dashboard', 'my_account') and sec.get('items')">
+          <header class="kp-section-head">
+            <h3>
+              <span class="kp-section-ico"><i t-attf-class="fa #{sec.get('icon') or 'fa-folder-o'}" aria-hidden="true"/></span>
+              <t t-out="sec.get('name')"/>
+            </h3>
+            <span class="kp-count-badge" t-out="len(sec.get('items', []))"/>
+          </header>
+          <div class="kp-tile-grid">
+            <a t-foreach="sec.get('items', [])" t-as="item" t-att-href="item.get('url')" class="kp-tile">
+              <span class="kp-tile-icon"><i t-attf-class="fa #{item.get('icon') or 'fa-arrow-right'}" aria-hidden="true"/></span>
+              <span class="kp-tile-body">
+                <strong t-out="item.get('name')"/>
+                <small t-if="item.get('description')" t-out="item.get('description')"/>
+              </span>
+              <i class="fa fa-angle-right kp-tile-arrow" aria-hidden="true"/>
+            </a>
+          </div>
+        </section>
+      </t>
+
+      <!-- Account Details Summary Card -->
+      <section class="kp-card kp-meta-card">
+        <div class="kp-card-head">
+          <div>
+            <h3><i class="fa fa-user-circle-o" aria-hidden="true"/> Account details on file</h3>
+            <p class="kp-muted">Shared across every authorised workspace for this account.</p>
+          </div>
+          <div class="kp-inline-links">
+            <a href="/workspace/profile" class="kp-link">Profile</a>
+            <a href="/workspace/addresses" class="kp-link">Addresses</a>
+            <a href="/workspace/preferences" class="kp-link">Preferences</a>
+            <a href="/workspace/security" class="kp-link">Security</a>
+          </div>
+        </div>
+        <dl class="kp-meta-grid">
+          <div><dt>Full Name</dt><dd t-out="workspace_profile.get('name') or '—'"/></div>
+          <div><dt>Email</dt><dd t-out="workspace_profile.get('email') or '—'"/></div>
+          <div><dt>Telephone</dt><dd t-out="workspace_profile.get('phone') or workspace_profile.get('mobile') or '—'"/></div>
+          <div><dt>Organisation</dt><dd t-out="workspace_company.name or '—'"/></div>
+          <div><dt>Location</dt><dd t-out="', '.join(p for p in (workspace_profile.get('city'), workspace_profile.get('country_name')) if p) or '—'"/></div>
+          <div><dt>Theme / Accent</dt><dd t-out="(workspace_profile.get('theme') or 'system').title()"/></div>
+        </dl>
+      </section>
+    </t>
+  </template>
+</kornte>

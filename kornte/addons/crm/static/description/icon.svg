@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#160a2c"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Sales Funnel Stages -->
+  <path d="M30 36 h68 L72 68 v24 L56 84 V68 Z" fill="none" stroke="#fafafa" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Leads Input Dots -->
+  <circle cx="44" cy="26" r="5" fill="#c084fc"/>
+  <circle cx="64" cy="26" r="5" fill="#c084fc"/>
+  <circle cx="84" cy="26" r="5" fill="#c084fc"/>
+</svg>

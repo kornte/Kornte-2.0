@@ -1,0 +1,16 @@
+[Unit]
+Description=Kornte Local ONVIF/RTSP CCTV Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kornte-cctv
+ExecStart=/usr/bin/python3 /opt/kornte/tools/kornte_cctv_bridge/kornte_cctv_bridge.py --config /etc/kornte/cctv_bridge.conf.json
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

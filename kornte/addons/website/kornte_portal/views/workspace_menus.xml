@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+  <!-- Kornte Portal is not an application.
+
+       It used to open a tile of its own in the application switcher, with the workspace, the
+       partner messages and the guide under it. The module redesigns the account page the portal
+       already serves, so the entry point is the portal itself - and the tile is taken away from
+       databases that were installed before this version, not only from new ones. -->
+  <!-- The tile is removed by the function this app's data file calls
+       (see models/ir_ui_menu.py): a <delete> would log "Skipping deletion for missing XML ID" on
+       every database that never had it, which is every fresh install. -->
+
+  <!-- The two destinations the removed menu pointed at are still useful from the back office:
+       "My account" opens the redesigned account page, and the guide opens the documentation
+       shipped inside the module. They are plain window actions, so a user can add them to a
+       favourite or a dashboard without an application of their own. -->
+  <record id="action_kornte_portal_open_workspace" model="ir.actions.act_url">
+    <field name="name">My account</field>
+    <field name="url">/my</field>
+    <field name="target">self</field>
+  </record>
+
+  <record id="action_kornte_portal_documentation" model="ir.actions.act_url">
+    <field name="name">Kornte Portal Guide</field>
+    <field name="url">/website/static/kornte_portal/description/documentation.html</field>
+    <field name="target">new</field>
+  </record>
+</kornte>

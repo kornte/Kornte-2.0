@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <template id="workspace_invoices" name="Invoices in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><h2>Invoices &amp; Bills</h2><p>Posted financial documents available to your account.</p></div>
+          <span class="pw-badge" t-if="overdue_invoice_count"><t t-out="overdue_invoice_count"/> overdue</span>
+        </div>
+        <nav class="pw-quick-actions">
+          <a t-foreach="searchbar_filters.items()" t-as="filter_item" t-att-class="'pw-btn pw-primary' if filterby == filter_item[0] else 'pw-btn'" t-attf-href="/workspace/invoices?filterby=#{filter_item[0]}" t-out="filter_item[1]['label']" role="button"/>
+        </nav>
+        <div class="table-responsive" t-if="invoice_entries">
+          <table class="pw-table">
+            <thead><tr><th>Reference</th><th>Date</th><th>Due</th><th>Total</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr t-foreach="invoice_entries" t-as="entry">
+                <t t-set="invoice" t-value="entry['invoice']"/>
+                <td><a t-attf-href="/workspace/invoices/#{invoice.id}" t-out="invoice.name"/></td>
+                <td><span t-field="invoice.invoice_date"/></td>
+                <td><span t-field="invoice.invoice_date_due"/></td>
+                <td><span t-field="invoice.amount_total" t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/></td>
+                <td><span t-field="invoice.amount_residual" t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/></td>
+                <td><span class="pw-badge" t-out="invoice.payment_state"/></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pw-empty" t-if="not invoice_entries"><i class="fa fa-file-text-o" title="Document"/><h3>No documents found</h3><p>There are no invoices or bills matching this filter.</p></div>
+        <t t-call="portal.pager"/>
+      </section>
+    </t>
+  </template>
+
+  <template id="workspace_invoice_detail" name="Invoice Detail in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div><span class="pw-kicker">Financial document</span><h2 t-out="invoice.name"/><p t-out="invoice.partner_id.display_name"/></div>
+          <a class="pw-btn" t-attf-href="/my/invoices/#{invoice.id}" role="button"><i class="fa fa-credit-card"/> View full invoice &amp; payment options</a>
+          <a t-if="branded_preview_url" class="pw-btn" t-att-href="branded_preview_url" target="_blank" rel="noopener" role="button"><i class="fa fa-eye"/> Preview</a>
+          <a t-if="branded_download_url" class="pw-btn pw-primary" t-att-href="branded_download_url" role="button"><i class="fa fa-download"/> Download PDF</a>
+          <a t-if="not branded_download_url" class="pw-btn pw-primary" t-attf-href="/workspace/invoices/#{invoice.id}?report_type=pdf&amp;download=true" role="button"><i class="fa fa-download"/> Download PDF</a>
+        </div>
+        <div class="pw-card-grid">
+          <article class="pw-record-card"><small>Invoice date</small><h3><span t-field="invoice.invoice_date"/></h3></article>
+          <article class="pw-record-card"><small>Due date</small><h3><span t-field="invoice.invoice_date_due"/></h3></article>
+          <article class="pw-record-card"><small>Total</small><h3><span t-field="invoice.amount_total" t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/></h3></article>
+          <article class="pw-record-card"><small>Balance</small><h3><span t-field="invoice.amount_residual" t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/></h3></article>
+        </div>
+        <div class="table-responsive">
+          <table class="pw-table">
+            <thead><tr><th>Description</th><th>Quantity</th><th>Unit price</th><th>Taxes</th><th>Subtotal</th></tr></thead>
+            <tbody>
+              <tr t-foreach="invoice.invoice_line_ids.filtered(lambda line: line.display_type == 'product')" t-as="line">
+                <td t-out="line.name"/>
+                <td t-out="line.quantity"/>
+                <td><span t-field="line.price_unit" t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/></td>
+                <td t-out="', '.join(line.tax_ids.mapped('name'))"/>
+                <td><span t-field="line.price_subtotal" t-options="{'widget': 'monetary', 'display_currency': invoice.currency_id}"/></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Document messages / chatter -->
+        <div class="pw-panel-title" style="margin-top:14px"><div><h3>Messages</h3><p>Send a message or query about this invoice to your service team.</p></div></div>
+        <div class="alert alert-success" t-if="request.params.get('msg_sent')" role="alert">Your message has been sent.</div>
+        <div class="alert alert-danger" t-if="error" t-out="error" role="alert"/>
+
+        <div class="pw-thread" t-if="invoice_messages">
+          <article t-foreach="invoice_messages" t-as="msg" t-attf-class="pw-thread-item #{'pw-thread-mine' if msg.author_id == request.env.user.partner_id else 'pw-thread-team'}">
+            <header>
+              <strong t-out="msg.author_id.name or 'Service team'"/>
+              <small t-out="format_datetime(msg.date)"/>
+            </header>
+            <div t-out="msg.body"/>
+          </article>
+        </div>
+
+        <form t-attf-action="/workspace/invoices/#{invoice.id}" method="post" class="pw-form pw-message-form">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <label class="pw-full">Your message<textarea name="message_body" rows="4" placeholder="Write a question or comment about this invoice…"/></label>
+          <button class="pw-btn pw-primary" type="submit"><i class="fa fa-paper-plane"/> Send message</button>
+        </form>
+
+        <div class="pw-quick-actions"><a class="pw-btn" href="/workspace/invoices" role="button"><i class="fa fa-arrow-left"/> Back to invoices</a></div>
+      </section>
+    </t>
+  </template>
+</kornte>

@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_client_iap_account_manager,iap.account.manager,model_iap_account,base.group_system,1,1,1,1
+access_client_iap_account_user,iap.account.user,model_iap_account,base.group_user,1,0,1,0
+access_iap_service_manager,iap.service.manager,model_iap_service,base.group_system,1,1,1,1
+access_iap_service_user,iap.service.user,model_iap_service,base.group_user,1,0,0,0
+access_iap_service_provider_manager,iap.service.provider.manager,model_iap_service,iap.group_iap_provider_manager,1,1,1,1
+access_iap_provider_manager,iap.provider manager,model_iap_provider,iap.group_iap_provider_manager,1,1,1,1
+access_iap_provider_user,iap.provider user,model_iap_provider,base.group_user,1,0,0,0
+access_iap_provider_call_manager,iap.provider.call manager,model_iap_call,iap.group_iap_provider_manager,1,0,0,0
+access_iap_preference_manager,iap.provider.preference manager,model_iap_provider_preference,iap.group_iap_provider_manager,1,1,1,1
+access_iap_preference_user,iap.provider.preference user,model_iap_provider_preference,base.group_user,1,1,1,1
+access_orb_iap_service_manager,orb.iap.service manager (compatibility),model_orb_iap_service,iap.group_iap_provider_manager,1,1,1,1
+access_orb_iap_provider_manager,orb.iap.provider manager (compatibility),model_orb_iap_provider,iap.group_iap_provider_manager,1,1,1,1
+access_orb_iap_call_manager,orb.iap.call manager (compatibility),model_orb_iap_call,iap.group_iap_provider_manager,1,0,0,0
+access_iap_provider_system,iap.provider system administrator,model_iap_provider,base.group_system,1,1,1,1
+access_iap_call_system,iap.call system administrator,model_iap_call,base.group_system,1,0,0,0
+access_iap_preference_system,iap.provider.preference system administrator,model_iap_provider_preference,base.group_system,1,1,1,1

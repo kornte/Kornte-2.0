@@ -1,0 +1,15 @@
+# Part of Kornte. See LICENSE file for full copyright and licensing details.
+{'name': 'OAuth2 Authentication',
+ 'category': 'Hidden/Tools',
+ 'description': '\nAllow users to login through OAuth2 Provider.\n=============================================\n',
+ 'depends': ['base', 'web', 'base_setup', 'auth_signup'],
+ 'data': ['data/auth_oauth_data.xml',
+          'views/auth_oauth_views.xml',
+          'views/res_config_settings_views.xml',
+          'views/auth_oauth_templates.xml',
+          'security/ir.model.access.csv'],
+ 'assets': {'web.assets_frontend': ['auth_oauth/static/**/*']},
+ 'author': 'Kornte Team',
+ 'license': 'LGPL-3',
+ 'website': '',
+ 'version': '2.0.1.0'}

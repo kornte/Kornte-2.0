@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <data>
+        <record model="ir.ui.view" id="module_view_kanban_apps_inherit">
+            <field name="name">Apps Kanban Data Modules</field>
+            <field name="model">ir.module.module</field>
+            <field name="inherit_id" ref="base.module_view_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='application']" position="after">
+                    <field name="module_type"/>
+                </xpath>
+                <xpath expr="//button[@name='button_immediate_install']" position="after">
+                    <button type="object" class="btn btn-primary btn-sm" name="button_immediate_install_app" invisible="state != 'uninstalled' or module_type in ('official', False)" groups="base.group_system" context="{'module_name':name}">Activate</button>
+                    <button type="object" class="btn btn-primary btn-sm" name="button_immediate_install_app" invisible="state == 'uninstalled' or module_type in ('official', False)" groups="base.group_system" context="{'module_name':name}">Upgrade</button>
+                </xpath>
+                <xpath expr="//button[@name='button_immediate_install']" position="attributes">
+                    <attribute name="invisible">state != 'uninstalled' or (module_type and module_type != 'official')</attribute>
+                </xpath>
+                <xpath expr="//a[@name='button_immediate_upgrade']" position="attributes">
+                    <attribute name="invisible">state != 'installed' or imported</attribute>
+                </xpath>
+                <!-- Keep module information local; do not link to an external app store. -->
+                <xpath expr="//t[@t-name='menu']/a[@t-att-href='record.website.raw_value']" position="replace"/>
+                <xpath expr="//footer/a[@t-att-href='record.website.raw_value']" position="replace"/>
+                <xpath expr="//footer/a[@id='module_info']" position="attributes">
+                    <attribute name="invisible">False</attribute>
+                </xpath>
+                <xpath expr="//t[@t-name='menu']/a[@type='open']" position="attributes">
+                    <attribute name="context">{'module_type': module_type, 'module_name':name}</attribute>
+                    <attribute name="type">object</attribute>
+                    <attribute name="name">more_info</attribute>
+                </xpath>
+                <xpath expr="//footer/a[@type='open']" position="attributes">
+                    <attribute name="context">{'module_type': module_type, 'module_name':name}</attribute>
+                    <attribute name="type">object</attribute>
+                    <attribute name="name">more_info</attribute>
+                </xpath>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="module_tree_apps_inherit">
+            <field name="name">Apps List Data Modules</field>
+            <field name="model">ir.module.module</field>
+            <field name="inherit_id" ref="base.module_tree"/>
+            <field name="arch" type="xml">
+                <!-- Keep the node for downstream inherited views (e.g. delivery),
+                     but do not show a hosted-store website column in Apps. -->
+                <xpath expr="//field[@name='website']" position="attributes">
+                    <attribute name="column_invisible">1</attribute>
+                </xpath>
+                <field name="installed_version" position="after">
+                    <field name="module_type" column_invisible="1"/> <!-- Needed in js_class below -->
+                    <field name="name" column_invisible="1"/> <!-- Needed in js_class below -->
+                </field>
+                <list position="attributes">
+                    <attribute name="js_class">ir_module_module_tree_view</attribute>
+                </list>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="module_form_apps_inherit">
+            <field name="name">Apps</field>
+            <field name="model">ir.module.module</field>
+            <field name="inherit_id" ref="base.module_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='website']" position="replace"/>
+                <xpath expr="//page[@name='technical_data']" position="attributes">
+                    <attribute name="invisible">module_type != 'official'</attribute>
+                </xpath>
+                <xpath expr="//button[@name='button_immediate_install']" position="after">
+                    <button type="object" class="btn btn-primary me-1" name="button_immediate_install_app" invisible="state != 'uninstalled' or module_type in ('official', False)" groups="base.group_system">Activate</button>
+                    <button type="object" class="btn btn-primary me-1" name="button_immediate_install_app" invisible="state == 'uninstalled' or module_type in ('official', False)" groups="base.group_system">Upgrade</button>
+                </xpath>
+                <xpath expr="//button[@name='button_immediate_install']" position="attributes">
+                    <attribute name="invisible">state != 'uninstalled' or (module_type and module_type != 'official')</attribute>
+                </xpath>
+                <xpath expr="//button[@name='button_immediate_upgrade']" position="attributes">
+                    <attribute name="invisible">state != 'installed' or imported</attribute>
+                </xpath>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_module_filter_apps_inherit">
+            <!-- Keep the local category navigation; do not restore the hosted-catalog type links. -->
+            <field name="active" eval="True"/>
+            <field name="name">Search Data Modules</field>
+            <field name="model">ir.module.module</field>
+            <field name="inherit_id" ref="base.view_module_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//searchpanel" position="attributes">
+                    <attribute name="class" add="o_kornte_apps_category_navigation" separator=" "/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</kornte>

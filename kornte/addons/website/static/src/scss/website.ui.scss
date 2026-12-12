@@ -1,0 +1,252 @@
+///
+/// This file regroups main website UI layout rules (when the user is connected)
+/// and the UI components rules.
+///
+
+$-mini-nav-size: 40px;
+
+// The target stays in the physical top-left even for RTL sites. It has a
+// small hit area when idle, so it does not take over the website navigation.
+.o_kornte_frontend_corner {
+    position: fixed;
+    top: 0;
+    left: 0#{"/*rtl:ignore*/"};
+    right: auto#{"/*rtl:ignore*/"};
+    z-index: $zindex-fixed + 1;
+
+    .o_kornte_corner_trigger {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        width: 32px;
+        height: 32px;
+        padding: 0 .65rem;
+        overflow: hidden;
+        white-space: nowrap;
+        border: 0;
+        border-radius: 0 0 10px 0#{"/*rtl:ignore*/"};
+        background: #061b3a;
+        color: #fff;
+        font-weight: 650;
+        opacity: 0;
+        cursor: pointer;
+        transition: opacity .15s ease;
+    }
+    .o_kornte_corner_trigger:focus-visible {
+        outline: 3px solid #00b79a;
+        outline-offset: -3px;
+    }
+    &.is-open .o_kornte_corner_trigger,
+    .o_kornte_corner_trigger:focus-visible {
+        width: auto;
+        min-width: 90px;
+        height: 40px;
+        opacity: 1;
+    }
+    @media (hover: hover) and (pointer: fine) {
+        &:hover .o_kornte_corner_trigger {
+            width: auto;
+            min-width: 90px;
+            height: 40px;
+            opacity: 1;
+        }
+    }
+    .o_kornte_frontend_apps_menu {
+        position: absolute;
+        top: 46px;
+        left: 8px#{"/*rtl:ignore*/"};
+        right: auto#{"/*rtl:ignore*/"};
+        width: 260px;
+        max-width: calc(100vw - 16px);
+        max-height: calc(100vh - 56px);
+        overflow-y: auto;
+        padding: .5rem;
+        border: 1px solid #d7e1e6;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 18px 48px rgba(3, 24, 52, .22);
+    }
+    .o_kornte_frontend_apps_menu[hidden] { display: none !important; }
+    .o_kornte_corner_menu_heading {
+        padding: .55rem .75rem .65rem;
+        color: #566a78;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+    }
+    [role="menuitem"] {
+        display: block;
+        padding: .58rem .75rem;
+        border-radius: 8px;
+        color: #102a43;
+        text-decoration: none;
+        line-height: 1.35;
+        &:hover, &:focus-visible {
+            color: #061b3a;
+            background: #e6f5f2;
+            outline: 2px solid #00a88c;
+            outline-offset: -2px;
+        }
+        .fa { margin-right: .35rem; }
+    }
+    .o_kornte_frontend_apps_separator {
+        height: 1px;
+        margin: .45rem .4rem;
+        background: #dce6e9;
+    }
+}
+
+// The actual editor has its own backend navbar; avoid covering its controls.
+body.editor_enable .o_kornte_frontend_corner { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    .o_kornte_frontend_corner .o_kornte_corner_trigger { transition: none; }
+}
+
+.o_frontend_to_backend_nav {
+    @include o-position-absolute(0, auto, auto, 0);
+    z-index: $zindex-modal;
+    @include font-size($o-font-size-base);
+    font-family: $o-we-font-family;
+
+    &::before {
+        content: "";
+        @include o-position-absolute(0, auto, auto, 0);
+        border-top: $-mini-nav-size/2 solid $o-enterprise-color;
+        border-left: $-mini-nav-size/2 solid $o-enterprise-color;
+        border-bottom: $-mini-nav-size/2 solid transparent;
+        border-right: $-mini-nav-size/2 solid transparent;
+        cursor: pointer;
+    }
+
+    &::before, .o_frontend_to_backend_icon, .o_frontend_to_backend_buttons {
+        transform-origin: top left;
+        transition: transform 400ms ease 1s;
+    }
+
+    .o_frontend_to_backend_buttons {
+        transition-duration: 800ms;
+    }
+
+    .o_frontend_to_backend_buttons {
+        transform: translateX(-250%) scaleX(0.5);
+
+        > a {
+            min-width: $-mini-nav-size;
+            height: $-mini-nav-size;
+            color: #FFFFFF;
+        }
+    }
+
+    .o_frontend_to_backend_apps_menu {
+        @include font-size($o-font-size-base);
+        max-height: 70vh;
+        overflow: auto;
+    }
+
+    @each $-name, $-color in ('apps': $o-enterprise-color, 'edit': $o-we-bg-lighter) {
+        .o_frontend_to_backend_#{$-name}_btn {
+            background-color: $-color;
+
+            &:hover {
+                background-color: darken($-color, 5%);
+            }
+        }
+    }
+
+    .o_frontend_to_backend_edit_btn > img {
+        height: 1.8em;
+        margin-right: 0.5em;
+        border-radius: 0.25rem;
+    }
+
+    &:hover, &:focus-within {
+        &:before, .o_frontend_to_backend_icon {
+            transform: scale(.3);
+            transition-delay: 0ms;
+            transition-duration: 400ms;
+        }
+
+        .o_frontend_to_backend_buttons {
+            transform: translateX(0);
+            transition-delay: 0ms;
+            transition-duration: 400ms;
+        }
+    }
+}
+
+// LAYOUTING
+body {
+    // Set frontend direction that will be flipped with
+    // rtlcss for right-to-left text direction.
+    direction: ltr;
+}
+
+// LOGIN FORM
+.oe_login_form, .oe_signup_form, .oe_reset_password_form {
+    max-width: 300px;
+    position: relative;
+    margin: 50px auto;
+}
+
+// POPOVER NAVIGATION
+.tour .popover-navigation {
+    margin-left: 13px;
+    margin-bottom: 8px;
+}
+
+// PUBLISH
+.css_published {
+    .btn-danger, .css_publish {
+        display: none;
+    }
+}
+.css_unpublished {
+    .btn-success, .css_unpublish {
+        display: none;
+    }
+}
+[data-publish='off'] > *:not(.css_options) {
+    opacity: 0.5;
+}
+
+.js_publish_management > .js_publish_btn.btn-success {
+    border-radius: var(--btn-border-radius);
+}
+
+// Do not show path behind the links in browser printing
+@media print {
+    a[href]:after {
+        content: initial;
+    }
+}
+
+// Post Submit Links
+.post_link:not(.o_post_link_js_loaded) {
+    pointer-events: none;
+}
+
+// Mobile preview
+.o_is_mobile {
+    // Scrollbar
+    &, .modal {
+        $-foreground-color: #999;
+        $-background-color: rgba(255, 255, 255, 0.5);
+
+        // For Chrome & Safari
+        &::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: $-foreground-color;
+        }
+        &::-webkit-scrollbar-track {
+            background: $-background-color;
+        }
+
+        // Standard version (Firefox only for now)
+        scrollbar-color: $-foreground-color $-background-color;
+        scrollbar-width: thin;
+    }
+}

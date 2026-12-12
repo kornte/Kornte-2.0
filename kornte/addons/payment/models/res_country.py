@@ -1,0 +1,34 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+
+from kornte import api, fields, models
+
+# These optional source imports are independent, not a provider allowlist.
+try:
+    import kornte.addons.payment_mercado_pago as mercado_pago
+except ModuleNotFoundError:
+    mercado_pago = None
+try:
+    import kornte.addons.payment_stripe as stripe
+except ModuleNotFoundError:
+    stripe = None
+
+
+class ResCountry(models.Model):
+    _inherit = 'res.country'
+
+    is_mercado_pago_supported_country = fields.Boolean(compute='_compute_provider_support')
+    is_stripe_supported_country = fields.Boolean(compute='_compute_provider_support')
+
+    @api.depends('code')
+    def _compute_provider_support(self):
+        for country in self:
+            country.is_stripe_supported_country = (
+                stripe is not None
+                and stripe.const.COUNTRY_MAPPING.get(
+                    country.code, country.code
+                ) in stripe.const.SUPPORTED_COUNTRIES
+            )
+            country.is_mercado_pago_supported_country = (
+                mercado_pago
+                and country.code in mercado_pago.const.SUPPORTED_COUNTRIES
+            )

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1c0c05"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Plate Circle -->
+  <circle cx="64" cy="64" r="34" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <!-- Crossed Fork and Knife -->
+  <path d="M50 48 v32 M46 48 h8 v10 h-8 Z" fill="none" stroke="#fba758" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M78 48 v32 M78 48 a8 12 0 0 0 -6 12 v20" fill="none" stroke="#fba758" stroke-width="4" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "kornte_url": "https://erp.example.co.ke",
+  "printer_code": "PRT-HQ-RECEPTION-01",
+  "agent_token": "kpa_REPLACE_WITH_TOKEN_FROM_DOC_DESIGN",
+  "spool_mode": "cups_lp",
+  "os_queue_name": "Zebra_ZC300_USB",
+  "poll_interval_seconds": 5
+}

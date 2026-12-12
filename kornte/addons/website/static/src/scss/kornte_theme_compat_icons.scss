@@ -1,0 +1,51 @@
+// Odoo 20.0 theme icon ligatures, scoped to the new data-icon markup.
+// This does not change the fork's existing 19.0 .oi-* icons.
+@font-face {
+    font-family: "Kornte Theme Material Symbols";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("/website/static/src/lib/theme_compat_icons/material_symbols_outlined_subset.woff2") format("woff2"),
+         url("/website/static/src/lib/theme_compat_icons/material_symbols_backend.woff") format("woff");
+}
+@font-face {
+    font-family: "Kornte Theme Upstream UI Icons";
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("/website/static/src/lib/theme_compat_icons/compat_ui_icons.woff2") format("woff2"),
+         url("/website/static/src/lib/theme_compat_icons/compat_ui_icons_backend.woff") format("woff");
+}
+.oi[data-icon] {
+    display: inline-block;
+    font-family: "Kornte Theme Material Symbols" !important;
+    font-style: normal;
+    font-weight: 400 !important;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "liga";
+    &::before {
+        display: inline-block;
+        content: attr(data-icon);
+        text-rendering: geometricPrecision;
+        word-break: keep-all;
+    }
+    &.oi-filled { font-variation-settings: "FILL" 1; }
+    &[data-icon^="oi_"] { font-family: "Kornte Theme Upstream UI Icons" !important; }
+    &[data-icon="oi_twitter"]::before { content: "oi_x"; }
+    &[data-icon="oi_twitter-square"]::before { content: "oi_x-square"; }
+    &.oi-2x { font-size: 2em; }
+    &.oi-3x { font-size: 3em; }
+    &.oi-4x { font-size: 4em; }
+    &.oi-5x { font-size: 5em; }
+}
+.o_rtl .oi[data-icon="east"],
+.o_rtl .oi[data-icon="west"],
+.o_rtl .oi[data-icon="arrow_right"],
+.o_rtl .oi[data-icon="keyboard_arrow_right"] { transform: scaleX(-1); }

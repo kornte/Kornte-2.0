@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#071526"/>
+      <stop offset="1" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Broadcast Envelope -->
+  <rect x="28" y="38" width="72" height="52" rx="8" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <path d="M30 42 L64 68 L98 42" fill="none" stroke="#fafafa" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Broadcast Transmission Waves -->
+  <path d="M64 24 a44 44 0 0 1 32 14 M64 30 a36 36 0 0 1 20 8" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+</svg>

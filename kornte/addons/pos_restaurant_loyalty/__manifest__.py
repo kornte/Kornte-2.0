@@ -1,0 +1,15 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{'name': 'POS - Restaurant Loyality',
+ 'version': '2.0.1.0',
+ 'category': 'Sales/Point of Sale',
+ 'sequence': 6,
+ 'summary': 'Link module between pos_restaurant and pos_loyalty',
+ 'description': '\nThis module correct some behaviors when both module are installed.\n',
+ 'depends': ['pos_restaurant', 'pos_loyalty'],
+ 'installable': True,
+ 'auto_install': True,
+ 'assets': {'point_of_sale._assets_pos': ['pos_restaurant_loyalty/static/src/**/*'],
+            'web.assets_tests': ['pos_restaurant_loyalty/static/tests/tours/**/*']},
+ 'author': 'Kornte Team',
+ 'license': 'LGPL-3',
+ 'website': ''}

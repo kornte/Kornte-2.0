@@ -1,0 +1,15 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{'name': 'Google reCAPTCHA integration',
+ 'category': 'Hidden',
+ 'version': '2.0.1.0',
+ 'description': '\nThis module implements reCaptchaV3 so that you can prevent bot spam on your public modules.\n    ',
+ 'depends': ['base_setup'],
+ 'data': ['views/res_config_settings_view.xml'],
+ 'assets': {'web.assets_frontend': ['google_recaptcha/static/src/scss/recaptcha.scss',
+                                    'google_recaptcha/static/src/js/recaptcha.js',
+                                    'google_recaptcha/static/src/interactions/**/*'],
+            'web.assets_backend': ['google_recaptcha/static/src/xml/recaptcha.xml']},
+ 'author': 'Kornte Team',
+ 'license': 'LGPL-3',
+ 'website': '',
+ 'demo': []}

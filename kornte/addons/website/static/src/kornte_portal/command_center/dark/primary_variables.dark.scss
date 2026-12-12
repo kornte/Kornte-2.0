@@ -1,0 +1,58 @@
+// =====================================================================================
+// Dark palette for the Kornte ERP back end.
+// Loaded only in web.assets_web_dark, BEFORE web/static/src/scss/primary_variables.scss: kornte and Bootstrap declare
+// their variables with !default, so these values win and every view (lists, forms, kanban, dialogs, menus…) is
+// compiled dark. The grey scale is inverted: "white" surfaces become dark and "black" text becomes light.
+// =====================================================================================
+
+$o-white: #000000 !default;
+$o-black: #ffffff !default;
+
+$o-gray-100: #1b1d26 !default; // page background
+$o-gray-200: #262a36 !default;
+$o-gray-300: #3a3e4c !default; // borders
+$o-gray-400: #545866 !default;
+$o-gray-500: #767a88 !default;
+$o-gray-600: #9a9eab !default; // muted text
+$o-gray-700: #bfc2cc !default;
+$o-gray-800: #d6d8df !default;
+$o-gray-900: #e8eaef !default; // main text
+
+$o-view-background-color: #22252f !default; // forms, lists, kanban cards, dialogs
+$o-webclient-background-color: $o-gray-100 !default;
+$o-main-text-color: $o-gray-900 !default;
+$o-main-headings-color: #f5f6f8 !default;
+$o-main-link-color: #a99bd8 !default;
+$o-main-code-color: #f472b6 !default;
+$o-shadow-color: #000000 !default;
+$o-form-lightsecondary: #4a4e5c !default;
+$o-brand-lightsecondary: $o-gray-200 !default;
+$o-list-group-active-color: #ffffff !default;
+$o-list-group-active-bg: #2d3a52 !default;
+$o-component-active-color: #ffffff !default;
+
+// Brighter status colours keep their meaning and contrast on dark surfaces.
+$o-success: #34c38f !default;
+$o-info: #38bdf8 !default;
+$o-warning: #fbbf24 !default;
+$o-danger: #f46a6a !default;
+
+// Top bar: dark, with light entries (they derive from $o-white by default).
+$o-navbar-background: #14161d !default;
+$o-navbar-border-bottom: 1px solid #2a2e3a !default;
+$o-navbar-entry-color: rgba(255, 255, 255, 0.86) !default;
+$o-navbar-entry-color--hover: #ffffff !default;
+$o-navbar-entry-color--active: #ffffff !default;
+$o-navbar-brand-color: rgba(255, 255, 255, 0.92) !default;
+
+// Bootstrap: readable text on coloured buttons/badges, dark popovers & toasts.
+$color-contrast-dark: #111318 !default;
+$color-contrast-light: #ffffff !default;
+$min-contrast-ratio: 3 !default;
+$popover-bg: #2a2e3a !default;
+$tooltip-bg: #e8eaef !default;
+$tooltip-color: #111318 !default;
+$toast-background-color: rgba(34, 37, 47, 0.95) !default;
+$nav-tabs-link-active-bg: $o-view-background-color !default;
+$dropdown-bg: #262a36 !default;
+$dropdown-link-hover-bg: #31354a !default;

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1a0b06"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- SMS Message Bubble -->
+  <rect x="30" y="36" width="68" height="50" rx="10" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <polygon points="44,86 44,98 56,86" fill="#fafafa"/>
+  <!-- SMS Lines -->
+  <path d="M44 54 h40 M44 68 h26" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+</svg>

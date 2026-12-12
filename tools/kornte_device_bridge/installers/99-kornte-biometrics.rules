@@ -1,0 +1,7 @@
+# Kornte Biometrics USB udev rules (non-root access for SecuGen, ZKTeco, DigitalPersona, Suprema, ACS/HID)
+SUBSYSTEM=="usb", ATTR{idVendor}=="1162", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1b55", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="05ba", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="16d1", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="072f", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="076b", MODE="0660", GROUP="plugdev", TAG+="uaccess"

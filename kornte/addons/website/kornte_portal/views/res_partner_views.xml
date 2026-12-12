@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+  <record id="view_partner_form_workspace" model="ir.ui.view">
+    <field name="name">res.partner.form.partner.workspace</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Portal Workspace" groups="base.group_system">
+          <group>
+            <group><field name="workspace_title"/><field name="workspace_bio"/><field name="workspace_directory_visible"/><field name="workspace_theme"/><field name="workspace_accent"/></group>
+            <group><field name="workspace_notify_email"/><field name="workspace_notify_sms"/><field name="workspace_notify_whatsapp"/></group>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</kornte>

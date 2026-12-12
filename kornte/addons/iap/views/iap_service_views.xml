@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+
+    <record id="view_iap_service_list" model="ir.ui.view">
+        <field name="name">iap.service.list</field>
+        <field name="model">iap.service</field>
+        <field name="arch" type="xml">
+            <list string="In-App Services">
+                <field name="name"/>
+                <field name="technical_name" string="Service Key"/>
+                <field name="category"/>
+                <field name="company_id"/>
+                <field name="default_provider_id" optional="show"/>
+                <field name="allow_user_choice" widget="boolean_toggle" optional="show"/>
+                <field name="call_count" string="Calls"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_iap_service_form" model="ir.ui.view">
+        <field name="name">iap.service.form</field>
+        <field name="model">iap.service</field>
+        <field name="arch" type="xml">
+            <form string="In-App Service">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_view_calls"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="call_count" widget="statinfo" string="Calls"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Service">
+                            <field name="name"/>
+                            <field name="technical_name"/>
+                            <field name="category"/>
+                            <field name="company_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Service Details">
+                            <field name="description"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Provider Routing" name="routing">
+                            <group>
+                                <group>
+                                    <field name="provider_ids" widget="many2many_tags"
+                                           options="{'no_create_edit': True}"/>
+                                    <field name="default_provider_id"
+                                           domain="[('id', 'in', provider_ids)]"/>
+                                </group>
+                                <group>
+                                    <field name="allow_user_choice"/>
+                                    <field name="failover_enabled"
+                                           string="Try the Next Provider on Failure"/>
+                                    <field name="allowed_group_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_iap_services" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">iap.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create a service applications can call, then choose how providers fulfil it.</p></field>
+    </record>
+
+    <menuitem id="menu_iap_services" name="Services" parent="iap_root_menu"
+              action="action_iap_services" sequence="20"/>
+
+</kornte>

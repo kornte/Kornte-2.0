@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <data noupdate="0">
+        <!--
+        Resource: res.partner.category
+        -->
+        <record id="res_partner_category_0" model="res.partner.category">
+            <field name="name">Vendor</field>
+            <field name="color" eval="2"/>
+        </record>
+        <record id="res_partner_category_2" model="res.partner.category">
+            <field name="name">Prospects</field>
+            <field name="color" eval="3"/>
+        </record>
+        <record id="res_partner_category_3" model="res.partner.category">
+            <field name="name">Employees</field>
+            <field name="color" eval="4"/>
+        </record>
+        <record id="res_partner_category_8" model="res.partner.category">
+            <field name="name">Consulting Services</field>
+            <field name="color" eval="5"/>
+        </record>
+        <record id="res_partner_category_11" model="res.partner.category">
+            <field name="name">Services</field>
+            <field name="color" eval="7"/>
+        </record>
+        <record id="res_partner_category_12" model="res.partner.category">
+            <field name="name">Office Supplies</field>
+            <field name="parent_id" ref="res_partner_category_0"/>
+            <field name="color" eval="8"/>
+        </record>
+        <record id="res_partner_category_14" model="res.partner.category">
+            <field name="name">Desk Manufacturers</field>
+            <field name="color" eval="10"/>
+            <field name="parent_id" ref="res_partner_category_0"/>
+        </record>
+
+       <!--
+        Resource: res.partner
+        -->
+        <record model="res.partner" id="base.partner_admin">
+            <field name="email">info@savannacorp.co.ke</field>
+        </record>
+        <record id="res_partner_1" model="res.partner">
+            <field name="name">Karura Timber &amp; Joinery Ltd</field>
+            <field eval="[Command.set([ref('res_partner_category_14'), ref('res_partner_category_12')])]" name="category_id"/>
+            <field name="is_company">1</field>
+            <field name="street">Westlands Road, Suite 4B</field>
+            <field name="city">Nairobi</field>
+<field name="zip">00100</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="email">sales@karuratimber.co.ke</field>
+            <field name="phone">+254 720 200 494</field>
+            <field name="website">https://www.karuratimber.co.ke</field>
+            <field name="image_1920" type="base64" file="base/static/img/res_partner_1-image.png"/>
+            <field name="vat">P051000107K</field>
+        </record>
+        <record id="res_partner_2" model="res.partner">
+            <field name="name">Rift Valley Enterprises Ltd</field>
+            <field eval="[Command.set([ref('base.res_partner_category_14')])]" name="category_id"/>
+            <field name="is_company">1</field>
+            <field name="street">Kenyatta Avenue, 6th Floor</field>
+            <field name="city">Mombasa</field>
+<field name="zip">00100</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="email">acme_corp@savannacorp.co.ke</field>
+            <field name="phone">+254 720 200 687</field>
+            <field name="website">http://www.acme-example-company.com</field>
+            <field name="image_1920" type="base64" file="base/static/img/res_partner_2-image.png"/>
+            <field name="vat">P051000114K</field>
+        </record>
+        <record id="res_partner_3" model="res.partner">
+            <field name="name">Kilimani Furnishings Ltd</field>
+            <field eval="[Command.set([ref('res_partner_category_8'), ref('res_partner_category_14')])]" name="category_id"/>
+            <field name="is_company" eval="True"/>
+            <field name="street">Westlands Road, Suite 4B</field>
+            <field name="city">Kisumu</field>
+            <field name="zip">00100</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="email">gemini_furniture@kilimanifurnishings.co.ke</field>
+            <field name="phone">+378 0549 885555</field>
+            <field name="website">https://www.kilimanifurnishings.co.ke/</field>
+            <field name="image_1920" type="base64" file="base/static/img/res_partner_3-image.png"/>
+            <field name="vat">P051000121K</field>
+        </record>
+
+        <record id="res_partner_4" model="res.partner">
+            <field name="name">Pwani Interior Supplies Ltd</field>
+            <field eval="[Command.set([ref('res_partner_category_14'), ref('res_partner_category_12')])]" name="category_id"/>
+            <field name="is_company">1</field>
+            <field name="street">7500 W Linne Road</field>
+            <field name="city">Thika</field>
+<field name="zip">00100</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="email">orders@pwaniinteriors.co.ke</field>
+            <field name="phone">+254 720 200 880</field>
+            <field name="website">https://www.pwaniinteriors.co.ke/</field>
+            <field name="image_1920" type="base64" file="base/static/img/res_partner_4-image.png"/>
+            <field name="vat">P051000128K</field>
+        </record>
+
+        <record id="res_partner_5" model="res.partner">
+            <field name="city">Nakuru</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="email">hello@eldoretwoodworks.co.ke</field>
+            <field name="image_1920" file="base/static/img/partner_open_wood.png" type="base64"/>
+            <field name="is_company" eval="True"/>
+            <field name="name">Eldoret Woodworks Ltd</field>
+            <field name="phone">+254 722 352 456</field>
+            <field name="street">Kenyatta Avenue, 6th Floor</field>
+            <field name="website">www.openwood.example.com</field>
+            <field name="zip">00100</field>
+        </record>
+
+        <record id="res_partner_6" model="res.partner">
+            <field name="city">Eldoret</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="email">info@athilighting.co.ke</field>
+            <field name="image_1920" file="base/static/img/partner_lightsup.png" type="base64"/>
+            <field name="is_company" eval="True"/>
+            <field name="name">Athi River Lighting Ltd</field>
+            <field name="phone">+254 733 372 123</field>
+            <field name="street">Argwings Kodhek Road, Kilimani</field>
+            <field name="website">www.lightsup.example.com</field>
+            <field name="zip">00100</field>
+        </record>
+
+        <record id="res_partner_10" model="res.partner">
+            <field name="name">Kisumu Lakeshore Group Ltd</field>
+            <field name="is_company">1</field>
+            <field name="street">Argwings Kodhek Road, Kilimani</field>
+            <field name="city">Thika</field>
+<field name="zip">00100</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="email">info@kisumulakeshore.co.ke</field>
+            <field name="phone">+254 720 201 073</field>
+            <field name="image_1920" type="base64" file="base/static/img/res_partner_10-image.jpg"/>
+            <field name="vat">P051000135K</field>
+        </record>
+
+        <record id="res_partner_12" model="res.partner">
+            <field name="name">Karen Design Studio Ltd</field>
+            <field eval="[Command.set([ref('res_partner_category_11')])]" name="category_id"/>
+            <field name="is_company">1</field>
+            <field name="street">Moi Avenue, Mombasa CBD</field>
+            <field name="city">Eldoret</field>
+<field name="zip">00100</field>
+            <field name="phone">+254 720 201 266</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="email">azure.Interior24@savannacorp.co.ke</field>
+            <field name="website">https://www.karendesign.co.ke</field>
+            <field name="image_1920" type="base64" file="base/static/img/res_partner_12-image.png"/>
+            <field name="vat">P051000142K</field>
+        </record>
+
+        <record id="res_partner_18" model="res.partner">
+            <field name="name">Thika Lumber Millers Ltd</field>
+            <field name="is_company">1</field>
+            <field name="street">Moi Avenue, Mombasa CBD</field>
+            <field name="city">Kisumu</field>
+<field name="zip">00100</field>
+            <field name="email">dispatch@thikalumber.co.ke</field>
+            <field name="phone">+254 720 201 459</field>
+            <field name="country_id" ref="base.ke"/>
+            <field name="website">https://www.thikalumber.co.ke</field>
+            <field name="image_1920" type="base64" file="base/static/img/res_partner_18-image.png"/>
+            <field name="vat">P051000149K</field>
+        </record>
+
+        <record id="res_partner_address_1" model="res.partner">
+            <field name="name">Samuel Kariuki</field>
+            <field name="parent_id" ref="res_partner_1"/>
+            <field name="function">Service Manager</field>
+            <field name="email">samuel.kariuki@karuratimber.co.ke</field>
+            <field name="phone">+254 720 201 652</field>
+        </record>
+        <record id="res_partner_address_2" model="res.partner">
+            <field name="name">Peter Mwangi</field>
+            <field name="parent_id" ref="res_partner_1"/>
+            <field name="function">Store Manager</field>
+            <field name="email">peter.mwangi@karuratimber.co.ke</field>
+            <field name="phone">+254 720 201 845</field>
+        </record>
+        <record id="res_partner_address_3" model="res.partner">
+            <field name="name">Daniel Kipchoge</field>
+            <field name="parent_id" ref="res_partner_2"/>
+            <field name="function">Functional Consultant</field>
+            <field name="email">daniel.kipchoge@savannacorp.co.ke</field>
+            <field name="phone">+254 720 202 038</field>
+        </record>
+        <record id="res_partner_address_4" model="res.partner">
+            <field name="name">Francis Omondi</field>
+            <field name="parent_id" ref="res_partner_2"/>
+            <field name="function">Analyst</field>
+            <field name="email">francis.omondi@savannacorp.co.ke</field>
+            <field name="phone">+254 720 202 231</field>
+        </record>
+        <record id="res_partner_address_5" model="res.partner">
+            <field name="name">Edwin Mutua</field>
+            <field name="parent_id" ref="res_partner_3"/>
+            <field name="function">Marketing Manager</field>
+            <field name="email">edwin.mutua@savannacorp.co.ke</field>
+            <field name="phone">+254 720 202 424</field>
+        </record>
+        <record id="res_partner_address_7" model="res.partner">
+            <field name="name">Benson Wekesa</field>
+            <field name="parent_id" ref="res_partner_4"/>
+            <field name="function">Production Supervisor</field>
+            <field name="email">benson.wekesa@savannacorp.co.ke</field>
+            <field name="phone">+254 720 202 617</field>
+        </record>
+        <record id="res_partner_address_10" model="res.partner">
+            <field name="name">James Nyongesa</field>
+            <field name="parent_id" ref="res_partner_3"/>
+            <field name="function">Senior Consultant</field>
+            <field name="email">james.nyongesa@savannacorp.co.ke</field>
+            <field name="phone">+254 720 202 810</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+        <record id="res_partner_address_11" model="res.partner">
+            <field name="name">Rajesh Shah</field>
+            <field name="parent_id" ref="res_partner_3"/>
+            <field name="function">Director</field>
+            <field name="email">rajesh.shah@savannacorp.co.ke</field>
+            <field name="phone">+254 720 203 003</field>
+        </record>
+        <record id="res_partner_address_13" model="res.partner">
+            <field name="name">Catherine Wambui</field>
+            <field name="parent_id" ref="res_partner_4"/>
+            <field name="function">Senior Associate</field>
+            <field name="email">catherine.wambui@savannacorp.co.ke</field>
+            <field name="phone">+254 720 203 196</field>
+        </record>
+        <record id="res_partner_address_14" model="res.partner">
+            <field name="name">Esther Nyambura</field>
+            <field name="parent_id" ref="res_partner_4"/>
+            <field name="function">Analyst</field>
+            <field name="email">esther.nyambura@savannacorp.co.ke</field>
+            <field name="phone">+254 720 203 389</field>
+        </record>
+        <record id="res_partner_address_15" model="res.partner">
+            <field name="name">Bernard Kiptoo</field>
+            <field name="function">Creative Director</field>
+            <field name="parent_id" ref="res_partner_12"/>
+            <field name="email">bernard.kiptoo@karendesign.co.ke</field>
+            <field name="phone">+254 720 203 582</field>
+        </record>
+        <record id="res_partner_address_16" model="res.partner">
+            <field name="name">Naomi Achieng</field>
+            <field name="function">Director</field>
+            <field name="parent_id" ref="res_partner_12"/>
+            <field name="email">naomi.achieng@karendesign.co.ke</field>
+            <field name="phone">+254 720 203 775</field>
+        </record>
+        <record id="res_partner_address_17" model="res.partner">
+            <field name="name">Mercy Chepkoech</field>
+            <field name="function">Managing Partner</field>
+            <field name="parent_id" ref="res_partner_10"/>
+            <field name="email">mercy.chepkoech@savannacorp.co.ke</field>
+            <field name="phone">+254 720 203 968</field>
+        </record>
+        <record id="res_partner_address_18" model="res.partner">
+            <field name="name">George Odhiambo</field>
+            <field name="function">Senior Consultant</field>
+            <field name="parent_id" ref="res_partner_10"/>
+            <field name="email">george.odhiambo@savannacorp.co.ke</field>
+            <field name="phone">+254 720 204 161</field>
+        </record>
+        <record id="res_partner_address_24" model="res.partner">
+            <field name="name">Thomas Gachagua</field>
+            <field name="function">System Analyst</field>
+            <field name="parent_id" ref="res_partner_4"/>
+            <field name="email">thomas.gachagua@savannacorp.co.ke</field>
+            <field name="phone">+254 720 204 354</field>
+        </record>
+        <record id="res_partner_address_25" model="res.partner">
+            <field name="name">Omar Hassan</field>
+            <field name="parent_id" ref="res_partner_3"/>
+            <field name="function">Order Clerk</field>
+            <field name="email">omar.hassan@savannacorp.co.ke</field>
+            <field name="phone">+254 720 204 547</field>
+        </record>
+        <record id="res_partner_address_27" model="res.partner">
+            <field name="name">Timothy Barasa</field>
+            <field name="parent_id" ref="res_partner_1"/>
+            <field name="function">Software Developer</field>
+            <field name="email">timothy.barasa@savannacorp.co.ke</field>
+            <field name="phone">+254 720 204 740</field>
+        </record>
+        <record id="res_partner_address_28" model="res.partner">
+            <field name="name">Caroline Muthoni</field>
+            <field name="function">Business Executive</field>
+            <field name="parent_id" ref="res_partner_12"/>
+            <field name="email">caroline.muthoni@kilimanifurnishings.co.ke</field>
+            <field name="phone">+254 720 204 933</field>
+        </record>
+        <record id="res_partner_address_30" model="res.partner">
+            <field name="name">Lilian Akinyi</field>
+            <field name="function">Functional Consultant</field>
+            <field name="parent_id" ref="res_partner_18"/>
+            <field name="email">lilian.akinyi@savannacorp.co.ke</field>
+            <field name="phone">+254 720 205 126</field>
+        </record>
+        <record id="res_partner_address_31" model="res.partner">
+            <field name="name">Alice Mueni</field>
+            <field name="parent_id" ref="res_partner_2"/>
+            <field name="function">Sales Representative</field>
+            <field name="email">alice.mueni@savannacorp.co.ke</field>
+            <field name="phone">+254 720 205 319</field>
+        </record>
+        <record id="res_partner_address_32" model="res.partner">
+            <field name="name">Salome Wanjiru</field>
+            <field name="parent_id" ref="res_partner_4"/>
+            <field name="function">Sales Manager</field>
+            <field name="email">salome.wanjiru@savannacorp.co.ke</field>
+            <field name="phone">+254 720 205 512</field>
+        </record>
+        <record id="res_partner_address_33" model="res.partner">
+            <field name="name">Joyce Chebet</field>
+            <field name="parent_id" ref="res_partner_4"/>
+            <field name="function">Financial Manager</field>
+            <field name="email">joyce.chebet@savannacorp.co.ke</field>
+            <field name="phone">+254 720 205 705</field>
+        </record>
+        <record id="res_partner_address_34" model="res.partner">
+            <field name="name">Titus Kosgei</field>
+            <field name="parent_id" ref="res_partner_4"/>
+            <field name="function">Knowledge Manager</field>
+            <field name="email">titus.kosgei@savannacorp.co.ke</field>
+            <field name="phone">+254 720 205 898</field>
+        </record>
+        <record id="res_partner_main1" model="res.partner">
+            <field name="name">Charles Maina</field>
+            <field name="parent_id" ref="main_partner"/>
+            <field name="function">Chief Executive Officer (CEO)</field>
+            <field name="email">charles.maina@savannacorp.co.ke</field>
+            <field name="phone">+254 720 206 091</field>
+        </record>
+        <record id="res_partner_main2" model="res.partner">
+            <field name="name">Dennis Wafula</field>
+            <field name="function">Chief Operations Officer (COO)</field>
+            <field name="parent_id" ref="main_partner"/>
+            <field name="email">dennis.wafula@savannacorp.co.ke</field>
+            <field name="phone">+254 720 206 284</field>
+        </record>
+    </data>
+</kornte>

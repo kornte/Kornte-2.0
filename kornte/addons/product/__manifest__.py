@@ -1,0 +1,67 @@
+# Part of Odoo. See LICENSE file for full copyright and licensing details.
+{'name': 'Products & Pricelists',
+ 'version': '1.2',
+ 'category': 'Sales/Sales',
+ 'depends': ['base', 'mail', 'uom'],
+ 'description': '\n'
+                'This is the base module for managing products and pricelists in Kornte.\n'
+                '========================================================================\n'
+                '\n'
+                'Products support variants, different pricing methods, vendors information,\n'
+                'make to stock/order, different units of measure, packaging and properties.\n'
+                '\n'
+                'Pricelists support:\n'
+                '-------------------\n'
+                '    * Multiple-level of discount (by product, category, quantities)\n'
+                '    * Compute price based on different criteria:\n'
+                '        * Other pricelist\n'
+                '        * Cost price\n'
+                '        * List price\n'
+                '        * Vendor price\n'
+                '\n'
+                'Pricelists preferences by product and/or partners.\n'
+                '\n'
+                'Print product labels with barcode.\n'
+                '    ',
+ 'data': ['data/product_data.xml',
+          'security/product_security.xml',
+          'security/ir.model.access.csv',
+          'wizard/product_label_layout_views.xml',
+          'wizard/update_product_attribute_value_views.xml',
+          'views/product_tag_views.xml',
+          'views/product_views.xml',
+          'views/res_config_settings_views.xml',
+          'views/product_attribute_views.xml',
+          'views/product_attribute_value_views.xml',
+          'views/product_category_views.xml',
+          'views/product_combo_views.xml',
+          'views/product_document_views.xml',
+          'views/product_pricelist_item_views.xml',
+          'views/product_pricelist_views.xml',
+          'views/product_supplierinfo_views.xml',
+          'views/product_template_attribute_line_views.xml',
+          'views/product_template_views.xml',
+          'views/res_country_group_views.xml',
+          'views/res_partner_views.xml',
+          'views/uom_views.xml',
+          'report/product_reports.xml',
+          'report/product_product_templates.xml',
+          'report/product_template_templates.xml',
+          'report/product_packaging.xml',
+          'report/product_pricelist_report_templates.xml'],
+ 'installable': True,
+ 'assets': {'web.assets_backend': ['product/static/src/js/**/*',
+                                   'product/static/src/product_catalog/**/*.js',
+                                   'product/static/src/product_catalog/**/*.xml',
+                                   'product/static/src/product_catalog/**/*.scss',
+                                   'product/static/src/product_name_and_description/**/*.js',
+                                   'product/static/src/scss/product_form.scss'],
+            'web.report_assets_common': ['product/static/src/scss/report_label_sheet.scss'],
+            'web.assets_unit_tests': ['product/static/tests/**/*']},
+ 'author': 'Kornte Team',
+ 'license': 'LGPL-3',
+ 'demo': ['data/product_attribute_demo.xml',
+          'data/product_category_demo.xml',
+          'data/product_demo.xml',
+          'data/product_document_demo.xml',
+          'data/product_supplierinfo_demo.xml']}

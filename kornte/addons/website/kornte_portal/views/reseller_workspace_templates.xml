@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <template id="workspace_lead_table">
+    <div class="table-responsive" t-if="records">
+      <table class="pw-table"><thead><tr><th>Name</th><th>Contact</th><th>Created</th><th>Stage</th></tr></thead>
+        <tbody><tr t-foreach="records" t-as="record"><td><a t-att-href="('/workspace/leads/%s' % record.id) if record.type == 'lead' else ('/workspace/opportunities/%s' % record.id)" t-out="record.name"/></td><td t-out="record.contact_name or record.partner_name or ''"/><td><span t-field="record.create_date"/></td><td t-out="record.stage_id.name"/></tr></tbody>
+      </table>
+    </div>
+    <div class="pw-empty" t-if="not records"><i class="fa fa-handshake-o" title="Handshake"/><h3>No records assigned</h3></div>
+    <t t-call="portal.pager"/>
+  </template>
+
+  <template id="workspace_leads" name="Reseller Leads in Kornte Portal">
+    <t t-call="website.workspace_shell"><section class="pw-panel"><div class="pw-panel-title"><h2>Assigned Leads</h2><p>New prospects routed to your reseller account.</p></div><t t-call="website.workspace_lead_table"/></section></t>
+  </template>
+
+  <template id="workspace_opportunities" name="Reseller Opportunities in Kornte Portal">
+    <t t-call="website.workspace_shell"><section class="pw-panel"><div class="pw-panel-title"><h2>Opportunities</h2><p>Active and historical opportunities assigned to your account.</p></div><t t-call="website.workspace_lead_table"/></section></t>
+  </template>
+
+  <template id="workspace_record" name="Reseller Record in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title"><div><span class="pw-kicker" t-out="record.type.title()"/><h2 t-out="record.name"/></div><span class="pw-badge" t-out="record.stage_id.name"/></div>
+        <div class="pw-card-grid">
+          <article class="pw-record-card"><small>Contact</small><h3 t-out="record.contact_name or record.partner_name or '—'"/><p t-out="record.email_from or ''"/><p t-out="record.phone or ''"/></article>
+          <article class="pw-record-card"><small>Expected revenue</small><h3><span t-field="record.expected_revenue" t-options="{'widget': 'monetary', 'display_currency': record.company_currency}"/></h3></article>
+          <article class="pw-record-card"><small>Probability</small><h3><t t-out="record.probability"/>%</h3></article>
+        </div>
+        <section class="pw-record-card"><h3>Description</h3><div t-field="record.description"/></section>
+      </section>
+    </t>
+  </template>
+</kornte>

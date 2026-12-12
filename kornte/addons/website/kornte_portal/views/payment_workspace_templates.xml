@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <template id="workspace_payment_methods" name="Payment Methods in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title"><h2>Payment Methods</h2><p>Add, verify or remove payment methods securely linked to your account.</p></div>
+        <div class="alert alert-success" t-if="request.params.get('updated')" role="alert">Payment method removed.</div>
+        <div class="pw-record-card"><t t-call="payment.form"/></div>
+      </section>
+    </t>
+  </template>
+</kornte>

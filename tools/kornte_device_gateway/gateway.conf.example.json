@@ -1,0 +1,16 @@
+{
+  "kornte_url": "https://erp.example.co.ke",
+  "device_code": "GW-NBO-HQ-01",
+  "device_token": "REPLACE_WITH_PROVISIONED_DEVICE_API_TOKEN",
+  "controller_code": "CTRL-NBO-HQ-01",
+  "bundle_signing_secret": "REPLACE_WITH_COMPANY_BUNDLE_HMAC_SECRET",
+  "db_path": "/var/lib/kornte-gateway/gateway.db",
+  "sync_interval_sec": 60,
+  "verify_tls": true,
+  "ca_bundle": null,
+  "http_timeout_sec": 15,
+  "enabled_adapters": [
+    "pcsc_smartcard_encoder",
+    "hikvision_isapi_lan"
+  ]
+}

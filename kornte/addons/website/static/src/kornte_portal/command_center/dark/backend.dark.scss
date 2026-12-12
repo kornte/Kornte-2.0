@@ -1,0 +1,41 @@
+// =====================================================================================
+// Dark mode fixes for back-end elements that use literal colours instead of the palette variables.
+// Loaded only in web.assets_web_dark.
+// =====================================================================================
+
+:root {
+    color-scheme: dark;
+}
+
+// Native widgets (scrollbars, date pickers, selects) follow the dark scheme.
+body.o_web_client {
+    color-scheme: dark;
+    background-color: $o-webclient-background-color;
+}
+
+// Images with transparent backgrounds (company logos, avatars) stay legible.
+.o_field_image img[src*="/web/image/res.company"],
+.o_company_logo img {
+    background-color: #ffffff;
+    border-radius: 4px;
+}
+
+// HTML/rich text editors: keep pasted content (often black text) readable.
+.o_field_html .note-editable,
+.o_field_html .kornte-editor-editable,
+.o_readonly .o_field_html {
+    color: $o-main-text-color;
+}
+
+// Report / mail previews are documents: keep them light like paper.
+.o_mail_body,
+iframe.o_preview_iframe,
+.o_report_iframe {
+    background-color: #ffffff;
+}
+
+// Selected rows / records
+.o_list_renderer .o_data_row.o_data_row_selected > td,
+.o_list_renderer .o_data_row.o_data_row_selected > .o_list_record_selector {
+    background-color: #2b3045;
+}

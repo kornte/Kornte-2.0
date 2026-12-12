@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte noupdate="1">
+
+    <record id="payment.payment_provider_flutterwave" model="payment.provider" forcecreate="1">
+        <field name="payment_method_ids" eval="[Command.set([                          ref('payment.payment_method_card'),                          ref('payment.payment_method_mpesa'),                          ref('payment.payment_method_mobile_money'),                          ref('payment.payment_method_bank_transfer'),                          ref('payment.payment_method_bank_account'),                          ref('payment.payment_method_credit'),                          ref('payment.payment_method_paypal'),                          ref('payment.payment_method_ussd'),                      ])]"/>
+    <field name="module_id" ref="base.module_payment_flutterwave"/>
+        <field name="image_128" type="base64" file="payment_flutterwave/static/description/icon.png"/>
+        <field name="name">Flutterwave</field>
+        <field name="code">flutterwave</field>
+        <field name="redirect_form_view_id" ref="redirect_form"/>
+        <field name="allow_tokenization">True</field>
+    <field name="state">disabled</field></record>
+
+</kornte>

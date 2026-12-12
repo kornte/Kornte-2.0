@@ -1,0 +1,3 @@
+Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
+
+https://scripts.sil.org/OFL

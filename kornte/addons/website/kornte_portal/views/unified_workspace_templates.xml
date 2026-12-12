@@ -1,0 +1,1068 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte>
+  <!-- ======================================================================
+       1. UNIFIED REQUESTS & APPROVALS LIST (/workspace/requests)
+       ====================================================================== -->
+  <template id="workspace_requests_list" name="Unified Requests &amp; Approvals">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Requests &amp; Approvals</t>
+
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">UNIFIED WORKFLOW ENGINE</span>
+            <h2 class="kp-hero-title">Requests &amp; Approvals</h2>
+            <p class="kp-hero-sub">Submit, track, attach evidence, comment, and review requests across your authorised roles.</p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/workspace/requests/new" class="kp-btn kp-btn-white"><i class="fa fa-plus"/> New Request</a>
+        </div>
+      </section>
+
+      <div t-if="notice" class="kp-alert kp-alert-success" role="status"><i class="fa fa-check-circle"/> <t t-out="notice"/></div>
+      <div t-if="error" class="kp-alert kp-alert-danger" role="alert"><i class="fa fa-exclamation-triangle"/> <t t-out="error"/></div>
+
+      <section class="kp-kpi-grid">
+        <a href="/workspace/requests?scope=mine" class="kp-kpi-card kp-tone-teal">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">My Requests</span><span class="kp-kpi-icon"><i class="fa fa-inbox"/></span></div>
+          <div class="kp-kpi-val" t-out="counts.get('mine', 0)"/>
+          <div class="kp-kpi-sub"><span>All submitted &amp; drafts</span><i class="fa fa-arrow-right"/></div>
+        </a>
+        <a href="/workspace/requests?scope=mine&amp;state=draft" class="kp-kpi-card kp-tone-slate">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Drafts</span><span class="kp-kpi-icon"><i class="fa fa-pencil-square-o"/></span></div>
+          <div class="kp-kpi-val" t-out="counts.get('drafts', 0)"/>
+          <div class="kp-kpi-sub"><span>Ready to edit or submit</span><i class="fa fa-arrow-right"/></div>
+        </a>
+        <a href="/workspace/requests?scope=mine&amp;state=awaiting_info" class="kp-kpi-card kp-tone-amber">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Awaiting Info</span><span class="kp-kpi-icon"><i class="fa fa-reply"/></span></div>
+          <div class="kp-kpi-val" t-out="counts.get('awaiting', 0)"/>
+          <div class="kp-kpi-sub"><span>Returned for clarification</span><i class="fa fa-arrow-right"/></div>
+        </a>
+        <a t-if="can_review_any" href="/workspace/requests?scope=review" class="kp-kpi-card kp-tone-blue">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Pending Review</span><span class="kp-kpi-icon"><i class="fa fa-check-square-o"/></span></div>
+          <div class="kp-kpi-val" t-out="counts.get('pending_review', 0)"/>
+          <div class="kp-kpi-sub"><span>Assigned to your approval queue</span><i class="fa fa-arrow-right"/></div>
+        </a>
+      </section>
+
+      <section class="kp-card">
+        <div class="kp-card-head kp-head-wrap">
+          <div class="kp-tabs" role="tablist">
+            <a href="/workspace/requests?scope=mine" t-attf-class="kp-tab #{'active' if scope == 'mine' else ''}">My Submissions</a>
+            <a t-if="identity.get('is_customer') or identity.get('is_supplier') or identity.get('is_partner_external')" href="/workspace/requests?scope=org" t-attf-class="kp-tab #{'active' if scope == 'org' else ''}">Organisation</a>
+            <a t-if="can_review_any" href="/workspace/requests?scope=review" t-attf-class="kp-tab #{'active' if scope == 'review' else ''}">Approval Queue</a>
+          </div>
+          <form action="/workspace/requests" method="get" class="kp-filter-bar">
+            <input type="hidden" name="scope" t-att-value="scope"/>
+            <input type="search" name="q" placeholder="Search ref or subject…" t-att-value="search_q" class="kp-input"/>
+            <select name="state" class="kp-select">
+              <option value="">All statuses</option>
+              <option t-foreach="stages" t-as="st" t-att-value="st[0]" t-att-selected="'selected' if filter_state == st[0] else None" t-out="st[1]"/>
+            </select>
+            <button type="submit" class="kp-btn kp-btn-teal"><i class="fa fa-filter"/> Filter</button>
+          </form>
+        </div>
+
+        <h4 class="kp-table-title">Request Register (<t t-out="len(records)"/>)</h4>
+        <div class="kp-table-wrap" t-if="records">
+          <table class="kp-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Requester</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Files</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr t-foreach="records" t-as="r">
+                <td class="kp-nowrap"><a t-attf-href="/workspace/requests/#{r.id}" class="kp-ref-link" t-out="r.reference"/></td>
+                <td>
+                  <a t-attf-href="/workspace/requests/#{r.id}" class="kp-row-title" t-out="r.name"/>
+                  <small t-if="r.linked_display" class="kp-row-sub">Doc: <t t-out="r.linked_display"/></small>
+                </td>
+                <td t-out="type_map.get(r.request_type, r.request_type)"/>
+                <td t-out="r.partner_id.name"/>
+                <td>
+                  <span t-if="r.priority == '2'" class="kp-badge kp-prio-urgent">Urgent</span>
+                  <span t-elif="r.priority == '1'" class="kp-badge kp-prio-high">High</span>
+                  <span t-else="" class="kp-badge kp-prio-normal">Normal</span>
+                </td>
+                <td><span t-attf-class="kp-badge kp-state-#{r.state}" t-out="stage_map.get(r.state, r.state)"/></td>
+                <td class="kp-nowrap"><i class="fa fa-paperclip" t-if="r.attachment_count"/> <t t-out="r.attachment_count"/></td>
+                <td class="kp-nowrap" t-out="format_datetime(r.create_date) if r.create_date else ''"/>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div t-else="" class="kp-empty-state">
+          <i class="fa fa-inbox"/>
+          <h4>No requests match this view</h4>
+          <p>Create a new request to submit an enquiry, change request, quotation request, or compliance document.</p>
+          <a href="/workspace/requests/new" class="kp-btn kp-btn-teal"><i class="fa fa-plus"/> New Request</a>
+        </div>
+      </section>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       2. NEW REQUEST FORM (/workspace/requests/new)
+       ====================================================================== -->
+  <template id="workspace_request_new" name="New Portal Request">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">New Request</t>
+
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">REQUEST SUBMISSION</span>
+            <h2 class="kp-hero-title">Submit a New Request</h2>
+            <p class="kp-hero-sub">Save as a draft to refine later, or submit immediately for review and approval.</p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/workspace/requests" class="kp-btn kp-btn-outline-light"><i class="fa fa-arrow-left"/> Back to list</a>
+        </div>
+      </section>
+
+      <div t-if="error" class="kp-alert kp-alert-danger" role="alert"><i class="fa fa-exclamation-triangle"/> <t t-out="error"/></div>
+
+      <form action="/workspace/requests/new" method="post" enctype="multipart/form-data" class="kp-card kp-form-card">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <div class="kp-form-grid">
+          <label class="kp-field">
+            <span>Request Category *</span>
+            <select name="request_type" required="required" class="kp-select">
+              <option t-foreach="allowed_types" t-as="opt" t-att-value="opt[0]" t-att-selected="'selected' if selected_type == opt[0] else None" t-out="opt[1]"/>
+            </select>
+          </label>
+          <label class="kp-field">
+            <span>Priority</span>
+            <select name="priority" class="kp-select">
+              <option value="0" t-att-selected="'selected' if (form_data.get('priority') or '0') == '0' else None">Normal</option>
+              <option value="1" t-att-selected="'selected' if form_data.get('priority') == '1' else None">High</option>
+              <option value="2" t-att-selected="'selected' if form_data.get('priority') == '2' else None">Urgent</option>
+            </select>
+          </label>
+          <label class="kp-field kp-span-2">
+            <span>Subject *</span>
+            <input type="text" name="name" maxlength="200" required="required" class="kp-input"
+                   placeholder="Clear, concise summary of your request"
+                   t-att-value="form_data.get('name', '')"/>
+          </label>
+          <label class="kp-field kp-span-2">
+            <span>Details &amp; Supporting Information *</span>
+            <textarea name="description" rows="5" required="required" class="kp-textarea"
+                      placeholder="Include relevant dates, quantities, record references, or reason for request…"
+                      t-out="form_data.get('description', '')"/>
+          </label>
+          <label class="kp-field">
+            <span>External Ref / Receipt / Invoice No.</span>
+            <input type="text" name="reference_external" maxlength="100" class="kp-input"
+                   placeholder="e.g. MPESA ref, bank slip, certificate no."
+                   t-att-value="form_data.get('reference_external', '')"/>
+          </label>
+          <label class="kp-field">
+            <span>Amount (if applicable)</span>
+            <input type="number" name="amount" step="0.01" min="0" class="kp-input"
+                   placeholder="0.00" t-att-value="form_data.get('amount', '')"/>
+          </label>
+          <label class="kp-field">
+            <span>Target / Required Date</span>
+            <input type="date" name="due_date" class="kp-input" t-att-value="form_data.get('due_date', '')"/>
+          </label>
+          <label class="kp-field">
+            <span>Document Expiry Date (compliance)</span>
+            <input type="date" name="expiry_date" class="kp-input" t-att-value="form_data.get('expiry_date', '')"/>
+          </label>
+          <label class="kp-field" t-if="my_invoices">
+            <span>Link Customer Invoice (optional)</span>
+            <select name="invoice_id" class="kp-select">
+              <option value="">— None —</option>
+              <option t-foreach="my_invoices" t-as="inv" t-att-value="inv.id">
+                <t t-out="inv.name"/> · <t t-out="'%.2f' % (inv.amount_residual or inv.amount_total)"/> (<t t-out="inv.payment_state"/>)
+              </option>
+            </select>
+          </label>
+          <label class="kp-field" t-if="my_pos">
+            <span>Link Purchase Order (optional)</span>
+            <select name="po_id" class="kp-select">
+              <option value="">— None —</option>
+              <option t-foreach="my_pos" t-as="po" t-att-value="po.id">
+                <t t-out="po.name"/> · <t t-out="'%.2f' % (po.amount_total or 0)"/> (<t t-out="po.state"/>)
+              </option>
+            </select>
+          </label>
+          <label class="kp-field kp-span-2">
+            <span>Supporting Attachment (optional · max 10 MB · PDF, image, CSV, Office)</span>
+            <input type="file" name="attachment" class="kp-input"/>
+          </label>
+        </div>
+        <div class="kp-form-actions">
+          <button type="submit" name="save_mode" value="submit" class="kp-btn kp-btn-teal"><i class="fa fa-paper-plane"/> Submit Request</button>
+          <button type="submit" name="save_mode" value="draft" class="kp-btn kp-btn-secondary"><i class="fa fa-save"/> Save as Draft</button>
+          <a href="/workspace/requests" class="kp-btn kp-btn-ghost">Cancel</a>
+        </div>
+      </form>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       3. REQUEST DETAIL & APPROVAL WORKFLOW (/workspace/requests/<id>)
+       ====================================================================== -->
+  <template id="workspace_request_detail" name="Portal Request Detail">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title" t-value="rec.reference"/>
+
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow"><t t-out="rec.reference"/> · <t t-out="type_map.get(rec.request_type, rec.request_type)"/></span>
+            <h2 class="kp-hero-title" t-out="rec.name"/>
+            <p class="kp-hero-sub">
+              Status: <strong style="color:#fff" t-out="stage_map.get(rec.state, rec.state)"/>
+              · Submitted by <t t-out="rec.partner_id.name"/>
+              <t t-if="rec.linked_display"> · Document: <t t-out="rec.linked_display"/></t>
+            </p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/workspace/requests" class="kp-btn kp-btn-outline-light"><i class="fa fa-arrow-left"/> All requests</a>
+        </div>
+      </section>
+
+      <div t-if="notice" class="kp-alert kp-alert-success" role="status"><i class="fa fa-check-circle"/> <t t-out="notice"/></div>
+      <div t-if="error" class="kp-alert kp-alert-danger" role="alert"><i class="fa fa-exclamation-triangle"/> <t t-out="error"/></div>
+
+      <div class="kp-two-col">
+        <div class="kp-col-main">
+          <!-- Request Summary -->
+          <section class="kp-card">
+            <div class="kp-card-head">
+              <h3><i class="fa fa-file-text-o"/> Request Details</h3>
+              <span t-attf-class="kp-badge kp-state-#{rec.state}" t-out="stage_map.get(rec.state, rec.state)"/>
+            </div>
+            <p class="kp-pre" t-out="rec.description or '—'"/>
+            <dl class="kp-meta-grid kp-meta-tight">
+              <div><dt>Reference</dt><dd t-out="rec.reference"/></div>
+              <div><dt>Scope</dt><dd t-out="(rec.audience or '').title()"/></div>
+              <div><dt>External Ref</dt><dd t-out="rec.reference_external or '—'"/></div>
+              <div><dt>Amount</dt><dd t-out="'%.2f %s' % (rec.amount, rec.currency_id.name) if rec.amount else '—'"/></div>
+              <div><dt>Target Date</dt><dd t-out="rec.due_date or '—'"/></div>
+              <div><dt>Expiry Date</dt><dd t-out="rec.expiry_date or '—'"/></div>
+              <div><dt>Reviewed By</dt><dd t-out="rec.decided_by_id.name if rec.decided_by_id else 'Pending'"/></div>
+              <div><dt>Decision Note</dt><dd t-out="rec.decision_note or '—'"/></div>
+            </dl>
+
+            <!-- Owner controls in draft / awaiting_info -->
+            <div t-if="can_edit" class="kp-sub-box">
+              <h4>Edit Request</h4>
+              <form t-attf-action="/workspace/requests/#{rec.id}/action" method="post" class="kp-stack">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="text" name="name" t-att-value="rec.name" required="required" class="kp-input"/>
+                <textarea name="description" rows="4" required="required" class="kp-textarea" t-out="rec.description or ''"/>
+                <input type="text" name="reference_external" t-att-value="rec.reference_external or ''" placeholder="External reference / receipt no." class="kp-input"/>
+                <div class="kp-form-actions">
+                  <button type="submit" name="action" value="edit" class="kp-btn kp-btn-secondary"><i class="fa fa-save"/> Save Changes</button>
+                  <button type="submit" name="action" value="submit" class="kp-btn kp-btn-teal"><i class="fa fa-paper-plane"/> Submit for Review</button>
+                </div>
+              </form>
+            </div>
+
+            <form t-if="can_cancel" t-attf-action="/workspace/requests/#{rec.id}/action" method="post" style="margin-top:12px">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <button type="submit" name="action" value="cancel" class="kp-btn kp-btn-danger-outline"><i class="fa fa-times"/> Cancel Request</button>
+            </form>
+          </section>
+
+          <!-- Reviewer / Approver Controls (hidden from ordinary portal users & self-requesters) -->
+          <section t-if="can_review and rec.state in ('submitted','under_review','awaiting_info','approved','in_progress')" class="kp-card kp-review-card">
+            <div class="kp-card-head">
+              <h3><i class="fa fa-gavel"/> Review &amp; Approval Decision</h3>
+            </div>
+            <form t-attf-action="/workspace/requests/#{rec.id}/action" method="post" class="kp-stack">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <textarea name="note" rows="3" class="kp-textarea" placeholder="Decision note (required when returning for information or rejecting)…"/>
+              <div class="kp-form-actions">
+                <button t-if="rec.state == 'submitted'" type="submit" name="action" value="review" class="kp-btn kp-btn-secondary"><i class="fa fa-eye"/> Mark Under Review</button>
+                <button t-if="rec.state in ('submitted','under_review','awaiting_info')" type="submit" name="action" value="approve" class="kp-btn kp-btn-teal"><i class="fa fa-check"/> Approve</button>
+                <button t-if="rec.state in ('submitted','under_review')" type="submit" name="action" value="return" class="kp-btn kp-btn-amber"><i class="fa fa-reply"/> Return for Info</button>
+                <button t-if="rec.state in ('submitted','under_review','awaiting_info')" type="submit" name="action" value="reject" class="kp-btn kp-btn-danger"><i class="fa fa-ban"/> Reject</button>
+                <button t-if="rec.state in ('approved','under_review')" type="submit" name="action" value="progress" class="kp-btn kp-btn-secondary"><i class="fa fa-spinner"/> In Progress</button>
+                <button t-if="rec.state in ('approved','in_progress','under_review')" type="submit" name="action" value="complete" class="kp-btn kp-btn-teal"><i class="fa fa-flag-checkered"/> Complete</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Audit Trail & Comments -->
+          <section class="kp-card">
+            <div class="kp-card-head"><h3><i class="fa fa-history"/> Activity &amp; Audit History</h3></div>
+            <ul class="kp-timeline">
+              <li t-foreach="logs" t-as="log" t-attf-class="kp-tl-item #{'kp-tl-internal' if log.is_internal else ''}">
+                <div class="kp-tl-meta">
+                  <strong t-out="log.author_name"/>
+                  <span class="kp-badge kp-tl-act" t-out="log.action_key.replace('_', ' ').title()"/>
+                  <span t-if="log.is_internal" class="kp-badge kp-prio-urgent">Internal only</span>
+                  <small t-out="format_datetime(log.create_date) if log.create_date else ''"/>
+                </div>
+                <p t-out="log.note"/>
+              </li>
+            </ul>
+            <form t-attf-action="/workspace/requests/#{rec.id}/action" method="post" class="kp-stack" style="margin-top:14px">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <textarea name="note" rows="3" required="required" class="kp-textarea" placeholder="Add a comment or update…"/>
+              <label t-if="can_review and not request.env.user.share" class="kp-check-inline">
+                <input type="checkbox" name="is_internal" value="1"/> Internal review note (hidden from external portal users)
+              </label>
+              <div><button type="submit" name="action" value="comment" class="kp-btn kp-btn-secondary"><i class="fa fa-comment-o"/> Post Comment</button></div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Sidebar Attachments -->
+        <aside class="kp-col-side">
+          <section class="kp-card">
+            <div class="kp-card-head"><h3><i class="fa fa-paperclip"/> Attachments (<t t-out="len(attachments)"/>)</h3></div>
+            <ul class="kp-file-list" t-if="attachments">
+              <li t-foreach="attachments" t-as="att">
+                <a t-attf-href="/workspace/requests/#{rec.id}/attachment/#{att.id}">
+                  <i class="fa fa-file-o"/> <span t-out="att.name"/>
+                </a>
+                <small t-out="'%.1f KB' % ((att.file_size or 0) / 1024.0)"/>
+              </li>
+            </ul>
+            <p t-else="" class="kp-muted">No files attached yet.</p>
+            <form t-attf-action="/workspace/requests/#{rec.id}/action" method="post" enctype="multipart/form-data" class="kp-stack" style="margin-top:12px">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <input type="file" name="attachment" required="required" class="kp-input"/>
+              <button type="submit" name="action" value="upload" class="kp-btn kp-btn-teal"><i class="fa fa-upload"/> Upload File</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       4. MANAGER & SUPERVISOR TEAM WORKSPACE (/workspace/team)
+       ====================================================================== -->
+  <template id="workspace_team" name="Manager Team Workspace">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Team &amp; Management</t>
+
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">MANAGER &amp; SUPERVISOR SCOPE</span>
+            <h2 class="kp-hero-title">Team Overview</h2>
+            <p class="kp-hero-sub">Strictly scoped to your direct reports and managed departments (<t t-out="len(reports)"/> active team members).</p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/workspace/requests?scope=review" class="kp-btn kp-btn-white"><i class="fa fa-check-square-o"/> All Approvals</a>
+        </div>
+      </section>
+
+      <div t-if="notice" class="kp-alert kp-alert-success"><i class="fa fa-check-circle"/> <t t-out="notice"/></div>
+      <div t-if="error" class="kp-alert kp-alert-danger"><i class="fa fa-exclamation-triangle"/> <t t-out="error"/></div>
+
+      <section class="kp-kpi-grid">
+        <div class="kp-kpi-card kp-tone-teal">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Direct Reports</span><span class="kp-kpi-icon"><i class="fa fa-users"/></span></div>
+          <div class="kp-kpi-val" t-out="len(reports)"/>
+          <div class="kp-kpi-sub"><span>Active in your org scope</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-blue">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Checked In Now</span><span class="kp-kpi-icon"><i class="fa fa-clock-o"/></span></div>
+          <div class="kp-kpi-val" t-out="checked_in_count"/>
+          <div class="kp-kpi-sub"><span>Active open attendance</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-amber">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Pending Leaves</span><span class="kp-kpi-icon"><i class="fa fa-calendar-check-o"/></span></div>
+          <div class="kp-kpi-val" t-out="len(pending_leaves)"/>
+          <div class="kp-kpi-sub"><span>Awaiting review</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-violet">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Team Requests</span><span class="kp-kpi-icon"><i class="fa fa-inbox"/></span></div>
+          <div class="kp-kpi-val" t-out="len(team_requests)"/>
+          <div class="kp-kpi-sub"><span>Corrections &amp; enquiries</span></div>
+        </div>
+      </section>
+
+      <!-- Pending Leave Approvals (Title ABOVE table) -->
+      <section class="kp-card">
+        <div class="kp-card-head"><h3><i class="fa fa-calendar-check-o"/> Pending Team Leave Requests</h3></div>
+        <div class="kp-table-wrap" t-if="pending_leaves">
+          <table class="kp-table">
+            <thead><tr><th>Employee</th><th>Leave Type</th><th>Dates</th><th>Days</th><th>Reason</th><th>Decision</th></tr></thead>
+            <tbody>
+              <tr t-foreach="pending_leaves" t-as="lv">
+                <td><strong t-out="lv.employee_id.name"/></td>
+                <td t-out="lv.holiday_status_id.name"/>
+                <td class="kp-nowrap"><t t-out="lv.request_date_from"/> → <t t-out="lv.request_date_to"/></td>
+                <td t-out="'%.1f' % (lv.number_of_days or 0)"/>
+                <td t-out="lv.name or '—'"/>
+                <td>
+                  <form t-attf-action="/workspace/team/leave/#{lv.id}/decide" method="post" class="kp-inline-form">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="text" name="comment" placeholder="Note / reason" class="kp-input kp-input-sm"/>
+                    <button type="submit" name="decision" value="approve" class="kp-btn kp-btn-sm kp-btn-teal">Approve</button>
+                    <button type="submit" name="decision" value="refuse" class="kp-btn kp-btn-sm kp-btn-danger">Refuse</button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No pending leave requests from your direct reports.</p>
+      </section>
+
+      <!-- Pending Portal Requests from Team -->
+      <section class="kp-card" t-if="team_requests">
+        <div class="kp-card-head"><h3><i class="fa fa-inbox"/> Pending Team &amp; Assigned Requests</h3></div>
+        <div class="kp-table-wrap">
+          <table class="kp-table">
+            <thead><tr><th>Reference</th><th>Subject</th><th>Category</th><th>Requester</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr t-foreach="team_requests" t-as="tr">
+                <td><a t-attf-href="/workspace/requests/#{tr.id}" class="kp-ref-link" t-out="tr.reference"/></td>
+                <td t-out="tr.name"/>
+                <td t-out="type_map.get(tr.request_type, tr.request_type)"/>
+                <td t-out="tr.partner_id.name"/>
+                <td><span t-attf-class="kp-badge kp-state-#{tr.state}" t-out="stage_map.get(tr.state, tr.state)"/></td>
+                <td><a t-attf-href="/workspace/requests/#{tr.id}" class="kp-btn kp-btn-sm kp-btn-secondary">Review</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="kp-two-col">
+        <!-- Team Roster -->
+        <section class="kp-card kp-col-main">
+          <div class="kp-card-head"><h3><i class="fa fa-users"/> Direct Reports Directory</h3></div>
+          <div class="kp-table-wrap" t-if="reports">
+            <table class="kp-table">
+              <thead><tr><th>Name</th><th>Job Title</th><th>Department</th><th>Work Email</th></tr></thead>
+              <tbody>
+                <tr t-foreach="reports" t-as="rep">
+                  <td><strong t-out="rep.name"/></td>
+                  <td t-out="rep.job_title or (rep.job_id.name if rep.job_id else '—')"/>
+                  <td t-out="rep.department_id.name if rep.department_id else '—'"/>
+                  <td t-out="rep.work_email or '—'"/>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p t-else="" class="kp-muted">No direct reports assigned yet.</p>
+
+          <h4 class="kp-table-title" style="margin-top:18px">Recent Team Attendance (7 Days)</h4>
+          <div class="kp-table-wrap" t-if="today_att">
+            <table class="kp-table">
+              <thead><tr><th>Employee</th><th>Check In</th><th>Check Out</th><th>Hours</th></tr></thead>
+              <tbody>
+                <tr t-foreach="today_att" t-as="at">
+                  <td t-out="at.employee_id.name"/>
+                  <td class="kp-nowrap" t-out="format_datetime(at.check_in)"/>
+                  <td class="kp-nowrap" t-out="format_datetime(at.check_out) if at.check_out else 'Active'"/>
+                  <td t-out="'%.2f' % (at.worked_hours or 0) if at.check_out else '—'"/>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p t-else="" class="kp-muted">No attendance records in the last 7 days.</p>
+        </section>
+
+        <!-- Assign Task Form -->
+        <aside class="kp-col-side">
+          <section class="kp-card" t-if="reports">
+            <div class="kp-card-head"><h3><i class="fa fa-tasks"/> Assign Team Task</h3></div>
+            <form action="/workspace/team/tasks/assign" method="post" class="kp-stack">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <label class="kp-field"><span>Task Title *</span><input type="text" name="name" required="required" class="kp-input" placeholder="Deliverable or action"/></label>
+              <label class="kp-field">
+                <span>Assign To *</span>
+                <select name="employee_id" required="required" class="kp-select">
+                  <option t-foreach="reports" t-as="rep" t-if="rep.user_id" t-att-value="rep.id" t-out="rep.name"/>
+                </select>
+              </label>
+              <label class="kp-field" t-if="projects">
+                <span>Project (optional)</span>
+                <select name="project_id" class="kp-select">
+                  <option value="">— Standalone —</option>
+                  <option t-foreach="projects" t-as="p" t-att-value="p.id" t-out="p.name"/>
+                </select>
+              </label>
+              <label class="kp-field"><span>Deadline</span><input type="date" name="date_deadline" class="kp-input"/></label>
+              <label class="kp-field"><span>Instructions</span><textarea name="description" rows="3" class="kp-textarea"/></label>
+              <button type="submit" class="kp-btn kp-btn-teal"><i class="fa fa-plus"/> Assign Task</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       5. CUSTOMER SELF-SERVICE WORKSPACE (/workspace/customer)
+       ====================================================================== -->
+  <template id="workspace_customer" name="Customer Self-Service">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Customer Overview</t>
+
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">CUSTOMER SELF-SERVICE</span>
+            <h2 class="kp-hero-title">Quotes, Orders, Invoices &amp; Support</h2>
+            <p class="kp-hero-sub">View your commercial records, download invoices, submit payment proof, and raise support tickets.</p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/workspace/requests/new?type=quotation_request" class="kp-btn kp-btn-white"><i class="fa fa-plus"/> Request Quote</a>
+          <a href="/workspace/requests/new?type=payment_evidence" class="kp-btn kp-btn-outline-light"><i class="fa fa-upload"/> Payment Proof</a>
+        </div>
+      </section>
+
+      <section class="kp-kpi-grid">
+        <a href="/my/quotes" class="kp-kpi-card kp-tone-blue">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Quotations</span><span class="kp-kpi-icon"><i class="fa fa-file-text-o"/></span></div>
+          <div class="kp-kpi-val" t-out="len(quotes)"/>
+          <div class="kp-kpi-sub"><span>Open &amp; recent quotes</span><i class="fa fa-arrow-right"/></div>
+        </a>
+        <a href="/my/orders" class="kp-kpi-card kp-tone-teal">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Sales Orders</span><span class="kp-kpi-icon"><i class="fa fa-shopping-bag"/></span></div>
+          <div class="kp-kpi-val" t-out="len(orders)"/>
+          <div class="kp-kpi-sub"><span>Confirmed orders</span><i class="fa fa-arrow-right"/></div>
+        </a>
+        <a href="/my/invoices" class="kp-kpi-card kp-tone-amber">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Open Balance</span><span class="kp-kpi-icon"><i class="fa fa-credit-card"/></span></div>
+          <div class="kp-kpi-val"><t t-out="currency.symbol or currency.name"/> <t t-out="'{:,.2f}'.format(open_balance)"/></div>
+          <div class="kp-kpi-sub"><span>Across <t t-out="len(invoices)"/> posted invoices</span><i class="fa fa-arrow-right"/></div>
+        </a>
+        <a href="/workspace/requests/new?type=customer_support" class="kp-kpi-card kp-tone-violet">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Support &amp; Requests</span><span class="kp-kpi-icon"><i class="fa fa-life-ring"/></span></div>
+          <div class="kp-kpi-val" t-out="len(tickets) + len(customer_requests)"/>
+          <div class="kp-kpi-sub"><span>Tickets &amp; enquiries</span><i class="fa fa-arrow-right"/></div>
+        </a>
+      </section>
+
+      <section class="kp-card">
+        <div class="kp-card-head kp-head-wrap">
+          <h3><i class="fa fa-file-text-o"/> Customer Invoices &amp; Credit Notes</h3>
+          <form action="/workspace/customer" method="get" class="kp-filter-bar">
+            <input type="search" name="q" placeholder="Filter by reference…" t-att-value="search_q" class="kp-input"/>
+            <button type="submit" class="kp-btn kp-btn-teal">Search</button>
+          </form>
+        </div>
+        <div class="kp-table-wrap" t-if="invoices">
+          <table class="kp-table">
+            <thead><tr><th>Invoice</th><th>Date</th><th>Due Date</th><th>Total</th><th>Amount Due</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr t-foreach="invoices" t-as="inv">
+                <td><a t-attf-href="/workspace/invoices/#{inv.id}" class="kp-ref-link" t-out="inv.name"/></td>
+                <td t-out="inv.invoice_date or '—'"/>
+                <td t-out="inv.invoice_date_due or '—'"/>
+                <td class="kp-nowrap"><t t-out="inv.currency_id.name"/> <t t-out="'{:,.2f}'.format(inv.amount_total or 0)"/></td>
+                <td class="kp-nowrap"><t t-out="inv.currency_id.name"/> <t t-out="'{:,.2f}'.format(inv.amount_residual or 0)"/></td>
+                <td><span t-attf-class="kp-badge kp-pay-#{inv.payment_state}" t-out="(inv.payment_state or '').replace('_', ' ').title()"/></td>
+                <td><a t-attf-href="/workspace/invoices/#{inv.id}" class="kp-btn kp-btn-sm kp-btn-secondary">Open</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No posted customer invoices found for your account.</p>
+      </section>
+
+      <section class="kp-card">
+        <div class="kp-card-head">
+          <h3><i class="fa fa-shopping-bag"/> Quotations &amp; Sales Orders</h3>
+          <a href="/my/orders" class="kp-link">Native orders view <i class="fa fa-angle-right"/></a>
+        </div>
+        <div class="kp-table-wrap" t-if="quotes or orders">
+          <table class="kp-table">
+            <thead><tr><th>Reference</th><th>Order Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr t-foreach="(list(quotes) + list(orders))" t-as="so">
+                <td><a t-attf-href="/my/orders/#{so.id}" class="kp-ref-link" t-out="so.name"/></td>
+                <td t-out="format_datetime(so.date_order) if so.date_order else '—'"/>
+                <td class="kp-nowrap"><t t-out="so.currency_id.name"/> <t t-out="'{:,.2f}'.format(so.amount_total or 0)"/></td>
+                <td><span t-attf-class="kp-badge kp-state-#{'approved' if so.state in ('sale','done') else 'submitted'}" t-out="so.state.title()"/></td>
+                <td><a t-attf-href="/my/orders/#{so.id}" class="kp-btn kp-btn-sm kp-btn-secondary">View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No quotations or sales orders found.</p>
+      </section>
+
+      <section class="kp-card">
+        <div class="kp-card-head">
+          <h3><i class="fa fa-life-ring"/> Customer Requests, Payment Proofs &amp; Support</h3>
+          <a href="/workspace/requests/new?type=customer_support" class="kp-btn kp-btn-sm kp-btn-teal"><i class="fa fa-plus"/> New Enquiry</a>
+        </div>
+        <div class="kp-table-wrap" t-if="customer_requests">
+          <table class="kp-table">
+            <thead><tr><th>Ref</th><th>Subject</th><th>Category</th><th>External Ref</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr t-foreach="customer_requests" t-as="cr">
+                <td><a t-attf-href="/workspace/requests/#{cr.id}" class="kp-ref-link" t-out="cr.reference"/></td>
+                <td><a t-attf-href="/workspace/requests/#{cr.id}" t-out="cr.name"/></td>
+                <td t-out="type_map.get(cr.request_type, cr.request_type)"/>
+                <td t-out="cr.reference_external or '—'"/>
+                <td><span t-attf-class="kp-badge kp-state-#{cr.state}" t-out="stage_map.get(cr.state, cr.state)"/></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No customer requests submitted yet.</p>
+      </section>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       6. SUPPLIER & VENDOR SELF-SERVICE WORKSPACE (/workspace/supplier)
+       ====================================================================== -->
+  <template id="workspace_supplier" name="Supplier Self-Service Desk">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Supplier Desk</t>
+
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">SUPPLIER &amp; VENDOR PORTAL</span>
+            <h2 class="kp-hero-title">Purchase Orders, RFQs &amp; Compliance</h2>
+            <p class="kp-hero-sub">Acknowledge orders, post delivery schedules, submit invoices, track payments, and maintain compliance documents.</p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/workspace/requests/new?type=supplier_invoice" class="kp-btn kp-btn-white"><i class="fa fa-file-text-o"/> Submit Invoice</a>
+          <a href="/workspace/requests/new?type=supplier_compliance" class="kp-btn kp-btn-outline-light"><i class="fa fa-certificate"/> Compliance Doc</a>
+        </div>
+      </section>
+
+      <section class="kp-kpi-grid">
+        <div class="kp-kpi-card kp-tone-violet">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Active RFQs</span><span class="kp-kpi-icon"><i class="fa fa-question-circle-o"/></span></div>
+          <div class="kp-kpi-val" t-out="len(rfqs)"/>
+          <div class="kp-kpi-sub"><span>Invitations to quote</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-teal">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Purchase Orders</span><span class="kp-kpi-icon"><i class="fa fa-truck"/></span></div>
+          <div class="kp-kpi-val" t-out="len(pos)"/>
+          <div class="kp-kpi-sub"><span>Confirmed orders</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-amber">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Unpaid Bills</span><span class="kp-kpi-icon"><i class="fa fa-credit-card"/></span></div>
+          <div class="kp-kpi-val"><t t-out="currency.symbol or currency.name"/> <t t-out="'{:,.2f}'.format(pending_payable)"/></div>
+          <div class="kp-kpi-sub"><span>Across <t t-out="len(bills)"/> posted bills</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-blue">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Compliance Docs</span><span class="kp-kpi-icon"><i class="fa fa-certificate"/></span></div>
+          <div class="kp-kpi-val" t-out="len(compliance_docs)"/>
+          <div class="kp-kpi-sub"><span>Submitted certificates</span></div>
+        </div>
+      </section>
+
+      <section class="kp-card">
+        <div class="kp-card-head kp-head-wrap">
+          <h3><i class="fa fa-truck"/> Purchase Orders &amp; RFQs</h3>
+          <form action="/workspace/supplier" method="get" class="kp-filter-bar">
+            <input type="search" name="q" placeholder="Filter by PO ref…" t-att-value="search_q" class="kp-input"/>
+            <button type="submit" class="kp-btn kp-btn-teal">Search</button>
+          </form>
+        </div>
+        <div class="kp-table-wrap" t-if="pos or rfqs">
+          <table class="kp-table">
+            <thead><tr><th>PO / RFQ</th><th>Order Date</th><th>Vendor Ref</th><th>Total</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr t-foreach="(list(pos) + list(rfqs))" t-as="po">
+                <td><a t-attf-href="/workspace/supplier/order/#{po.id}" class="kp-ref-link" t-out="po.name"/></td>
+                <td t-out="format_datetime(po.date_order) if po.date_order else '—'"/>
+                <td t-out="po.partner_ref or '—'"/>
+                <td class="kp-nowrap"><t t-out="po.currency_id.name"/> <t t-out="'{:,.2f}'.format(po.amount_total or 0)"/></td>
+                <td><span t-attf-class="kp-badge kp-state-#{'approved' if po.state in ('purchase','done') else 'submitted'}" t-out="'Confirmed PO' if po.state == 'purchase' else po.state.title()"/></td>
+                <td><a t-attf-href="/workspace/supplier/order/#{po.id}" class="kp-btn kp-btn-sm kp-btn-secondary">Manage</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No purchase orders or RFQs are currently assigned to your organisation.</p>
+      </section>
+
+      <section class="kp-card">
+        <div class="kp-card-head"><h3><i class="fa fa-credit-card"/> Vendor Bills &amp; Payment Status</h3></div>
+        <div class="kp-table-wrap" t-if="bills">
+          <table class="kp-table">
+            <thead><tr><th>Bill Number</th><th>Your Ref</th><th>Date</th><th>Total</th><th>Balance</th><th>Payment Status</th></tr></thead>
+            <tbody>
+              <tr t-foreach="bills" t-as="b">
+                <td t-out="b.name"/>
+                <td t-out="b.ref or '—'"/>
+                <td t-out="b.invoice_date or '—'"/>
+                <td class="kp-nowrap"><t t-out="b.currency_id.name"/> <t t-out="'{:,.2f}'.format(b.amount_total or 0)"/></td>
+                <td class="kp-nowrap"><t t-out="b.currency_id.name"/> <t t-out="'{:,.2f}'.format(b.amount_residual or 0)"/></td>
+                <td><span t-attf-class="kp-badge kp-pay-#{b.payment_state}" t-out="(b.payment_state or '').replace('_', ' ').title()"/></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No posted supplier bills yet.</p>
+      </section>
+
+      <section class="kp-card">
+        <div class="kp-card-head">
+          <h3><i class="fa fa-certificate"/> Compliance Documents &amp; Supplier Submissions</h3>
+          <a href="/workspace/requests/new?type=supplier_compliance" class="kp-btn kp-btn-sm kp-btn-teal"><i class="fa fa-upload"/> Upload Cert</a>
+        </div>
+        <div class="kp-table-wrap" t-if="supplier_requests">
+          <table class="kp-table">
+            <thead><tr><th>Ref</th><th>Subject</th><th>Category</th><th>Expiry Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr t-foreach="supplier_requests" t-as="sr">
+                <td><a t-attf-href="/workspace/requests/#{sr.id}" class="kp-ref-link" t-out="sr.reference"/></td>
+                <td><a t-attf-href="/workspace/requests/#{sr.id}" t-out="sr.name"/></td>
+                <td t-out="type_map.get(sr.request_type, sr.request_type)"/>
+                <td t-out="sr.expiry_date or '—'"/>
+                <td><span t-attf-class="kp-badge kp-state-#{sr.state}" t-out="stage_map.get(sr.state, sr.state)"/></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No supplier submissions or compliance certificates uploaded yet.</p>
+      </section>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       7. SUPPLIER PO DETAIL (/workspace/supplier/order/<id>)
+       ====================================================================== -->
+  <template id="workspace_supplier_order_detail" name="Supplier PO Detail">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title" t-value="po.name"/>
+
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">PURCHASE ORDER</span>
+            <h2 class="kp-hero-title" t-out="po.name"/>
+            <p class="kp-hero-sub">Total: <t t-out="po.currency_id.name"/> <t t-out="'{:,.2f}'.format(po.amount_total or 0)"/> · State: <t t-out="po.state.title()"/></p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/workspace/supplier" class="kp-btn kp-btn-outline-light"><i class="fa fa-arrow-left"/> Supplier Desk</a>
+        </div>
+      </section>
+
+      <div t-if="notice" class="kp-alert kp-alert-success"><i class="fa fa-check-circle"/> <t t-out="notice"/></div>
+
+      <div class="kp-two-col">
+        <section class="kp-card kp-col-main">
+          <div class="kp-card-head"><h3><i class="fa fa-list"/> Order Lines</h3></div>
+          <div class="kp-table-wrap">
+            <table class="kp-table">
+              <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
+              <tbody>
+                <tr t-foreach="po.order_line" t-as="line" t-if="not line.display_type">
+                  <td t-out="line.name or line.product_id.display_name"/>
+                  <td t-out="line.product_qty"/>
+                  <td class="kp-nowrap"><t t-out="po.currency_id.name"/> <t t-out="'{:,.2f}'.format(line.price_unit or 0)"/></td>
+                  <td class="kp-nowrap"><t t-out="po.currency_id.name"/> <t t-out="'{:,.2f}'.format(line.price_subtotal or 0)"/></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 class="kp-table-title" style="margin-top:18px">Acknowledgements &amp; Delivery Updates</h4>
+          <div class="kp-table-wrap" t-if="updates">
+            <table class="kp-table">
+              <thead><tr><th>Ref</th><th>Update</th><th>ETA</th><th>Tracking</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr t-foreach="updates" t-as="u">
+                  <td><a t-attf-href="/workspace/requests/#{u.id}" class="kp-ref-link" t-out="u.reference"/></td>
+                  <td t-out="u.name"/>
+                  <td t-out="u.due_date or '—'"/>
+                  <td t-out="u.reference_external or '—'"/>
+                  <td><span t-attf-class="kp-badge kp-state-#{u.state}" t-out="stage_map.get(u.state, u.state)"/></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p t-else="" class="kp-muted">No supplier acknowledgements or delivery notices logged yet.</p>
+        </section>
+
+        <aside class="kp-col-side">
+          <section class="kp-card">
+            <div class="kp-card-head"><h3><i class="fa fa-check-circle-o"/> Acknowledge / Delivery Update</h3></div>
+            <form t-attf-action="/workspace/supplier/order/#{po.id}/acknowledge" method="post" class="kp-stack">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <label class="kp-field"><span>Expected Delivery Date</span><input type="date" name="eta_date" class="kp-input"/></label>
+              <label class="kp-field"><span>Dispatch / Tracking / Vendor Ref</span><input type="text" name="tracking_ref" class="kp-input" placeholder="e.g. AWB-44901"/></label>
+              <label class="kp-field"><span>Notes</span><textarea name="note" rows="3" class="kp-textarea" placeholder="Schedule, partial shipment, packing details…"/></label>
+              <button type="submit" name="kind" value="ack" class="kp-btn kp-btn-teal"><i class="fa fa-check"/> Acknowledge PO</button>
+              <button type="submit" name="kind" value="delivery" class="kp-btn kp-btn-secondary"><i class="fa fa-truck"/> Post Delivery Update</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       8. PARTNER / OTHER EXTERNAL WORKSPACE (/workspace/partner)
+       ====================================================================== -->
+  <template id="workspace_partner_hub" name="Partner Workspace">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Partner Workspace</t>
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">PARTNER &amp; COLLABORATOR PORTAL</span>
+            <h2 class="kp-hero-title">Partner Overview</h2>
+            <p class="kp-hero-sub">Shared projects, membership, referrals, documents, and partner requests — tailored to external collaborators.</p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/workspace/requests/new?type=partner_enquiry" class="kp-btn kp-btn-white"><i class="fa fa-plus"/> Partner Request</a>
+        </div>
+      </section>
+      <section class="kp-kpi-grid">
+        <a href="/workspace/projects" class="kp-kpi-card kp-tone-teal">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Shared Projects</span><span class="kp-kpi-icon"><i class="fa fa-briefcase"/></span></div>
+          <div class="kp-kpi-val" t-out="len(projects)"/>
+          <div class="kp-kpi-sub"><span>Active collaborations</span><i class="fa fa-arrow-right"/></div>
+        </a>
+        <div class="kp-kpi-card kp-tone-blue">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Assigned Referrals</span><span class="kp-kpi-icon"><i class="fa fa-handshake-o"/></span></div>
+          <div class="kp-kpi-val" t-out="len(leads)"/>
+          <div class="kp-kpi-sub"><span>Partner leads</span></div>
+        </div>
+        <a href="/workspace/membership" class="kp-kpi-card kp-tone-violet">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Membership</span><span class="kp-kpi-icon"><i class="fa fa-id-card-o"/></span></div>
+          <div class="kp-kpi-val" t-out="member.state.title() if member else 'None'"/>
+          <div class="kp-kpi-sub"><span>Member status</span><i class="fa fa-arrow-right"/></div>
+        </a>
+        <a href="/workspace/requests" class="kp-kpi-card kp-tone-amber">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Partner Requests</span><span class="kp-kpi-icon"><i class="fa fa-inbox"/></span></div>
+          <div class="kp-kpi-val" t-out="len(partner_requests)"/>
+          <div class="kp-kpi-sub"><span>Submitted items</span><i class="fa fa-arrow-right"/></div>
+        </a>
+      </section>
+      <section class="kp-card">
+        <div class="kp-card-head"><h3><i class="fa fa-briefcase"/> Shared Projects</h3></div>
+        <div class="kp-table-wrap" t-if="projects">
+          <table class="kp-table">
+            <thead><tr><th>Project</th><th></th></tr></thead>
+            <tbody>
+              <tr t-foreach="projects" t-as="p">
+                <td t-out="p.name"/>
+                <td><a t-attf-href="/workspace/projects/#{p.id}" class="kp-btn kp-btn-sm kp-btn-secondary">Open</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No shared projects currently assigned to your organisation.</p>
+      </section>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       9. NOTIFICATIONS & ACTIVITY CENTER (/workspace/notifications)
+       ====================================================================== -->
+  <template id="workspace_notifications" name="Notifications &amp; Activity">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Notifications</t>
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">INBOX &amp; ALERTS</span>
+            <h2 class="kp-hero-title">Notifications &amp; Activity</h2>
+            <p class="kp-hero-sub">Messages, scheduled activities, and request status updates using native Kornte notifications.</p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <form action="/workspace/notifications/read" method="post">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <button type="submit" class="kp-btn kp-btn-white"><i class="fa fa-check-double"/> Mark all read</button>
+          </form>
+        </div>
+      </section>
+      <div t-if="notice" class="kp-alert kp-alert-success"><i class="fa fa-check-circle"/> <t t-out="notice"/></div>
+
+      <section class="kp-card" t-if="notifs">
+        <div class="kp-card-head"><h3><i class="fa fa-bell-o"/> Message Notifications</h3></div>
+        <div class="kp-table-wrap">
+          <table class="kp-table">
+            <thead><tr><th>Status</th><th>Author</th><th>Subject / Record</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr t-foreach="notifs" t-as="n">
+                <td><span t-attf-class="kp-badge #{'kp-state-submitted' if not n.is_read else 'kp-state-completed'}" t-out="'Unread' if not n.is_read else 'Read'"/></td>
+                <td t-out="n.mail_message_id.author_id.name or 'System'"/>
+                <td t-out="n.mail_message_id.subject or n.mail_message_id.record_name or 'Notification'"/>
+                <td class="kp-nowrap" t-out="format_datetime(n.mail_message_id.date) if n.mail_message_id.date else ''"/>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="kp-card" t-if="activities">
+        <div class="kp-card-head"><h3><i class="fa fa-calendar"/> Upcoming Activities</h3></div>
+        <div class="kp-table-wrap">
+          <table class="kp-table">
+            <thead><tr><th>Activity</th><th>Summary</th><th>Record</th><th>Due Date</th></tr></thead>
+            <tbody>
+              <tr t-foreach="activities" t-as="act">
+                <td t-out="act.activity_type_id.name"/>
+                <td t-out="act.summary or '—'"/>
+                <td t-out="act.res_name or act.res_model"/>
+                <td class="kp-nowrap" t-out="act.date_deadline or '—'"/>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="kp-card">
+        <div class="kp-card-head"><h3><i class="fa fa-history"/> Request Status History</h3></div>
+        <div class="kp-table-wrap" t-if="recent_logs">
+          <table class="kp-table">
+            <thead><tr><th>Request</th><th>Event</th><th>By</th><th>Details</th><th>Time</th></tr></thead>
+            <tbody>
+              <tr t-foreach="recent_logs" t-as="lg">
+                <td><a t-attf-href="/workspace/requests/#{lg.request_id.id}" class="kp-ref-link" t-out="lg.request_id.reference"/></td>
+                <td><span class="kp-badge kp-tl-act" t-out="lg.action_key.replace('_',' ').title()"/></td>
+                <td t-out="lg.author_name"/>
+                <td t-out="lg.note"/>
+                <td class="kp-nowrap" t-out="format_datetime(lg.create_date) if lg.create_date else ''"/>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">No recent notifications or activity events.</p>
+      </section>
+    </t>
+  </template>
+
+  <!-- ======================================================================
+       10. PORTAL ADMINISTRATION CONSOLE (/workspace/admin — sysadmin ONLY)
+       ====================================================================== -->
+  <template id="workspace_admin" name="Portal Administration Console">
+    <t t-call="website.workspace_shell">
+      <t t-set="workspace_title">Portal Administration</t>
+      <section class="kp-hero-band kp-hero-compact">
+        <div class="kp-hero-left">
+          <div class="kp-hero-copy">
+            <span class="kp-hero-eyebrow">ADMINISTRATOR GOVERNANCE</span>
+            <h2 class="kp-hero-title">Portal Administration Console</h2>
+            <p class="kp-hero-sub">Users, portal app availability, error monitoring, optional AI toggle, and pending admin approvals.</p>
+          </div>
+        </div>
+        <div class="kp-hero-actions">
+          <a href="/kornte" class="kp-btn kp-btn-white"><i class="fa fa-th-large"/> Open Back Office</a>
+        </div>
+      </section>
+      <div t-if="notice" class="kp-alert kp-alert-success"><i class="fa fa-check-circle"/> <t t-out="notice"/></div>
+
+      <section class="kp-kpi-grid">
+        <div class="kp-kpi-card kp-tone-teal">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Active Accounts</span><span class="kp-kpi-icon"><i class="fa fa-users"/></span></div>
+          <div class="kp-kpi-val" t-out="internal_users + portal_users"/>
+          <div class="kp-kpi-sub"><span><t t-out="internal_users"/> internal · <t t-out="portal_users"/> portal</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-amber">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Pending Approvals</span><span class="kp-kpi-icon"><i class="fa fa-check-square-o"/></span></div>
+          <div class="kp-kpi-val" t-out="len(pending_reqs)"/>
+          <div class="kp-kpi-sub"><span>Of <t t-out="total_reqs"/> total requests</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-blue">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Open Portal Errors</span><span class="kp-kpi-icon"><i class="fa fa-bug"/></span></div>
+          <div class="kp-kpi-val" t-out="len(open_errors)"/>
+          <div class="kp-kpi-sub"><span>Tracked route exceptions</span></div>
+        </div>
+        <div class="kp-kpi-card kp-tone-violet">
+          <div class="kp-kpi-top"><span class="kp-kpi-label">Optional AI Layer</span><span class="kp-kpi-icon"><i class="fa fa-magic"/></span></div>
+          <div class="kp-kpi-val" t-out="'Enabled' if ai_stats.get('portal_enabled') else 'Off'"/>
+          <div class="kp-kpi-sub"><span t-out="('%s agents · %s proposals' % (ai_stats.get('agents',0), ai_stats.get('proposals',0))) if ai_stats.get('installed') else 'Module not installed'"/></div>
+        </div>
+      </section>
+
+      <section class="kp-card" t-if="ai_stats.get('installed')">
+        <div class="kp-card-head kp-head-wrap">
+          <div>
+            <h3><i class="fa fa-magic"/> Optional Portal AI Assistant Control</h3>
+            <p class="kp-muted">Normal portal workflows work 100% independently whether the AI layer is on or off.</p>
+          </div>
+          <form action="/workspace/admin" method="post" class="kp-inline-form">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <input type="hidden" name="action" value="toggle_portal_ai"/>
+            <button t-if="ai_stats.get('portal_enabled')" type="submit" name="enabled" value="0" class="kp-btn kp-btn-danger-outline">Disable Portal AI</button>
+            <button t-else="" type="submit" name="enabled" value="1" class="kp-btn kp-btn-teal">Enable Portal AI</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="kp-two-col">
+        <section class="kp-card kp-col-main">
+          <div class="kp-card-head"><h3><i class="fa fa-users"/> Active Users &amp; Portal Relationships</h3></div>
+          <div class="kp-table-wrap">
+            <table class="kp-table">
+              <thead><tr><th>Name</th><th>Login</th><th>Account Type</th><th>Customer</th><th>Supplier</th></tr></thead>
+              <tbody>
+                <tr t-foreach="recent_users" t-as="u">
+                  <td><strong t-out="u.name"/></td>
+                  <td t-out="u.login"/>
+                  <td><span t-attf-class="kp-badge #{'kp-state-approved' if not u.share else 'kp-state-submitted'}" t-out="'Portal' if u.share else 'Internal'"/></td>
+                  <td t-out="'Yes' if (u.partner_id.customer_rank or 0) &gt; 0 else '—'"/>
+                  <td t-out="'Yes' if (u.partner_id.supplier_rank or 0) &gt; 0 else '—'"/>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="kp-col-side">
+          <section class="kp-card">
+            <div class="kp-card-head"><h3><i class="fa fa-cubes"/> Portal App Availability</h3></div>
+            <ul class="kp-app-matrix">
+              <li t-foreach="apps_matrix" t-as="app">
+                <span t-out="app['label']"/>
+                <span t-attf-class="kp-badge #{'kp-state-approved' if app['installed'] else 'kp-state-draft'}" t-out="'Installed' if app['installed'] else 'Absent'"/>
+              </li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <section class="kp-card">
+        <div class="kp-card-head"><h3><i class="fa fa-bug"/> Portal Error Monitoring Log</h3></div>
+        <div class="kp-table-wrap" t-if="open_errors">
+          <table class="kp-table">
+            <thead><tr><th>When</th><th>Path</th><th>Type</th><th>Message</th><th></th></tr></thead>
+            <tbody>
+              <tr t-foreach="open_errors" t-as="er">
+                <td class="kp-nowrap" t-out="format_datetime(er.create_date)"/>
+                <td t-out="er.path"/>
+                <td t-out="er.error_type"/>
+                <td t-out="er.error_message"/>
+                <td>
+                  <form action="/workspace/admin" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="action" value="resolve_error"/>
+                    <input type="hidden" name="error_id" t-att-value="er.id"/>
+                    <button type="submit" class="kp-btn kp-btn-sm kp-btn-secondary">Resolve</button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p t-else="" class="kp-muted">Zero unresolved portal errors logged.</p>
+      </section>
+    </t>
+  </template>
+</kornte>

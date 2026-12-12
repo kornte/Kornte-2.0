@@ -1,0 +1,3 @@
+Copyright 2014 The Heebo Project Authors (https://github.com/OdedEzer/heebo)
+
+https://scripts.sil.org/OFL

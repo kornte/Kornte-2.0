@@ -1,0 +1,68 @@
+<kornte>
+    <record id="group_iap_provider_manager" model="res.groups">
+        <field name="name">Service Provider Manager</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+    <!-- Canonical models -->
+    <record id="rule_iap_service_company" model="ir.rule">
+        <field name="name">Services: allowed companies</field>
+        <field name="model_id" ref="model_iap_service"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_iap_provider_company" model="ir.rule">
+        <field name="name">Service providers: allowed companies</field>
+        <field name="model_id" ref="model_iap_provider"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_iap_call_company" model="ir.rule">
+        <field name="name">Provider call records: allowed companies</field>
+        <field name="model_id" ref="model_iap_call"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('iap.group_iap_provider_manager')), (4, ref('base.group_system'))]"/>
+    </record>
+    <record id="rule_iap_preference_company" model="ir.rule">
+        <field name="name">Provider preferences: allowed companies</field>
+        <field name="model_id" ref="model_iap_provider_preference"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('iap.group_iap_provider_manager')), (4, ref('base.group_system'))]"/>
+    </record>
+    <record id="rule_iap_preference_own" model="ir.rule">
+        <field name="name">Provider preferences: own preference</field>
+        <field name="model_id" ref="model_iap_provider_preference"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_iap_preference_company_read" model="ir.rule">
+        <field name="name">Provider preferences: read company preference</field>
+        <field name="model_id" ref="model_iap_provider_preference"/>
+        <field name="domain_force">[('user_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Compatibility aliases (same tables, legacy orb.iap.* names) -->
+    <record id="rule_orb_iap_service_company" model="ir.rule">
+        <field name="name">Routed services (compatibility): allowed companies</field>
+        <field name="model_id" ref="model_orb_iap_service"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('iap.group_iap_provider_manager'))]"/>
+    </record>
+    <record id="rule_orb_iap_provider_company" model="ir.rule">
+        <field name="name">Service providers (compatibility): allowed companies</field>
+        <field name="model_id" ref="model_orb_iap_provider"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('iap.group_iap_provider_manager'))]"/>
+    </record>
+    <record id="rule_orb_iap_call_company" model="ir.rule">
+        <field name="name">Provider call records (compatibility): allowed companies</field>
+        <field name="model_id" ref="model_orb_iap_call"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('iap.group_iap_provider_manager'))]"/>
+    </record>
+</kornte>

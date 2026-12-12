@@ -1,0 +1,21 @@
+[Unit]
+Description=Kornte Local Device Gateway (Identity & Physical Access Edge Agent)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kornte-gw
+Group=kornte-gw
+ExecStart=/usr/bin/python3 /opt/kornte/tools/kornte_device_gateway/kornte_gateway.py --config /etc/kornte-gateway/gateway.conf.json
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/kornte-gateway
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

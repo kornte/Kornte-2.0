@@ -1,0 +1,16 @@
+[Unit]
+Description=Kornte Local Card Print Agent
+After=network-online.target cups.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kornte-print
+ExecStart=/usr/bin/python3 /opt/kornte/tools/kornte_print_agent/kornte_print_agent.py --config /etc/kornte/print_agent.conf.json
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

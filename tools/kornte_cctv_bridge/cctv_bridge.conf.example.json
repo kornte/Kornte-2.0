@@ -1,0 +1,12 @@
+{
+  "kornte_url": "https://erp.example.co.ke",
+  "recorder_code": "NVR-HQ-01",
+  "bridge_token": "kcb_REPLACE_WITH_TOKEN_FROM_KORNTE_CCTV",
+  "recorder_host": "10.20.1.10",
+  "recorder_rtsp_port": 554,
+  "poll_interval_seconds": 15,
+  "cameras": [
+    {"code": "CAM-HQ-GATE-01", "host": "10.20.1.50", "rtsp_port": 554},
+    {"code": "CAM-HQ-LOBBY-01", "host": "10.20.1.51", "rtsp_port": 554}
+  ]
+}

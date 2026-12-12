@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+  <!-- Retire only obsolete workspace menus; never rename old modules here. -->
+  <function model="ir.ui.menu" name="kornte_portal_drop_legacy_menus"/>
+</kornte>

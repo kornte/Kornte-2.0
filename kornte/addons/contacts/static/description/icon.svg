@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#12102e"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Contact Card / Book -->
+  <rect x="34" y="28" width="60" height="72" rx="8" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <!-- Index Tabs -->
+  <path d="M94 40 h6 M94 56 h6 M94 72 h6" fill="none" stroke="#818cf8" stroke-width="5" stroke-linecap="round"/>
+  <!-- User Silhouette -->
+  <circle cx="60" cy="50" r="10" fill="#fafafa"/>
+  <path d="M46 76 a14 14 0 0 1 28 0" fill="none" stroke="#fafafa" stroke-width="6" stroke-linecap="round"/>
+</svg>

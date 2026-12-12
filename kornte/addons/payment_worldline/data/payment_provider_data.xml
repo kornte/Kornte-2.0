@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kornte noupdate="1">
+
+    <record id="payment.payment_provider_worldline" model="payment.provider" forcecreate="1">
+        <field name="payment_method_ids" eval="[Command.set([                          ref('payment.payment_method_alipay_plus'),                          ref('payment.payment_method_bancontact'),                          ref('payment.payment_method_bizum'),                          ref('payment.payment_method_card'),                          ref('payment.payment_method_cofidis'),                          ref('payment.payment_method_eps'),                          ref('payment.payment_method_floa_bank'),                          ref('payment.payment_method_ideal'),                          ref('payment.payment_method_klarna'),                          ref('payment.payment_method_mbway'),                          ref('payment.payment_method_multibanco'),                          ref('payment.payment_method_p24'),                          ref('payment.payment_method_paypal'),                          ref('payment.payment_method_post_finance'),                          ref('payment.payment_method_twint'),                          ref('payment.payment_method_wechat_pay'),                      ])]"/>
+    <field name="module_id" ref="base.module_payment_worldline"/>
+        <field name="image_128" type="base64" file="payment_worldline/static/description/icon.png"/>
+        <field name="name">Worldline</field>
+        <field name="code">worldline</field>
+        <field name="redirect_form_view_id" ref="redirect_form"/>
+        <field name="allow_tokenization">True</field>
+    <field name="state">disabled</field></record>
+
+</kornte>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="account.FiscalFlagSelection">
+        <div class="d-flex align-items-center gap-2 w-100">
+            <img t-if="flagUrl" t-att-src="flagUrl" alt="" aria-hidden="true" width="24" height="16" style="object-fit:contain; flex-shrink:0"/>
+            <span t-if="props.readonly" t-esc="string" t-att-raw-value="value"/>
+            <SelectMenu t-else="" autoSort="false" class="'border-0 flex-grow-1'" menuClass="'o_field_selection_menu w-auto'" value="value" choices="choices" onSelect.bind="onChange" placeholder="props.placeholder" id="props.id" searchable="!isBottomSheet">
+                <t t-set-slot="choice" t-slot-scope="choice">
+                    <div class="d-flex align-items-center gap-2">
+                        <img t-if="choice.data.flagUrl" t-att-src="choice.data.flagUrl" alt="" aria-hidden="true" width="24" height="16" style="object-fit:contain; flex-shrink:0"/>
+                        <span t-esc="choice.data.label"/>
+                    </div>
+                </t>
+            </SelectMenu>
+        </div>
+    </t>
+</templates>

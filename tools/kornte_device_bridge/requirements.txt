@@ -1,0 +1,5 @@
+# Kornte Device Bridge uses Python 3.9+ standard library with zero mandatory third-party packages.
+# Optional vendor SDKs (installed separately from device manufacturers):
+# - SecuGen WebAPI (SGIBioSrv) / FDx SDK Pro
+# - ZKTeco ZKFinger SDK v10+
+# - HID DigitalPersona U.are.U RTE/SDK (or libfprint on Linux)

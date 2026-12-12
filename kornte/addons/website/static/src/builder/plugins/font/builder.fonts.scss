@@ -1,0 +1,17 @@
+@each $font-name, $font-config in $o-theme-font-configs {
+    $url: map-get($font-config, 'url');
+    $separator: if($url, str-index($url, ':'), null);
+    $font-key: if($separator, str-slice($url, 1, $separator - 1), $url);
+    $local-slug: if($font-key, map-get($o-kornte-local-font-slugs, $font-key), null);
+    $attachment: map-get($font-config, 'attachment');
+    @if $local-slug and not $attachment {
+        @import url("/website/static/src/fonts/bundled/#{$local-slug}/fonts.css");
+    } @else if not $local-slug and $url {
+        @import url("https://fonts.googleapis.com/css?family=#{unquote($url)}&display=swap&subset=latin,latin-ext,vietnamese");
+    } @else {
+        $name: map-get($font-config, 'name');
+        @if $attachment {
+            @import url("/web/content/#{$attachment}/google-font-#{unquote($name)}");
+        }
+    }
+}

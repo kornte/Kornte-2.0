@@ -1,0 +1,77 @@
+# -*- coding: utf-8 -*-
+# Kornte — proprietary. Licensed under OPL-1.
+{
+    "name": "User Portal",
+    "summary": "The premium, role-aware account page of the portal — not an application of its own",
+    "description": """
+
+Kornte Portal is the premium face of the portal, not an application of its own.
+
+It redesigns the account page the portal already serves — ``/my`` — and every page behind it, so a
+customer, a supplier, a member or a reseller arrives on one page that knows who they are. The page
+is role aware: it reads the roles the signed-in account carries (customer, supplier, employee, and
+the portal role of every business vertical that is installed) and shows only the areas those roles
+serve. Business verticals that are running — memberships, loyalty, events, reseller, approvals,
+service desk, the industry suites — add their own sections and figures to the page as they are
+installed, without this module depending on any of them.
+
+The workspace keeps the account details, the invoices, the orders, the documents and the messages
+in one shell, in light, dark and system themes, on a desk and on a phone.
+
+It carries no application menu: the portal is the entry point. Links to core platform records such
+as res.partner are read-only and change no standard application.
+""",
+    "version": "1.0.3",
+    "category": "Website/Portal",
+    "author": "Kornte Team",
+    "maintainer": "Kornte Team",
+    "website": "https://www.ultrademark.com",
+    "support": "kornte@ultrademark.com, support@kornte.com",
+    "license": "OPL-1",
+    "depends": ["portal", "website", "mail", "base_setup"],
+    "data": [
+        "data/kornte_portal_legacy.xml",
+        "security/ir.model.access.csv",
+        "security/kornte_portal_communication_rules.xml",
+        "views/res_partner_views.xml",
+        "views/res_config_settings_views.xml",
+        "views/workspace_communication_views.xml",
+        "views/workspace_menus.xml",
+        "views/workspace_templates.xml",
+        "views/portal_native_shell.xml",
+        "views/account_workspace_templates.xml",
+        "views/payment_workspace_templates.xml",
+        "views/event_workspace_templates.xml",
+        "views/project_workspace_templates.xml",
+        "views/reseller_workspace_templates.xml",
+        "views/loyalty_workspace_templates.xml",
+        "views/membership_workspace_templates.xml",
+        "views/orders_workspace_templates.xml",
+        "views/portal_home_views.xml",
+        "views/account_home_templates.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "user_portal/static/src/js/dark_scheme.js",
+        ],
+                        'web.assets_web_dark': [
+            ('before', 'web/static/src/scss/primary_variables.scss', 'user_portal/static/src/command_center/dark/primary_variables.dark.scss'),
+            'user_portal/static/src/command_center/dark/backend.dark.scss',
+            'user_portal/static/src/command_center/dark/command_center.dark.scss',
+        ],
+
+        "web.assets_frontend": [
+            "user_portal/static/src/scss/workspace.scss",
+            "user_portal/static/src/scss/account_home.scss",
+            "user_portal/static/src/scss/membership.scss",
+            "user_portal/static/src/js/workspace.js",
+        ],
+    },
+    # Kornte Portal does not claim a tile in the application switcher: it redesigns the
+    # account pages the portal already has, so it installs and upgrades as a regular module.
+    "application": False,
+    "installable": True,
+    "auto_install": False,
+    "pre_init_hook": "_kornte_pre_init",
+    "post_init_hook": "_kornte_post_init",
+}

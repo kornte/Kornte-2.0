@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kornte>
+  <!-- Projects List -->
+  <template id="workspace_projects" name="Projects in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div>
+            <span class="pw-kicker">Work &#183; Projects</span>
+            <h2>My Projects</h2>
+            <p>Collaborate natively on milestones, tasks, deliverables, and discussions.</p>
+          </div>
+          <form method="get" action="/workspace/projects" class="pw-search-inline">
+            <input type="search" name="q" t-att-value="search_q or ''" placeholder="Search projects..."/>
+            <button type="submit" class="pw-btn"><i class="fa fa-search"/></button>
+          </form>
+        </div>
+
+        <div class="pw-card-grid" t-if="projects">
+          <a t-foreach="projects" t-as="project" class="pw-record-card pw-project-card" t-attf-href="/workspace/projects/#{project.id}">
+            <t t-set="pinfo" t-value="(progress_map or {}).get(project.id, {'total': project.task_count, 'closed': 0, 'pct': 0})"/>
+            <span class="pw-kicker">Project</span>
+            <h3 t-out="project.name"/>
+            <p t-out="project.partner_id.display_name or 'Active project'"/>
+            <div class="pw-progress-bar" role="progressbar" t-att-aria-valuenow="pinfo['pct']" aria-valuemin="0" aria-valuemax="100">
+              <div class="pw-progress-fill" t-attf-style="width: #{pinfo['pct']}%"/>
+            </div>
+            <div class="pw-card-meta">
+              <span class="pw-badge"><t t-out="pinfo['closed']"/> / <t t-out="pinfo['total']"/> tasks</span>
+              <span class="pw-pct-label"><t t-out="pinfo['pct']"/>%</span>
+            </div>
+          </a>
+        </div>
+        <div class="pw-empty" t-if="not projects">
+          <i class="fa fa-folder-open" title="Folder open"/>
+          <h3>No shared projects</h3>
+          <p>Projects assigned or shared with your account will appear here.</p>
+        </div>
+        <t t-call="portal.pager"/>
+      </section>
+    </t>
+  </template>
+
+  <!-- Native Project Detail (Overview, Milestones, List/Kanban/Deadlines, Create Task, Change Requests, Chatter) -->
+  <template id="workspace_project_detail" name="Project Detail in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div>
+            <span class="pw-kicker"><a href="/workspace/projects">Projects</a> / <t t-out="project.name"/></span>
+            <h2 t-out="project.name"/>
+            <div class="pw-desc-muted" t-if="project.description" t-field="project.description"/>
+          </div>
+          <div class="pw-header-actions">
+            <a t-if="is_internal_user" t-attf-href="/kornte/project.project/#{project.id}" class="pw-btn pw-btn-ghost" title="Open in back office">
+              <i class="fa fa-external-link"/> Admin view
+            </a>
+          </div>
+        </div>
+
+        <div t-if="notice" class="alert alert-success" role="alert" t-out="notice"/>
+        <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+
+        <!-- Project KPI Strip -->
+        <div class="pw-kpi-strip">
+          <div class="pw-kpi-card">
+            <span class="pw-kpi-label">Completion</span>
+            <strong class="pw-kpi-value"><t t-out="stats['pct']"/>%</strong>
+            <div class="pw-progress-bar"><div class="pw-progress-fill" t-attf-style="width: #{stats['pct']}%"/></div>
+          </div>
+          <div class="pw-kpi-card">
+            <span class="pw-kpi-label">Open Tasks</span>
+            <strong class="pw-kpi-value" t-out="stats['open']"/>
+            <small><t t-out="stats['closed']"/> completed of <t t-out="stats['total']"/></small>
+          </div>
+          <div class="pw-kpi-card">
+            <span class="pw-kpi-label">Milestones</span>
+            <strong class="pw-kpi-value"><t t-out="stats['milestones_reached']"/> / <t t-out="stats['milestones_total']"/></strong>
+            <small>Reached</small>
+          </div>
+          <div class="pw-kpi-card">
+            <span class="pw-kpi-label">Overdue</span>
+            <strong t-att-class="'pw-kpi-value' + (' pw-text-danger' if stats['overdue'] else '')" t-out="stats['overdue']"/>
+            <small>Needs attention</small>
+          </div>
+        </div>
+
+        <!-- Milestones -->
+        <div t-if="milestones" class="pw-subpanel" style="margin-top:20px;">
+          <h3>Milestones</h3>
+          <div class="pw-card-grid">
+            <article t-foreach="milestones" t-as="ms" class="pw-record-card">
+              <div class="pw-card-meta">
+                <span t-att-class="'pw-badge' + (' pw-badge-success' if ms.is_reached else '')">
+                  <t t-if="ms.is_reached">Reached</t><t t-else="">In progress</t>
+                </span>
+                <small t-if="ms.deadline" t-field="ms.deadline"/>
+              </div>
+              <h4 style="margin:8px 0 0;" t-out="ms.name"/>
+            </article>
+          </div>
+        </div>
+
+        <!-- View Switcher + Search -->
+        <div class="pw-toolbar">
+          <div class="pw-view-tabs" role="tablist">
+            <a t-attf-href="/workspace/projects/#{project.id}?view=list" t-att-class="'pw-tab' + (' active' if active_view == 'list' else '')"><i class="fa fa-list"/> List</a>
+            <a t-attf-href="/workspace/projects/#{project.id}?view=kanban" t-att-class="'pw-tab' + (' active' if active_view == 'kanban' else '')"><i class="fa fa-columns"/> Kanban</a>
+            <a t-attf-href="/workspace/projects/#{project.id}?view=deadlines" t-att-class="'pw-tab' + (' active' if active_view == 'deadlines' else '')"><i class="fa fa-calendar"/> Deadlines</a>
+          </div>
+          <form method="get" t-attf-action="/workspace/projects/#{project.id}" class="pw-search-inline">
+            <input type="hidden" name="view" t-att-value="active_view"/>
+            <input type="search" name="q" t-att-value="search_q or ''" placeholder="Filter tasks..."/>
+            <button type="submit" class="pw-btn"><i class="fa fa-search"/></button>
+          </form>
+        </div>
+
+        <!-- LIST VIEW -->
+        <t t-if="active_view == 'list'">
+          <div class="table-responsive" t-if="tasks">
+            <table class="pw-table">
+              <thead><tr><th>Task</th><th>Stage</th><th>Assignees</th><th>Deadline</th><th>Priority</th></tr></thead>
+              <tbody>
+                <tr t-foreach="tasks" t-as="task">
+                  <td><a t-attf-href="/workspace/tasks/#{task.id}" t-out="task.name"/></td>
+                  <td><span class="pw-badge" t-out="task.stage_id.name or '-'"/></td>
+                  <td t-out="', '.join(task.user_ids.mapped('name')) or 'Unassigned'"/>
+                  <td><span t-if="task.date_deadline" t-field="task.date_deadline"/><span t-else="">-</span></td>
+                  <td><span t-if="task.priority == '1'" class="pw-badge pw-badge-warn">High</span><span t-else="">Normal</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pw-empty" t-if="not tasks"><i class="fa fa-check-square-o"/><h3>No visible tasks</h3></div>
+        </t>
+
+        <!-- KANBAN VIEW -->
+        <t t-if="active_view == 'kanban'">
+          <div class="pw-kanban-board" t-if="kanban_columns">
+            <div t-foreach="kanban_columns" t-as="col" class="pw-kanban-col">
+              <div class="pw-kanban-col-head">
+                <strong t-out="col[0].name if col[0] else 'Unstaged'"/>
+                <span class="pw-badge" t-out="len(col[1])"/>
+              </div>
+              <div class="pw-kanban-cards">
+                <a t-foreach="col[1]" t-as="task" t-attf-href="/workspace/tasks/#{task.id}" class="pw-kanban-card">
+                  <div class="pw-kanban-title" t-out="task.name"/>
+                  <div class="pw-kanban-meta">
+                    <span t-if="task.priority == '1'" class="pw-badge pw-badge-warn">High</span>
+                    <small t-if="task.date_deadline" t-field="task.date_deadline"/>
+                  </div>
+                </a>
+                <p t-if="not col[1]" class="pw-kanban-empty">No tasks</p>
+              </div>
+            </div>
+          </div>
+        </t>
+
+        <!-- DEADLINES VIEW -->
+        <t t-if="active_view == 'deadlines'">
+          <div class="table-responsive" t-if="tasks">
+            <table class="pw-table">
+              <thead><tr><th>Deadline</th><th>Task</th><th>Stage</th></tr></thead>
+              <tbody>
+                <tr t-foreach="tasks.sorted(key=lambda t: str(t.date_deadline or '9999-12-31'))" t-as="task">
+                  <td><strong t-if="task.date_deadline" t-field="task.date_deadline"/><span t-else="" class="text-muted">No date</span></td>
+                  <td><a t-attf-href="/workspace/tasks/#{task.id}" t-out="task.name"/></td>
+                  <td><span class="pw-badge" t-out="task.stage_id.name or '-'"/></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pw-empty" t-if="not tasks"><i class="fa fa-calendar-o"/><h3>No scheduled tasks</h3></div>
+        </t>
+
+        <!-- Create Task Request & Change Request Collapsibles -->
+        <div class="pw-action-panels" style="margin-top:24px;">
+          <details t-if="can_create_task" class="pw-form-card">
+            <summary style="cursor:pointer;font-weight:600;"><i class="fa fa-plus-circle"/> Create Task / Service Request</summary>
+            <form method="post" t-attf-action="/workspace/projects/#{project.id}/tasks/create" style="margin-top:12px;">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <div class="pw-form-grid">
+                <label><span>Task Title</span><input type="text" name="name" required="required" placeholder="Describe the work item"/></label>
+                <label><span>Target Deadline</span><input type="date" name="date_deadline"/></label>
+                <label>
+                  <span>Priority</span>
+                  <select name="priority"><option value="0">Normal</option><option value="1">High</option></select>
+                </label>
+                <label style="grid-column:1 / -1;"><span>Details</span><textarea name="description" rows="3" placeholder="Acceptance criteria, instructions or context..."/></label>
+              </div>
+              <button type="submit" class="pw-btn pw-btn-primary">Create Task</button>
+            </form>
+          </details>
+
+          <details class="pw-form-card" style="margin-top:12px;">
+            <summary style="cursor:pointer;font-weight:600;"><i class="fa fa-exchange"/> Submit Change Request</summary>
+            <form method="post" t-attf-action="/workspace/projects/#{project.id}/comment" style="margin-top:12px;">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <input type="hidden" name="kind" value="change_request"/>
+              <textarea name="body" rows="3" required="required" style="width:100%;margin-bottom:8px;" placeholder="Describe the requested scope, timeline or deliverable change..."/>
+              <button type="submit" class="pw-btn pw-btn-primary">Submit Change Request</button>
+            </form>
+          </details>
+        </div>
+
+        <!-- Contextual Project Chatter (Public comments ONLY — internal notes strictly hidden) -->
+        <div class="pw-subpanel" style="margin-top:24px;">
+          <h3>Project Discussion</h3>
+          <form method="post" t-attf-action="/workspace/projects/#{project.id}/comment" class="pw-comment-form">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <input type="hidden" name="kind" value="comment"/>
+            <textarea name="body" rows="2" required="required" placeholder="Post an update or question on this project..."/>
+            <button type="submit" class="pw-btn pw-btn-primary">Post Comment</button>
+          </form>
+          <div t-if="messages" class="pw-thread-list">
+            <article t-foreach="messages" t-as="msg" class="pw-thread-item">
+              <header><strong t-out="msg.author_id.name or 'Participant'"/><small t-field="msg.date"/></header>
+              <div t-out="msg.body"/>
+            </article>
+          </div>
+        </div>
+      </section>
+    </t>
+  </template>
+
+  <!-- My Tasks List -->
+  <template id="workspace_tasks" name="Tasks in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div>
+            <span class="pw-kicker">Work &#183; Tasks</span>
+            <h2>My Tasks</h2>
+            <p>View, update progress, upload deliverables and collaborate across projects.</p>
+          </div>
+          <form method="get" action="/workspace/tasks" class="pw-search-inline">
+            <input type="hidden" name="status" t-att-value="status_filter or 'all'"/>
+            <input type="search" name="q" t-att-value="search_q or ''" placeholder="Search tasks..."/>
+            <button type="submit" class="pw-btn"><i class="fa fa-search"/></button>
+          </form>
+        </div>
+
+        <div class="pw-toolbar">
+          <div class="pw-view-tabs">
+            <a href="/workspace/tasks?status=all" t-att-class="'pw-tab' + (' active' if status_filter == 'all' else '')">All</a>
+            <a href="/workspace/tasks?status=mine" t-att-class="'pw-tab' + (' active' if status_filter == 'mine' else '')">Assigned to Me</a>
+            <a href="/workspace/tasks?status=open" t-att-class="'pw-tab' + (' active' if status_filter == 'open' else '')">Open</a>
+            <a href="/workspace/tasks?status=done" t-att-class="'pw-tab' + (' active' if status_filter == 'done' else '')">Completed</a>
+          </div>
+        </div>
+
+        <div class="table-responsive" t-if="tasks">
+          <table class="pw-table">
+            <thead><tr><th>Task</th><th>Project</th><th>Stage</th><th>Deadline</th><th>Priority</th></tr></thead>
+            <tbody>
+              <tr t-foreach="tasks" t-as="task">
+                <td><a t-attf-href="/workspace/tasks/#{task.id}" t-out="task.name"/></td>
+                <td><a t-if="task.project_id" t-attf-href="/workspace/projects/#{task.project_id.id}" t-out="task.project_id.name"/></td>
+                <td><span class="pw-badge" t-out="task.stage_id.name or '-'"/></td>
+                <td><span t-if="task.date_deadline" t-field="task.date_deadline"/><span t-else="">-</span></td>
+                <td><span t-if="task.priority == '1'" class="pw-badge pw-badge-warn">High</span><span t-else="">Normal</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pw-empty" t-if="not tasks"><i class="fa fa-check-square-o"/><h3>No matching tasks</h3></div>
+        <t t-call="portal.pager"/>
+      </section>
+    </t>
+  </template>
+
+  <!-- Native Task Detail (Inline Stage Update, Deliverables, Attachments, Blocker/Approve, Chatter) -->
+  <template id="workspace_task_detail" name="Task Detail in Kornte Portal">
+    <t t-call="website.workspace_shell">
+      <section class="pw-panel">
+        <div class="pw-panel-title">
+          <div>
+            <span class="pw-kicker">
+              <a href="/workspace/projects">Projects</a> /
+              <a t-if="task.project_id" t-attf-href="/workspace/projects/#{task.project_id.id}" t-out="task.project_id.name"/>
+            </span>
+            <h2 t-out="task.name"/>
+          </div>
+          <div class="pw-header-actions">
+            <span class="pw-badge" id="pw-task-stage-badge" t-out="task.stage_id.name or 'No stage'"/>
+            <a t-if="is_internal_user" t-attf-href="/kornte/project.task/#{task.id}" class="pw-btn pw-btn-ghost" title="Open in back office">
+              <i class="fa fa-external-link"/> Admin view
+            </a>
+          </div>
+        </div>
+
+        <div t-if="notice" class="alert alert-success" role="alert" t-out="notice"/>
+        <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+
+        <div class="pw-card-grid" style="margin-bottom:20px;">
+          <article class="pw-record-card"><small>Deadline</small><h3><span t-if="task.date_deadline" t-field="task.date_deadline"/><span t-else="">Not set</span></h3></article>
+          <article class="pw-record-card"><small>Priority</small><h3><t t-if="task.priority == '1'">High</t><t t-else="">Normal</t></h3></article>
+          <article class="pw-record-card"><small>Assigned to</small><h3 t-out="', '.join(task.user_ids.mapped('name')) or 'Unassigned'"/></article>
+          <article class="pw-record-card" t-if="can_mutate and stages">
+            <small>Update Stage</small>
+            <form method="post" t-attf-action="/workspace/tasks/#{task.id}/stage" class="pw-stage-form">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <select name="stage_id" style="max-width:100%;margin-top:4px;">
+                <option t-foreach="stages" t-as="st" t-att-value="st.id" t-att-selected="'selected' if st.id == task.stage_id.id else None" t-out="st.name"/>
+              </select>
+              <button type="submit" class="pw-btn pw-btn-sm pw-btn-primary" style="margin-top:6px;">Apply</button>
+            </form>
+          </article>
+        </div>
+
+        <section class="pw-record-card" style="margin-bottom:20px;">
+          <h3>Description &amp; Instructions</h3>
+          <div t-if="task.description" t-field="task.description"/>
+          <p t-else="" class="text-muted">No description provided.</p>
+        </section>
+
+        <!-- Native Portal Workflow Actions (no backend redirection!) -->
+        <section t-if="can_mutate" class="pw-form-card" style="margin-bottom:20px;">
+          <h3>Task Actions</h3>
+          <form method="post" t-attf-action="/workspace/tasks/#{task.id}/action">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <input type="text" name="note" style="width:100%;margin-bottom:10px;" placeholder="Optional note for deliverable, approval, blocker or clarification..."/>
+            <div class="pw-quick-actions">
+              <button type="submit" name="action_type" value="submit_deliverable" class="pw-btn pw-btn-primary"><i class="fa fa-upload"/> Submit Deliverable</button>
+              <button type="submit" name="action_type" value="approve_deliverable" class="pw-btn pw-btn-success"><i class="fa fa-check"/> Approve</button>
+              <button type="submit" name="action_type" value="request_clarification" class="pw-btn"><i class="fa fa-question-circle"/> Request Clarification</button>
+              <button type="submit" name="action_type" value="report_blocker" class="pw-btn pw-btn-warn"><i class="fa fa-exclamation-triangle"/> Report Blocker</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Attachments -->
+        <section class="pw-subpanel" style="margin-bottom:20px;">
+          <h3>Files &amp; Deliverables</h3>
+          <form t-if="can_mutate" method="post" t-attf-action="/workspace/tasks/#{task.id}/attachments" enctype="multipart/form-data" class="pw-upload-inline">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <input type="file" name="file" required="required"/>
+            <button type="submit" class="pw-btn"><i class="fa fa-paperclip"/> Upload (max 10 MB)</button>
+          </form>
+          <div t-if="attachments" class="pw-card-grid" style="margin-top:12px;">
+            <a t-foreach="attachments" t-as="att" class="pw-record-card" t-attf-href="/workspace/tasks/#{task.id}/attachments/#{att.id}">
+              <i class="fa fa-file-o"/> <span t-out="att.name"/>
+            </a>
+          </div>
+          <p t-else="" class="text-muted small">No files uploaded yet.</p>
+        </section>
+
+        <!-- Timesheets summary (when installed) -->
+        <section t-if="timesheets" class="pw-subpanel" style="margin-bottom:20px;">
+          <h3>Logged Time</h3>
+          <div class="table-responsive">
+            <table class="pw-table">
+              <thead><tr><th>Date</th><th>Description</th><th>Hours</th></tr></thead>
+              <tbody>
+                <tr t-foreach="timesheets" t-as="ts">
+                  <td><span t-field="ts.date"/></td>
+                  <td t-out="ts.name"/>
+                  <td><t t-out="'%.2f' % (ts.unit_amount or 0.0)"/> h</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Public Comment Chatter (Internal notes strictly hidden!) -->
+        <section class="pw-subpanel">
+          <h3>Comments &amp; Activity</h3>
+          <form method="post" t-attf-action="/workspace/tasks/#{task.id}/comment" class="pw-comment-form">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <textarea name="body" rows="2" required="required" placeholder="Write a comment..."/>
+            <button type="submit" class="pw-btn pw-btn-primary">Post Comment</button>
+          </form>
+          <div t-if="messages" class="pw-thread-list">
+            <article t-foreach="messages" t-as="msg" class="pw-thread-item">
+              <header><strong t-out="msg.author_id.name or 'Participant'"/><small t-field="msg.date"/></header>
+              <div t-out="msg.body"/>
+            </article>
+          </div>
+        </section>
+
+        <div class="pw-quick-actions" style="margin-top:20px;">
+          <a class="pw-btn" t-attf-href="/workspace/projects/#{task.project_id.id}" t-if="task.project_id"><i class="fa fa-arrow-left"/> Back to project</a>
+          <a class="pw-btn" href="/workspace/tasks"><i class="fa fa-list"/> All tasks</a>
+        </div>
+      </section>
+    </t>
+  </template>
+</kornte>

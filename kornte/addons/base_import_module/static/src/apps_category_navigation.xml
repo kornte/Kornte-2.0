@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Retain the Apps heading without restoring the hosted-catalog filter links.
+         The condition confines the addition to the Apps search panel. -->
+    <t t-name="base_import_module.AppsSidebarHeading" t-inherit="web.SearchPanel.Regular" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='toggleSidebar']" position="after">
+            <header t-if="(env.searchModel.searchPanelInfo.className || '').split(' ').includes('o_kornte_apps_category_navigation')"
+                    class="o_kornte_apps_sidebar_heading o_search_panel_section_header pt-4 pb-2 text-uppercase cursor-default">
+                <i class="fa fa-folder o_search_panel_section_icon text-primary me-2" aria-hidden="true"/>
+                <b>Apps</b>
+            </header>
+        </xpath>
+    </t>
+    <!-- On narrow screens, preserve the ordinary All category choice in the dropdown. -->
+    <t t-name="base_import_module.AppsCategoryMobileLabel" t-inherit="web.SearchPanel.Small" t-inherit-mode="extension">
+        <xpath expr="//Dropdown[@t-foreach='sections']" position="attributes">
+            <attribute name="menuClass">'my-2 mx-1' + ((section.type === 'category' and (env.searchModel.searchPanelInfo.className || '').split(' ').includes('o_kornte_apps_category_navigation')) ? ' o_kornte_apps_category_mobile' : '')</attribute>
+        </xpath>
+        <xpath expr="//b[@t-esc='section.description']" position="replace">
+            <b class="pe-2" t-if="section.type !== 'category' || !state.active[section.id]">
+                <t t-if="section.type === 'category' and (env.searchModel.searchPanelInfo.className || '').split(' ').includes('o_kornte_apps_category_navigation')">Filter apps</t>
+                <t t-else="" t-esc="section.description"/>
+            </b>
+        </xpath>
+    </t>
+</templates>

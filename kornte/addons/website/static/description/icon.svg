@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#051429"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Browser Window Frame -->
+  <rect x="28" y="30" width="72" height="68" rx="8" fill="none" stroke="#fafafa" stroke-width="6"/>
+  <!-- Header Bar & Traffic Dots -->
+  <path d="M28 46 h72" fill="none" stroke="#fafafa" stroke-width="5"/>
+  <circle cx="38" cy="38" r="3" fill="#38bdf8"/>
+  <circle cx="48" cy="38" r="3" fill="#38bdf8"/>
+  <!-- Global Web Grid -->
+  <circle cx="64" cy="70" r="16" fill="none" stroke="#38bdf8" stroke-width="5"/>
+  <path d="M48 70 h32 M64 54 v32" fill="none" stroke="#38bdf8" stroke-width="4"/>
+</svg>

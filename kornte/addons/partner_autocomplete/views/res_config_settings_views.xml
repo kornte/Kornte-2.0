@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<kornte>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.partner.autcomplete</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="partner_autocomplete" position="attributes">
+                <attribute name="help">Search the current company's local directory, with optional explicitly requested external lookup.</attribute>
+                <attribute name="title">Directory entries are distinct from existing contacts. Review results before saving.</attribute>
+            </setting>
+            <setting id="partner_autocomplete" position="inside">
+                <div class="content-group" groups="base.group_system">
+                    <div class="mt8">
+                        <button type="action" name="%(partner_autocomplete.action_company_directory)d"
+                                string="Manage / Import Company Directory" icon="oi-arrow-right" class="btn-link"/>
+                    </div>
+                    <div class="mt8">
+                        <field name="partner_directory_external_enabled"/>
+                        <label for="partner_directory_external_enabled"/>
+                        <div class="text-muted">Off by default. An external search is sent only after the user confirms. Providers may charge and receive the search terms and country.</div>
+                    </div>
+                    <div class="mt8">
+                        <button type="object" name="action_manage_company_directory_providers"
+                                string="Configure Directory Providers" icon="oi-arrow-right" class="btn-link"/>
+                    </div>
+                </div>
+            </setting>
+        </field>
+    </record>
+</kornte>

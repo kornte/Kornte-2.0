@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="hr_attendance.PersonVerification">
+    <div class="kr_stage kr_stage--verify d-flex flex-column w-100">
+        <!-- Breadcrumb: Access Control > {Method} > Verify Person -->
+        <nav class="kr_breadcrumb d-flex align-items-center justify-content-between flex-wrap gap-2" aria-label="Breadcrumb">
+            <ol class="kr_breadcrumb_list d-flex align-items-center gap-2 list-unstyled m-0 p-0">
+                <li>
+                    <button type="button" class="kr_bc_link" t-on-click="() => this.props.onNavigateHome &amp;&amp; this.props.onNavigateHome()">
+                        <i class="fa fa-home kr_bc_home_icon" aria-hidden="true"/>
+                        <span>Access Control</span>
+                    </button>
+                </li>
+                <li class="kr_bc_sep" aria-hidden="true"><i class="fa fa-angle-right"/></li>
+                <li>
+                    <button type="button" class="kr_bc_link" t-on-click="() => this.props.onNavigateMethod &amp;&amp; this.props.onNavigateMethod()">
+                        <span t-out="methodBreadcrumb"/>
+                    </button>
+                </li>
+                <li class="kr_bc_sep" aria-hidden="true"><i class="fa fa-angle-right"/></li>
+                <li class="kr_bc_current" aria-current="page">Verify Person</li>
+            </ol>
+
+            <span class="kr_method_chip">
+                <i t-attf-class="fa {{props.method === 'barcode' ? 'fa-barcode' : (props.method === 'manual' ? 'fa-hand-pointer-o' : 'fa-wifi')}}" aria-hidden="true"/>
+                <span t-out="methodBadgeLabel"/>
+            </span>
+        </nav>
+
+        <!-- Primary Elevated White Card -->
+        <section class="kr_panel_card d-flex flex-column" aria-label="Person Verification">
+            <!-- Deep Navy Banner with Gold Signal Icon & Diagonal Teal + Gold Stripes -->
+            <div class="kr_panel_banner d-flex align-items-center justify-content-between position-relative overflow-hidden">
+                <div class="kr_banner_content d-flex align-items-center gap-3 position-relative">
+                    <div class="kr_banner_icon_wrap flex-shrink-0">
+                        <t t-if="props.method === 'barcode'">
+                            <t t-call="hr_attendance.KornteBarcodeGlyph"/>
+                        </t>
+                        <t t-else="">
+                            <t t-call="hr_attendance.KornteRfidGlyph"/>
+                        </t>
+                    </div>
+                    <div class="kr_banner_titles">
+                        <h1 class="kr_banner_title m-0">Person Verification</h1>
+                        <p class="kr_banner_subtitle m-0">Confirm your identity to record attendance.</p>
+                    </div>
+                </div>
+                <div class="kr_banner_stripes" aria-hidden="true">
+                    <span class="kr_bs kr_bs--navy"/>
+                    <span class="kr_bs kr_bs--teal"/>
+                    <span class="kr_bs kr_bs--gold"/>
+                </div>
+            </div>
+
+            <!-- Two-Column Verification Body -->
+            <div class="kr_panel_body kr_panel_body--verify flex-grow-1 d-flex align-items-stretch">
+                <div t-attf-class="kr_verify_grid w-100 {{emp ? '' : 'kr_verify_grid--single'}}">
+                    <!-- LEFT COLUMN: Employee Information Panel -->
+                    <div t-if="emp" class="kr_info_panel d-flex flex-column flex-sm-row align-items-center align-items-sm-center gap-4">
+                        <div class="kr_portrait_frame flex-shrink-0">
+                            <img
+                                t-if="emp.has_custom_photo and emp.employee_avatar"
+                                class="kr_portrait_img"
+                                t-att-src="emp.employee_avatar"
+                                t-att-alt="emp.employee_name"/>
+                            <div t-else="" class="kr_portrait_initials" aria-hidden="true">
+                                <t t-out="emp.initials || 'E'"/>
+                            </div>
+                        </div>
+
+                        <div class="kr_emp_details d-flex flex-column min-w-0 flex-grow-1 w-100">
+                            <h2 class="kr_verify_name m-0 text-truncate" t-out="emp.employee_name"/>
+
+                            <div class="mt-2 mb-3">
+                                <span class="kr_designation_pill">
+                                    <i class="fa fa-user" aria-hidden="true"/>
+                                    <span t-out="designationLabel"/>
+                                </span>
+                            </div>
+
+                            <div class="kr_detail_divider"/>
+
+                            <dl class="kr_detail_list m-0">
+                                <div class="kr_detail_row">
+                                    <dt>Department:</dt>
+                                    <dd t-out="emp.department_name || 'Unassigned'"/>
+                                </div>
+                                <div class="kr_detail_row">
+                                    <dt>Employee ID:</dt>
+                                    <dd class="kr_mono" t-out="emp.employee_code"/>
+                                </div>
+                                <div class="kr_detail_row">
+                                    <dt>Status:</dt>
+                                    <dd>
+                                        <span t-if="emp.active" class="kr_inline_status kr_inline_status--active">
+                                            <span class="kr_dot kr_dot--green"/> Active
+                                        </span>
+                                        <span t-else="" class="kr_inline_status kr_inline_status--inactive">
+                                            <span class="kr_dot kr_dot--red"/> Inactive
+                                        </span>
+                                    </dd>
+                                </div>
+                                <div class="kr_detail_row">
+                                    <dt>Presence:</dt>
+                                    <dd>
+                                        <span t-if="isOnBreak" class="kr_inline_status kr_inline_status--break">
+                                            <span class="kr_dot kr_dot--gold"/> On Break
+                                        </span>
+                                        <span t-elif="isCheckedIn" class="kr_inline_status kr_inline_status--active">
+                                            <span class="kr_dot kr_dot--green"/> On Site
+                                            <t t-if="formattedCheckInTime">
+                                                <span class="kr_muted_meta"> (since <t t-out="formattedCheckInTime"/>)</span>
+                                            </t>
+                                        </span>
+                                        <span t-else="" class="kr_inline_status kr_inline_status--out">
+                                            <span class="kr_dot kr_dot--slate"/> Checked Out
+                                        </span>
+                                    </dd>
+                                </div>
+                                <div t-if="emp.hours_today &gt; 0" class="kr_detail_row">
+                                    <dt>Hours Today:</dt>
+                                    <dd class="kr_mono" t-out="formattedHoursToday"/>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Verification Status & Confirmation Panel -->
+                    <div t-attf-class="kr_status_panel kr_status_panel--{{props.phase}} d-flex flex-column align-items-center justify-content-center text-center" role="status" aria-live="polite">
+
+                        <!-- STATE A: AWAITING CONFIRMATION (no auto-punch until explicit confirm!) -->
+                        <t t-if="props.phase === 'pending' and emp">
+                            <div t-attf-class="kr_status_circle {{isCheckedIn ? 'kr_status_circle--checkout' : 'kr_status_circle--pending'}}">
+                                <i t-attf-class="fa {{requiresPin ? 'fa-shield' : (isCheckedIn ? 'fa-sign-out' : 'fa-id-badge')}}" aria-hidden="true"/>
+                            </div>
+
+                            <h3 class="kr_status_title kr_status_title--navy m-0" t-out="pendingHeading"/>
+                            <p class="kr_status_subtitle m-0" t-out="pendingSubtext"/>
+
+                            <!-- Inline PIN entry when company enforces PIN -->
+                            <div t-if="requiresPin" class="kr_pin_block w-100 mt-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <input
+                                        type="password"
+                                        inputmode="numeric"
+                                        autocomplete="off"
+                                        class="kr_pin_input flex-grow-1"
+                                        placeholder="Enter PIN code"
+                                        aria-label="Enter PIN code"
+                                        t-att-value="state.pinCode"
+                                        t-on-input="onPinInput"
+                                        t-on-keydown="onPinKeydown"/>
+                                    <button
+                                        type="button"
+                                        class="kr_keypad_toggle_btn"
+                                        t-on-click="() => state.showKeypad = !state.showKeypad"
+                                        title="Toggle touchscreen keypad"
+                                        aria-label="Toggle touchscreen keypad">
+                                        <i class="fa fa-th" aria-hidden="true"/>
+                                    </button>
+                                </div>
+                                <div t-if="state.pinError" class="kr_pin_error mt-1" t-out="state.pinError"/>
+                                <div t-if="state.showKeypad" class="kr_keypad_grid mt-2">
+                                    <button
+                                        t-foreach="padKeys"
+                                        t-as="k"
+                                        t-key="k"
+                                        type="button"
+                                        t-attf-class="kr_keypad_btn {{k === 'C' || k === '⌫' ? 'is-util' : ''}}"
+                                        t-on-click="() => this.onPinKeyClick(k)"
+                                        t-out="k"/>
+                                </div>
+                            </div>
+
+                            <!-- Work Mode Selector synced with ultra_attendance -->
+                            <div t-if="props.hasUltraAttendance and props.workModes and props.workModes.length and !isCheckedIn" class="kr_workmode_row w-100 mt-3 text-start">
+                                <label class="kr_field_label" for="krWorkModeSel">Work Mode</label>
+                                <select id="krWorkModeSel" class="kr_work_mode_select" t-att-value="state.workMode" t-on-change="onWorkModeChange">
+                                    <t t-foreach="props.workModes" t-as="wm" t-key="wm.key">
+                                        <option t-att-value="wm.key" t-att-selected="state.workMode === wm.key" t-out="wm.label"/>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <div class="kr_status_divider w-100"/>
+
+                            <!-- Primary Explicit Confirmation Action -->
+                            <button
+                                type="button"
+                                t-attf-class="kr_confirm_btn w-100 {{isCheckedIn ? 'kr_confirm_btn--checkout' : ''}}"
+                                t-att-disabled="props.isSubmitting or isInactive"
+                                data-kornte-confirm-btn="1"
+                                t-on-click="handleConfirmClick">
+                                <i t-if="props.isSubmitting" class="fa fa-spinner fa-spin" aria-hidden="true"/>
+                                <i t-else="" class="fa fa-check" aria-hidden="true"/>
+                                <span t-out="confirmButtonLabel"/>
+                            </button>
+
+                            <!-- Real Break Tracking Controls (synced with ultra.attendance.break) -->
+                            <div t-if="props.hasUltraAttendance and isCheckedIn and props.onToggleBreak" class="kr_break_actions d-flex flex-column gap-2 w-100 mt-2">
+                                <button
+                                    t-if="isOnBreak"
+                                    type="button"
+                                    class="kr_break_btn kr_break_btn--end w-100"
+                                    t-att-disabled="props.isSubmitting"
+                                    data-kornte-break-btn="end"
+                                    t-on-click="() => this.handleBreakAction('end')">
+                                    <i class="fa fa-play-circle" aria-hidden="true"/>
+                                    <span>End Break (<t t-out="emp.open_break.break_type_label"/>)</span>
+                                </button>
+                                <t t-else="">
+                                    <div class="d-flex align-items-center gap-2 w-100">
+                                        <select class="kr_break_select" aria-label="Break type" t-att-value="state.breakType" t-on-change="onBreakTypeChange">
+                                            <option value="rest">Rest Break</option>
+                                            <option value="meal">Meal Break</option>
+                                            <option value="personal">Personal</option>
+                                        </select>
+                                        <button
+                                            type="button"
+                                            class="kr_break_btn flex-grow-1"
+                                            t-att-disabled="props.isSubmitting"
+                                            data-kornte-break-btn="start"
+                                            t-on-click="() => this.handleBreakAction('start')">
+                                            <i class="fa fa-coffee" aria-hidden="true"/>
+                                            <span>Start Break</span>
+                                        </button>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="kr_cancel_link mt-2"
+                                t-att-disabled="props.isSubmitting"
+                                t-on-click="() => this.props.onCancel()">
+                                Cancel &amp; Return
+                            </button>
+                        </t>
+
+                        <!-- STATE B: IDENTITY CONFIRMED! (matches approved Mockup 4 1:1!) -->
+                        <t t-elif="props.phase === 'confirmed'">
+                            <div class="kr_status_circle kr_status_circle--success">
+                                <i class="fa fa-check" aria-hidden="true"/>
+                            </div>
+
+                            <h3 class="kr_status_title kr_status_title--success m-0" t-out="confirmedHeading"/>
+                            <p class="kr_status_subtitle m-0" t-out="confirmedSubtext"/>
+
+                            <div t-if="emp" class="kr_confirmed_meta d-flex flex-wrap align-items-center justify-content-center gap-2 mt-2">
+                                <span class="kr_time_pill">
+                                    <i class="fa fa-clock-o" aria-hidden="true"/>
+                                    <t t-out="formattedRecordedTime"/>
+                                </span>
+                                <span t-if="emp.last_event_id" class="kr_audit_verified_pill">
+                                    <i class="fa fa-shield" aria-hidden="true"/>
+                                    Verified #<t t-out="emp.last_event_id"/>
+                                </span>
+                            </div>
+
+                            <div class="kr_status_divider w-100"/>
+
+                            <button
+                                type="button"
+                                class="kr_confirm_btn w-100"
+                                data-kornte-continue-btn="1"
+                                t-on-click="handleContinue">
+                                <i class="fa fa-check" aria-hidden="true"/>
+                                <span>Continue</span>
+                            </button>
+
+                            <button
+                                t-if="state.countdownSec &gt; 0"
+                                type="button"
+                                class="kr_countdown_hint mt-2"
+                                t-on-click="togglePauseAutoReturn">
+                                <t t-if="state.autoReturnPaused">Auto-return paused · tap to resume</t>
+                                <t t-else="">Returning in <t t-out="state.countdownSec"/>s · tap to stay</t>
+                            </button>
+                        </t>
+
+                        <!-- STATE C: VERIFICATION FAILED / DUPLICATE / INACTIVE / NETWORK ERROR -->
+                        <t t-else="">
+                            <div t-attf-class="kr_status_circle kr_status_circle--{{errorMeta.tone === 'is-warn' ? 'warn' : 'danger'}}">
+                                <i t-attf-class="fa {{errorMeta.icon}}" aria-hidden="true"/>
+                            </div>
+
+                            <h3 t-attf-class="kr_status_title {{errorMeta.tone === 'is-warn' ? 'kr_status_title--warn' : 'kr_status_title--danger'}} m-0" t-out="errorMeta.title"/>
+                            <p class="kr_status_subtitle m-0" t-out="props.errorMessage"/>
+
+                            <div t-if="props.scannedCode" class="kr_scanned_tag mt-2">
+                                Code: <strong class="kr_mono" t-out="props.scannedCode"/>
+                            </div>
+
+                            <div class="kr_status_divider w-100"/>
+
+                            <div class="d-flex flex-column gap-2 w-100">
+                                <button
+                                    t-if="props.errorCode === 'invalid_pin' or (emp and emp.active and props.errorCode === 'duplicate_attendance')"
+                                    type="button"
+                                    class="kr_confirm_btn w-100"
+                                    t-on-click="handleTryAgain">
+                                    <i class="fa fa-refresh" aria-hidden="true"/>
+                                    <span t-out="props.errorCode === 'invalid_pin' ? 'Retry PIN Entry' : 'Review Current Status'"/>
+                                </button>
+                                <button
+                                    t-else=""
+                                    type="button"
+                                    class="kr_confirm_btn w-100"
+                                    t-on-click="() => this.props.onCancel()">
+                                    <i class="fa fa-repeat" aria-hidden="true"/>
+                                    <span>Scan Again</span>
+                                </button>
+
+                                <button
+                                    t-if="props.method !== 'manual' and props.onIdentifyManually"
+                                    type="button"
+                                    class="kr_secondary_pill_btn w-100"
+                                    t-on-click="() => this.props.onIdentifyManually()">
+                                    <i class="fa fa-users" aria-hidden="true"/>
+                                    <span>Identify Manually</span>
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mint-tinted Footer Info Strip -->
+            <div class="kr_panel_footer_wrap">
+                <t t-call="hr_attendance.KornteCardFooter">
+                    <t t-set="krFooterText" t-value="footerText"/>
+                    <t t-set="krFooterTone" t-value="footerTone"/>
+                    <t t-set="krFooterIcon" t-value="props.phase === 'error' ? 'fa-exclamation' : 'fa-info'"/>
+                </t>
+            </div>
+        </section>
+    </div>
+</t>
+
+</templates>

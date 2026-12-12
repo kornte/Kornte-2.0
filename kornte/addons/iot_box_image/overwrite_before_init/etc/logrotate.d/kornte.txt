@@ -1,0 +1,6 @@
+/var/log/kornte/*.log {
+    size 100M
+    copytruncate
+    missingok
+    notifempty
+}

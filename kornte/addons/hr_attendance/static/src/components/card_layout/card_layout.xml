@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="hr_attendance.CardLayout">
+    <div t-attf-class="kr_kiosk_shell o_attendance_background kr_view--{{props.activeDisplay}} d-flex flex-column h-100 overflow-hidden position-relative">
+        <t t-call="hr_attendance.KornteCornerStripes">
+            <t t-set="showBottomBar" t-value="showBottomNavyBar"/>
+            <t t-set="stripeVariant" t-value="'kr_stripes--' + props.activeDisplay"/>
+        </t>
+
+        <!-- Unified KORNTE Top Header Bar (white surface + thin teal bottom border) -->
+        <header class="kr_header d-flex align-items-center justify-content-between gap-3 position-relative" role="banner">
+            <div class="kr_header_left d-flex align-items-center gap-3 min-w-0">
+                <button
+                    t-if="showBack"
+                    type="button"
+                    t-on-click="props.kioskReturn"
+                    class="kr_back_circle_btn o_hr_attendance_back_button flex-shrink-0"
+                    aria-label="Go back"
+                    title="Go back">
+                    <i class="fa fa-angle-left" aria-hidden="true"/>
+                </button>
+
+                <button
+                    type="button"
+                    class="kr_brand_btn d-inline-flex align-items-center p-0 border-0 bg-transparent flex-shrink-0"
+                    t-on-click="onBrandClick"
+                    title="Attendance Recording Options"
+                    aria-label="KORNTE Attendance Options">
+                    <t t-call="hr_attendance.KornteLogo">
+                        <t t-set="sizeClass" t-value="'kr_logo--md'"/>
+                    </t>
+                </button>
+
+                <span t-if="props.showHeaderSearch" class="kr_header_divider d-none d-sm-inline-block" aria-hidden="true"/>
+
+                <!-- Live employee search pill shown inside the header on Employee Selection (Screen 3) -->
+                <div t-if="props.showHeaderSearch" class="kr_header_search d-flex align-items-center">
+                    <i class="fa fa-search kr_header_search_icon" aria-hidden="true"/>
+                    <input
+                        type="search"
+                        class="kr_header_search_input o_hr_kiosk_search_input"
+                        placeholder="Search employee..."
+                        aria-label="Search employee by name, ID, badge, email, or department"
+                        autocomplete="off"
+                        t-att-value="props.searchQuery"
+                        t-on-input="handleSearchInput"/>
+                    <button
+                        t-if="props.searchQuery"
+                        type="button"
+                        class="kr_header_search_clear"
+                        t-on-click="handleClearSearch"
+                        aria-label="Clear search"
+                        title="Clear search">
+                        <i class="fa fa-times" aria-hidden="true"/>
+                    </button>
+                </div>
+            </div>
+
+            <div class="kr_header_right d-flex align-items-center gap-3 flex-shrink-0">
+                <!-- Live Clock & Date -->
+                <div class="kr_clock_group d-flex align-items-center gap-2" aria-live="off">
+                    <span class="kr_clock_icon_ring" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="14" cy="14" r="12" stroke="#00B394" stroke-width="2.4"/>
+                            <path d="M14 7.5V14.2L18.4 16.8" stroke="#00B394" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="kr_clock_time o_hr_kiosk_clock" t-out="state.time"/>
+                    <span class="kr_clock_divider d-none d-md-inline-block" aria-hidden="true"/>
+                    <div class="kr_date_stack d-none d-md-flex flex-column">
+                        <span class="kr_date_day" t-out="state.dayOfWeek"/>
+                        <span class="kr_date_full" t-out="state.date"/>
+                    </div>
+                </div>
+
+                <!-- Identify Manually / Mode Switcher Pill Dropdown -->
+                <div class="kr_action_dropdown position-relative" t-ref="actionMenu">
+                    <button
+                        type="button"
+                        class="kr_manual_pill_btn"
+                        t-att-aria-expanded="state.menuOpen ? 'true' : 'false'"
+                        aria-haspopup="menu"
+                        t-on-click="toggleMenu">
+                        <span class="kr_manual_pill_avatar" aria-hidden="true">
+                            <i class="fa fa-user"/>
+                        </span>
+                        <span class="kr_manual_pill_label d-none d-sm-inline" t-out="dropdownLabel"/>
+                        <i t-attf-class="fa {{state.menuOpen ? 'fa-angle-up' : 'fa-angle-down'}} kr_manual_pill_caret" aria-hidden="true"/>
+                    </button>
+
+                    <div t-if="state.menuOpen" class="kr_dropdown_panel" role="menu">
+                        <div class="kr_dropdown_section_title">Recording Method</div>
+                        <button
+                            type="button"
+                            role="menuitem"
+                            t-attf-class="kr_dropdown_item {{props.activeDisplay === 'manual' ? 'is-active' : ''}}"
+                            t-on-click="() => this.chooseAction('manual')">
+                            <i class="fa fa-users fa-fw" aria-hidden="true"/>
+                            <span>Select on Tablet (Manual)</span>
+                        </button>
+                        <button
+                            type="button"
+                            role="menuitem"
+                            t-attf-class="kr_dropdown_item {{props.activeDisplay === 'main' and props.scanMode === 'barcode' ? 'is-active' : ''}}"
+                            t-on-click="() => this.chooseAction('barcode')">
+                            <i class="fa fa-barcode fa-fw" aria-hidden="true"/>
+                            <span>Badge with Barcode</span>
+                        </button>
+                        <button
+                            type="button"
+                            role="menuitem"
+                            t-attf-class="kr_dropdown_item {{props.activeDisplay === 'main' and props.scanMode !== 'barcode' ? 'is-active' : ''}}"
+                            t-on-click="() => this.chooseAction('rfid')">
+                            <i class="fa fa-wifi fa-fw" aria-hidden="true"/>
+                            <span>RFID Token Reader</span>
+                        </button>
+                        <button
+                            type="button"
+                            role="menuitem"
+                            t-attf-class="kr_dropdown_item {{props.activeDisplay === 'settings' ? 'is-active' : ''}}"
+                            t-on-click="() => this.chooseAction('settings')">
+                            <i class="fa fa-th-large fa-fw" aria-hidden="true"/>
+                            <span>All Recording Options</span>
+                        </button>
+
+                        <div class="kr_dropdown_divider"/>
+                        <div class="kr_dropdown_section_title">Terminal Controls</div>
+
+                        <button type="button" role="menuitem" class="kr_dropdown_item" t-on-click="handleToggleAudio">
+                            <i t-attf-class="fa {{props.audioMuted ? 'fa-volume-off' : 'fa-volume-up'}} fa-fw" aria-hidden="true"/>
+                            <span t-out="props.audioMuted ? 'Sound Chimes: Off' : 'Sound Chimes: On'"/>
+                        </button>
+                        <button type="button" role="menuitem" class="kr_dropdown_item" t-on-click="handleToggleFullscreen">
+                            <i t-attf-class="fa {{props.isFullscreen ? 'fa-compress' : 'fa-expand'}} fa-fw" aria-hidden="true"/>
+                            <span t-out="props.isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'"/>
+                        </button>
+                        <button type="button" role="menuitem" class="kr_dropdown_item" t-on-click="handleRefresh">
+                            <i class="fa fa-refresh fa-fw" aria-hidden="true"/>
+                            <span>Refresh Live Status</span>
+                        </button>
+                        <button
+                            t-if="props.fromTrialMode"
+                            type="button"
+                            role="menuitem"
+                            class="kr_dropdown_item"
+                            t-on-click="handleOpenSetup">
+                            <i class="fa fa-user-plus fa-fw" aria-hidden="true"/>
+                            <span>Assign Badge / New Staff</span>
+                        </button>
+                        <t t-if="props.companyName">
+                            <div class="kr_dropdown_divider"/>
+                            <div class="kr_dropdown_meta">
+                                <span class="fw-semibold" t-out="props.companyName"/>
+                                <span t-if="props.summary" class="kr_dropdown_meta_sub">
+                                    <t t-out="props.summary.on_site_count || 0"/> on site ·
+                                    <t t-out="props.summary.total_employees || 0"/> staff
+                                </span>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Responsive Workspace Canvas -->
+        <main t-attf-class="kr_main o_hr_attendance_kiosk_mode d-flex flex-column flex-grow-1 min-h-0 w-100 position-relative {{props.kioskModeClasses}}" role="main">
+            <t t-slot="default"/>
+        </main>
+    </div>
+</t>
+
+</templates>
